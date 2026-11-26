@@ -61,7 +61,7 @@ passive('SW', 'S', line([0, 2.54], [0, 1.27]) + ' ' + line([0, -2.54], [0, -1.27
 function ic(name, ref, spec) {
   const L = spec.left || [], Rr = spec.right || [], B = spec.bottom || [];
   const n = Math.max(L.length, Rr.length, 1);
-  const maxL = Math.max(0, ...L.map((p) => p.nm.length)), maxR = Math.max(0, ...Rr.map((p) => p.nm.length));
+  const maxL = Math.max(0, ...L.filter(Boolean).map((p) => p.nm.length)), maxR = Math.max(0, ...Rr.filter(Boolean).map((p) => p.nm.length));
   let hw = Math.max(5.08, Math.ceil(((maxL + maxR) * 1.0 + 3) / 2 / 2.54) * 2.54);
   if (B.length) hw = Math.max(hw, 5.08);
   const hh = 2.54 * Math.ceil((n + 1) / 2);
@@ -69,11 +69,13 @@ function ic(name, ref, spec) {
   let body = '';
   const typ = (p) => (p.t === 'nc' ? 'no_connect' : 'passive');
   L.forEach((p, i) => {
+    if (!p) return;
     const y = f(hh - 2.54 - 2.54 * i), x = f(-hw - 2.54);
     pins[p.n] = { x, y, dir: 'left' };
     body += '\n    ' + pinTxt({ type: typ(p), x, y, angle: 0, len: 2.54 }, p.nm, p.n, 1.016);
   });
   Rr.forEach((p, i) => {
+    if (!p) return;
     const y = f(hh - 2.54 - 2.54 * i), x = f(hw + 2.54);
     pins[p.n] = { x, y, dir: 'right' };
     body += '\n    ' + pinTxt({ type: typ(p), x, y, angle: 180, len: 2.54 }, p.nm, p.n, 1.016);
@@ -92,20 +94,22 @@ function ic(name, ref, spec) {
 
 const P = (n, nm, t) => ({ n: String(n), nm, t });
 
-ic('OPA2134', 'U', { left: [P(3, '+INA'), P(2, '-INA'), P(5, '+INB'), P(6, '-INB'), P(4, 'V-')], right: [P(1, 'OUTA'), P(7, 'OUTB'), P(8, 'V+')] });
+ic('OPA2134', 'U', { left: [P(3, '+INA'), P(2, '-INA'), P(5, '+INB'), P(6, '-INB'), P(4, 'V-')], right: [P(1, 'OUTA'), null, P(7, 'OUTB'), null, P(8, 'V+')] });
 // Pinout per TI SBOS070D: 1 VIN+, 2 VIN-, 3 ILIM, 4 V-, 5 V+, 6 VO, 7 E/S (tab = V-)
-ic('OPA548', 'U', { left: [P(1, '+IN'), P(2, '-IN'), P(3, 'ILIM'), P(7, 'E/S')], right: [P(6, 'OUT'), P(5, 'V+'), P(4, 'V-')] });
+ic('OPA548', 'U', { left: [P(2, '-IN'), P(1, '+IN'), P(7, 'E/S'), P(3, 'ILIM')], right: [P(6, 'OUT'), null, P(5, 'V+'), P(4, 'V-')] });
 ic('L78M05', 'U', { left: [P(1, 'IN')], right: [P(3, 'OUT')], bottom: [P(2, 'GND')] });
-ic('ADMOD', 'J', { left: [P(1, 'REF', 'nc'), P(2, 'VCC'), P(3, 'GND'), P(4, 'DAT'), P(5, 'CLK'), P(6, 'FNC')], right: [P(7, 'OUT')] });
+ic('ADMOD', 'J', { left: [P(1, 'REF', 'nc'), P(2, 'VCC'), null, P(4, 'DAT'), P(5, 'CLK'), P(6, 'FNC'), null, P(3, 'GND')], right: [P(7, 'OUT')] });
 ic('ISP', 'J', { left: [P(1, 'MISO'), P(3, 'SCK'), P(5, 'RESET')], right: [P(2, 'VCC'), P(4, 'MOSI'), P(6, 'GND')] });
 ic('JACK', 'J', { right: [P(1, '+'), P(2, '-')], left: [] });
-ic('CONN2', 'J', { right: [P(1, 'A'), P(2, 'B')], left: [] });
+ic('CONN2', 'J', { left: [P(1, 'A'), P(2, 'B')], right: [] });
 ic('POT', 'RV', { left: [P(1, '1')], right: [P(3, '3')], bottom: [P(2, 'W')] });
 // ATmega328P DIP-28 pinout
 const atL = [[1, 'PC6/RESET'], [2, 'PD0'], [3, 'PD1'], [4, 'PD2'], [5, 'PD3'], [6, 'PD4'], [7, 'VCC'], [8, 'GND'], [9, 'PB6'], [10, 'PB7'], [11, 'PD5'], [12, 'PD6'], [13, 'PD7'], [14, 'PB0']];
 const atR = [[15, 'PB1'], [16, 'PB2'], [17, 'PB3'], [18, 'PB4'], [19, 'PB5'], [20, 'AVCC'], [21, 'AREF'], [22, 'GND'], [23, 'PC0'], [24, 'PC1'], [25, 'PC2'], [26, 'PC3'], [27, 'PC4'], [28, 'PC5']];
 const atUsed = new Set([1, 4, 5, 6, 7, 8, 16, 17, 18, 19, 20, 21, 22, 23]);
-ic('ATmega328P', 'U', { left: atL.map(([n, nm]) => P(n, nm, atUsed.has(n) ? undefined : 'nc')), right: atR.map(([n, nm]) => P(n, nm, atUsed.has(n) ? undefined : 'nc')) });
+// power pins are listed last so their symbols do not crowd the signal labels
+const atOrder = (a, last) => [...a.filter(([n]) => !last.includes(n)), ...a.filter(([n]) => last.includes(n))];
+ic('ATmega328P', 'U', { left: atOrder(atL, [7, 8]).map(([n, nm]) => P(n, nm, atUsed.has(n) ? undefined : 'nc')), right: atOrder(atR, [20, 21, 22]).map(([n, nm]) => P(n, nm, atUsed.has(n) ? undefined : 'nc')) });
 
 // power symbols
 for (const [nm, dir] of Object.entries(POWER)) {
@@ -145,110 +149,126 @@ const FP = {
   DIP8: 'Package_DIP:DIP-8_W7.62mm',
 };
 const sections = [];
-const S = (title, parts) => sections.push({ title, parts });
+// opts (hand-placed sections): wires = polylines [[gx,gy],...], pwr = [[net,gx,gy]], h = height in grid units
+const S = (title, parts, opts = {}) => sections.push({ title, parts, opts });
 const R = (v, a, b, fp) => ({ k: 'R', v, fp: fp || FP.R, n: { 1: a, 2: b } });
 const C = (v, a, b, fp) => ({ k: 'C', v, fp: fp || FP.C, n: { 1: a, 2: b } });
 const CP = (v, fp, plus, minus) => ({ k: 'CP', v, fp, n: { 1: plus, 2: minus } });
 
 S('1. DC INPUT: 24 V regulated DC wall-wart (centre +), fuse, power switch, series Schottky for reverse protection', [
-  { k: 'JACK', v: 'DC jack 5.5/2.1', fp: 'Connector_BarrelJack:BarrelJack_Horizontal', n: { 1: 'VJACK', 2: 'GND' } },
-  { k: 'FUSE', v: 'Fuse 5x20 T500mA slow + holder', fp: 'Fuse:Fuseholder_Clip-5x20mm_Keystone_3517_Inline_P23.11x6.76mm_D1.70mm_Horizontal', n: { 1: 'VJACK', 2: 'VFUSE' } },
-  { k: 'SW', v: 'Power switch SPST toggle (DC-rated 30V, >=1A)', fp: 'Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical', n: { 1: 'VFUSE', 2: 'VSW' } },
-  { k: 'D', v: '1N5819 Schottky (reverse protection)', fp: FP.D41, n: { 1: '+VS', 2: 'VSW' } },
-  CP('470u/35V', FP.CP470, '+VS', 'GND'),
-  C('100n', '+VS', 'GND'),
-  CP('10u/35V', FP.CP10, '+VS', 'GND'),
-  { k: 'PWR_FLAG', v: 'PWR_FLAG', n: { 1: '+VS' } },
+  { k: 'JACK', v: 'DC jack 5.5/2.1', fp: 'Connector_BarrelJack:BarrelJack_Horizontal', n: { 1: 'VJACK', 2: 'GND' }, at: [0, 0] },
+  { k: 'FUSE', v: 'Fuse 5x20 T500mA slow + holder', sv: 'T500mA', fp: 'Fuse:Fuseholder_Clip-5x20mm_Keystone_3517_Inline_P23.11x6.76mm_D1.70mm_Horizontal', n: { 1: 'VJACK', 2: 'VFUSE' }, at: [9, -1], rot: 90 },
+  { k: 'SW', v: 'Power switch SPST toggle (DC-rated 30V, >=1A)', sv: 'SPST 30V 1A', fp: 'Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical', n: { 1: 'VFUSE', 2: 'VSW' }, at: [15, -1], rot: 90 },
+  { k: 'D', v: '1N5819 Schottky (reverse protection)', sv: '1N5819', fp: FP.D41, n: { 1: '+VS', 2: 'VSW' }, at: [21, -1], rot: 270 },
+  { ...CP('470u/35V', FP.CP470, '+VS', 'GND'), at: [27, 1] },
+  { ...C('100n', '+VS', 'GND'), at: [33, 1] },
+  { ...CP('10u/35V', FP.CP10, '+VS', 'GND'), at: [39, 1] },
+  { k: 'PWR_FLAG', v: 'PWR_FLAG', n: { 1: '+VS' }, at: [43, -1] },
   { k: 'PWR_FLAG', v: 'PWR_FLAG', n: { 1: 'GND' } },
-]);
+], { h: 9, wires: [[[3, -1], [7, -1]], [[11, -1], [13, -1]], [[17, -1], [19, -1]], [[23, -1], [47, -1]]], pwr: [['+VS', 47, -1]] });
 
 S('2. MID-RAIL REFERENCE  VMID = +VS/2 (12 V), passive divider with large reservoir cap', [
-  R('10k 0.1%', '+VS', 'VMID'),
-  R('10k 0.1%', 'VMID', 'GND'),
-  CP('470u/25V', FP.CP470, 'VMID', 'GND'),
-  C('100n', 'VMID', 'GND'),
-  { k: 'PWR_FLAG', v: 'PWR_FLAG', n: { 1: 'VMID' } },
-]);
+  { ...R('10k 0.1%', '+VS', 'VMID'), at: [0, 0] },
+  { ...R('10k 0.1%', 'VMID', 'GND'), at: [0, 6] },
+  { ...CP('470u/25V', FP.CP470, 'VMID', 'GND'), at: [7, 6] },
+  { ...C('100n', 'VMID', 'GND'), at: [14, 6] },
+  { k: 'PWR_FLAG', v: 'PWR_FLAG', n: { 1: 'VMID' }, at: [18, 4] },
+], { h: 12, top: 4, wires: [[[0, 2], [0, 4], [22, 4]]], pwr: [['VMID', 22, 4]] });
 
 S('3. LOGIC SUPPLY  +5 V (L78M05 straight from +VS, about 0.5 W) and filtered AVCC', [
-  { k: 'L78M05', v: 'L78M05CV', fp: FP.TO220, n: { 1: '+VS', 2: 'GND', 3: '+5V' } },
-  CP('10u/35V', FP.CP10, '+5V', 'GND'),
-  C('100n', '+5V', 'GND'),
-  { k: 'L', v: '10uH', fp: FP.L, n: { 1: '+5V', 2: 'AVCC' } },
-  C('100n', 'AVCC', 'GND'),
-  { k: 'PWR_FLAG', v: 'PWR_FLAG', n: { 1: '+5V' } },
-  { k: 'PWR_FLAG', v: 'PWR_FLAG', n: { 1: 'AVCC' } },
-]);
+  { k: 'L78M05', v: 'L78M05CV', fp: FP.TO220, n: { 1: '+VS', 2: 'GND', 3: '+5V' }, at: [0, 0] },
+  { ...CP('10u/35V', FP.CP10, '+5V', 'GND'), at: [9, 2] },
+  { ...C('100n', '+5V', 'GND'), at: [15, 2] },
+  { k: 'L', v: '10uH', fp: FP.L, n: { 1: '+5V', 2: 'AVCC' }, at: [21, 0], rot: 90 },
+  { ...C('100n', 'AVCC', 'GND'), at: [26, 2] },
+  { k: 'PWR_FLAG', v: 'PWR_FLAG', n: { 1: '+5V' }, at: [6, 0] },
+  { k: 'PWR_FLAG', v: 'PWR_FLAG', n: { 1: 'AVCC' }, at: [29, 0] },
+], { h: 9, wires: [[[3, 0], [19, 0]], [[23, 0], [31, 0]]], pwr: [['+5V', 12, 0], ['AVCC', 31, 0]] });
 
 S('4. CONTROL: ATmega328P, 33/45 switch, fine-tune pot, speed LEDs, ISP header', [
-  { k: 'ATmega328P', v: 'ATmega328P-PU', fp: 'Package_DIP:DIP-28_W7.62mm', n: { 5: 'LED1_D', 6: 'LED2_D', 7: '+5V', 8: 'GND', 22: 'GND', 16: 'FSYNC', 17: 'SDATA', 18: 'MISO', 19: 'SCLK', 20: 'AVCC', 21: 'AREF', 23: 'FINE', 1: 'RESET', 4: 'SW_SEL' } },
-  C('100n', '+5V', 'GND'),
-  C('100n', '+5V', 'GND'),
-  C('100n', 'AREF', 'GND'),
-  R('10k', '+5V', 'RESET'),
-  { k: 'ISP', v: 'ISP 2x3', fp: 'Connector_PinHeader_2.54mm:PinHeader_2x03_P2.54mm_Vertical', n: { 1: 'MISO', 2: '+5V', 3: 'SCLK', 4: 'SDATA', 5: 'RESET', 6: 'GND' } },
-  R('10k', '+5V', 'SW_SEL'),
-  C('100n', 'SW_SEL', 'GND'),
-  { k: 'SW', v: 'Toggle 33/45 (closed = 45)', fp: 'Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical', n: { 1: 'SW_SEL', 2: 'GND' } },
-  { k: 'POT', v: '10k lin fine-tune', fp: 'Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical', n: { 1: 'AVCC', 2: 'FINE', 3: 'GND' } },
-  C('100n', 'FINE', 'GND'),
-  R('470', 'LED1_D', 'LED1_A'),
-  { k: 'LED', v: 'LED 33 (green)', fp: 'LED_THT:LED_D3.0mm', n: { 1: 'GND', 2: 'LED1_A' } },
-  R('470', 'LED2_D', 'LED2_A'),
-  { k: 'LED', v: 'LED 45 (amber)', fp: 'LED_THT:LED_D3.0mm', n: { 1: 'GND', 2: 'LED2_A' } },
-]);
+  { k: 'ATmega328P', v: 'ATmega328P-PU', fp: 'Package_DIP:DIP-28_W7.62mm', n: { 5: 'LED1_D', 6: 'LED2_D', 7: '+5V', 8: 'GND', 22: 'GND', 16: 'FSYNC', 17: 'SDATA', 18: 'MISO', 19: 'SCLK', 20: 'AVCC', 21: 'AREF', 23: 'FINE',   1: 'RESET', 4: 'SW_SEL' }, at: [24, 0] },
+    { ...C('100n', '+5V', 'GND'), at: [38, -9] },
+    { ...C('100n', '+5V', 'GND'), at: [42, -9] },
+    { ...C('100n', 'AREF', 'GND'), at: [46, -9] },
+    { ...R('10k', '+5V', 'RESET'), at: [15, -9], lab: 'left' },
+  { k: 'ISP', v: 'ISP 2x3', fp: 'Connector_PinHeader_2.54mm:PinHeader_2x03_P2.54mm_Vertical', n: { 1: 'MISO', 2: '+5V', 3: 'SCLK', 4: 'SDATA',   5: 'RESET', 6: 'GND' }, at: [54, -1] },
+    { ...R('10k', '+5V', 'SW_SEL'), at: [11, -6] },
+    { ...C('100n', 'SW_SEL', 'GND'), at: [7, -2] },
+  { k: 'SW', v: 'Toggle 33/45 (closed = 45)', sv: 'Toggle 33/45', fp: 'Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical', n: { 1: 'SW_SEL', 2:   'GND' }, at: [0, -2], lab: 'left' },
+    { k: 'POT', v: '10k lin fine-tune', fp: 'Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical', n: { 1: 'AVCC', 2: 'FINE', 3: 'GND' }, at: [28, 14] },
+    { ...C('100n', 'FINE', 'GND'), at: [36, 14] },
+    { ...R('470', 'LED1_D', 'LED1_A'), at: [48, 14], rot: 90 },
+  { k: 'LED', v: 'LED 33 (green)', sv: 'green 33', fp: 'LED_THT:LED_D3.0mm', n: { 1: 'GND', 2: 'LED1_A' },   at: [52, 16], rot: 180 },
+    { ...R('470', 'LED2_D', 'LED2_A'), at: [66, 14], rot: 90 },
+  { k: 'LED', v: 'LED 45 (amber)', sv: 'amber 45', fp: 'LED_THT:LED_D3.0mm', n: { 1: 'GND', 2: 'LED2_A' },   at: [70, 16], rot: 180 },
+  ], { top: 14, h: 22, wires: [[[19, -7], [15, -7]], [[19, -4], [0, -4]], [[50, 14], [52, 14]], [[68, 14], [70, 14]]], labels: [['RESET', 17, -7, 'up']] });
 
 S('5. SIGNAL GENERATOR: AD9833 DDS breakout module (through-hole header; on-board 25 MHz oscillator)', [
-  { k: 'ADMOD', v: 'AD9833 module 7-pin (REF VCC GND DAT CLK FNC OUT)', fp: 'Connector_PinHeader_2.54mm:PinHeader_1x07_P2.54mm_Vertical', n: { 2: '+5V', 3: 'GND', 4: 'SDATA', 5: 'SCLK', 6: 'FSYNC', 7: 'DDS_OUT' } },
-  C('100n', '+5V', 'GND'),
-  CP('10u/35V', FP.CP10, '+5V', 'GND'),
-]);
+  { k: 'ADMOD', v: 'AD9833 module 7-pin (REF VCC GND DAT CLK FNC OUT)', sv: 'AD9833 module', fp: 'Connector_PinHeader_2.54mm:PinHeader_1x07_P2.54mm_Vertical', n: { 2: '+5V', 3: 'GND', 4: 'SDATA', 5: 'SCLK', 6: 'FSYNC', 7: 'DDS_OUT' },   at: [8, 0] },
+    { ...C('100n', '+5V', 'GND'), at: [22, -1] },
+    { ...CP('10u/35V', FP.CP10, '+5V', 'GND'), at: [28, -1] },
+], { top: 6, h: 12 });
 
 S('6. ANALOG CHAIN: DC block, 2nd-order Sallen-Key LPF (fc~330Hz), OPA2134 level stage straight from +VS, gain x3.2-5.2 (level trim), AC coupling   [all referenced to VMID]', [
-  C('2.2u film', 'DDS_OUT', 'SIG_IN', FP.CFILM),
-  R('100k', 'SIG_IN', 'VMID'),
-  R('10k', 'SIG_IN', 'SK1'),
-  R('10k', 'SK1', 'SK2'),
-  C('33n film', 'SK2', 'VMID', FP.CFILM),
-  C('68n film', 'SK1', 'FILT', FP.CFILM),
-  { k: 'OPA2134', v: 'OPA2134PA', fp: FP.DIP8, n: { 3: 'SK2', 2: 'FILT', 1: 'FILT', 5: 'FILT', 6: 'FB8', 7: 'PRE', 8: '+VS', 4: 'GND' } },
-  C('100n', '+VS', 'GND'),
-  R('22k 0.1%', 'PRE', 'GAINX'),
-  { k: 'POT', v: '20k trimmer (level)', fp: 'Potentiometer_THT:Potentiometer_Bourns_3296W_Vertical', n: { 1: 'GAINX', 2: 'FB8', 3: 'FB8' } },
-  R('10k 0.1%', 'FB8', 'VMID'),
-  C('2.2u film', 'PRE', 'NA', FP.CFILM),
-  R('100k', 'NA', 'VMID'),
-]);
+  { ...C('2.2u film', 'DDS_OUT', 'SIG_IN', FP.CFILM), at: [0, 0], rot: 90 },
+  { ...R('100k', 'SIG_IN', 'VMID'), at: [4, -2], rot: 180 },
+  { ...R('10k', 'SIG_IN', 'SK1'), at: [8, 0], rot: 90 },
+  { ...R('10k', 'SK1', 'SK2'), at: [14, 0], rot: 90 },
+  { ...C('33n film', 'SK2', 'VMID', FP.CFILM), sv: '33n', at: [17, -2], rot: 180 },
+  { ...C('68n film', 'SK1', 'FILT', FP.CFILM), sv: '68n', at: [11, -2], rot: 180, lab: 'left' },
+  { k: 'OPA2134', v: 'OPA2134PA', fp: FP.DIP8, n: { 3: 'SK2', 2: 'FILT', 1: 'FILT', 5: 'FILT', 6: 'FB8', 7: 'PRE', 8: '+VS', 4: 'GND' }, at: [27, 2] },
+  { ...C('100n', '+VS', 'GND'), at: [55, 6] },
+  { ...R('22k 0.1%', 'PRE', 'GAINX'), sv: '22k', at: [36, 4] },
+  { k: 'POT', v: '20k trimmer (level)', sv: '20k trimmer', fp: 'Potentiometer_THT:Potentiometer_Bourns_3296W_Vertical', n: { 1: 'GAINX', 2: 'FB8', 3: 'FB8' }, at: [40, 8] },
+  { ...R('10k 0.1%', 'FB8', 'VMID'), at: [43, 12] },
+  { ...C('2.2u film', 'PRE', 'NA', FP.CFILM), at: [43, 2], rot: 90 },
+  { ...R('100k', 'NA', 'VMID'), at: [49, 0], rot: 180 },
+], {
+  top: 8, h: 26,
+  wires: [[[2, 0], [6, 0]], [[10, 0], [12, 0]], [[16, 0], [23, 0]], [[31, 2], [41, 2]], [[36, 6], [36, 8], [37, 8]], [[40, 10], [43, 10], [43, 8]], [[43, 8], [45, 8]], [[45, 2], [51, 2]]],
+  labels: [['FB8', 45, 8, 'right'], ['NA', 51, 2, 'right']],
+});
 
 S('7. BTL POWER STAGE: 2 x OPA548 (A: gain +7.06, B: unity inverter about VMID) -> floating motor drive.  Rcl 82k: ILIM = 71250/(13750+Rcl) = 0.74 A (motor needs ~0.2 A peak).  E/S open (enabled) + 1n to V-', [
-  { k: 'OPA548', v: 'OPA548T (A)', fp: 'Package_TO_SOT_THT:TO-220-7_P2.54x3.7mm_StaggerOdd_Lead3.8mm_Vertical', n: { 1: 'NA', 2: 'FB_A', 3: 'ILIM_A', 7: 'ES_A', 6: 'OUT_A', 5: '+VS', 4: 'GND' } },
-  R('20k 0.1%', 'OUT_A', 'FB_A'),
-  R('3.3k 0.1%', 'FB_A', 'VMID'),
-  R('82k Rcl', 'ILIM_A', 'GND'),
-  C('1n', 'ES_A', 'GND'),
-  C('100n', '+VS', 'GND'),
-  CP('100u/35V', FP.CP100, '+VS', 'GND'),
-  { k: 'OPA548', v: 'OPA548T (B)', fp: 'Package_TO_SOT_THT:TO-220-7_P2.54x3.7mm_StaggerOdd_Lead3.8mm_Vertical', n: { 1: 'VMID_B', 2: 'FB_B', 3: 'ILIM_B', 7: 'ES_B', 6: 'OUT_B', 5: '+VS', 4: 'GND' } },
-  R('10k 0.1%', 'OUT_A', 'FB_B'),
-  R('10k 0.1%', 'OUT_B', 'FB_B'),
-  R('82k Rcl', 'ILIM_B', 'GND'),
-  C('1n', 'ES_B', 'GND'),
-  C('100n', '+VS', 'GND'),
-  CP('100u/35V', FP.CP100, '+VS', 'GND'),
-]);
+  { k: 'OPA548', v: 'OPA548T (A)', fp: 'Package_TO_SOT_THT:TO-220-7_P2.54x3.7mm_StaggerOdd_Lead3.8mm_Vertical', n: { 1: 'NA', 2: 'FB_A', 3: 'ILIM_A', 7: 'ES_A', 6: 'OUT_A', 5: '+VS', 4: 'GND' }, at: [0, 0] },
+  { ...R('20k 0.1%', 'OUT_A', 'FB_A'), at: [0, -7], rot: 270 },
+  { ...R('3.3k 0.1%', 'FB_A', 'VMID'), sv: '3.3k', at: [-9, -4], rot: 180, lab: 'left' },
+  { ...R('82k Rcl', 'ILIM_A', 'GND'), sv: '82k', at: [-6, 3] },
+  { ...C('1n', 'ES_A', 'GND'), at: [-9, 2], lab: 'left' },
+  { ...C('100n', '+VS', 'GND'), at: [12, 2] },
+  { ...CP('100u/35V', FP.CP100, '+VS', 'GND'), at: [16, 2] },
+  { k: 'OPA548', v: 'OPA548T (B)', fp: 'Package_TO_SOT_THT:TO-220-7_P2.54x3.7mm_StaggerOdd_Lead3.8mm_Vertical', n: { 1: 'VMID_B', 2: 'FB_B', 3: 'ILIM_B', 7: 'ES_B', 6: 'OUT_B', 5: '+VS', 4: 'GND' }, at: [0, 18] },
+  { ...R('10k 0.1%', 'OUT_A', 'FB_B'), at: [-12, 16], rot: 90 },
+  { ...R('10k 0.1%', 'OUT_B', 'FB_B'), at: [0, 11], rot: 270 },
+  { ...R('82k Rcl', 'ILIM_B', 'GND'), sv: '82k', at: [-6, 21] },
+  { ...C('1n', 'ES_B', 'GND'), at: [-9, 20], lab: 'left' },
+  { ...C('100n', '+VS', 'GND'), at: [12, 20] },
+  { ...CP('100u/35V', FP.CP100, '+VS', 'GND'), at: [16, 20] },
+], {
+  top: 10, h: 36, dx: 8,
+  wires: [
+    [[-3, -2], [-9, -2]], [[3, -2], [8, -2]], [[6, -2], [6, -7], [2, -7]], [[-6, -2], [-6, -7], [-2, -7]], [[-3, 0], [-9, 0]], [[-3, 1], [-6, 1]],
+    [[-3, 16], [-10, 16]], [[3, 16], [8, 16]], [[6, 16], [6, 11], [2, 11]], [[-6, 16], [-6, 11], [-2, 11]], [[-3, 18], [-9, 18]], [[-3, 19], [-6, 19]],
+  ],
+  labels: [['OUT_A', 8, -2, 'right'], ['OUT_B', 8, 16, 'right']],
+});
 
 S('8. OUTPUT: Zobel networks, flyback clamps, motor connector (floating; do NOT ground either lead)', [
-  R('10R', 'OUT_A', 'ZA'),
-  C('100n', 'ZA', 'GND'),
-  R('10R', 'OUT_B', 'ZB'),
-  C('100n', 'ZB', 'GND'),
-  R('10k', 'VMID', 'VMID_B'),
-  { k: 'D', v: '1N5819 Schottky', fp: FP.D41, n: { 1: '+VS', 2: 'OUT_A' } },
-  { k: 'D', v: '1N5819 Schottky', fp: FP.D41, n: { 1: 'OUT_A', 2: 'GND' } },
-  { k: 'D', v: '1N5819 Schottky', fp: FP.D41, n: { 1: '+VS', 2: 'OUT_B' } },
-  { k: 'D', v: '1N5819 Schottky', fp: FP.D41, n: { 1: 'OUT_B', 2: 'GND' } },
-  { k: 'CONN2', v: 'Motor 16V AC 2VA (M400)', fp: 'TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal', n: { 1: 'OUT_A', 2: 'OUT_B' } },
-]);
+  { ...R('10R', 'OUT_A', 'ZA'), at: [4, 2] },
+  { ...C('100n', 'ZA', 'GND'), at: [4, 6] },
+  { ...R('10R', 'OUT_B', 'ZB'), at: [4, 18] },
+  { ...C('100n', 'ZB', 'GND'), at: [4, 22] },
+  { ...R('10k', 'VMID', 'VMID_B'), at: [36, 10] },
+  { k: 'D', v: '1N5819 Schottky', sv: '1N5819', fp: FP.D41, n: { 1: '+VS', 2: 'OUT_A' }, at: [10, -2] },
+  { k: 'D', v: '1N5819 Schottky', sv: '1N5819', fp: FP.D41, n: { 1: 'OUT_A', 2: 'GND' }, at: [10, 2] },
+  { k: 'D', v: '1N5819 Schottky', sv: '1N5819', fp: FP.D41, n: { 1: '+VS', 2: 'OUT_B' }, at: [10, 14] },
+  { k: 'D', v: '1N5819 Schottky', sv: '1N5819', fp: FP.D41, n: { 1: 'OUT_B', 2: 'GND' }, at: [10, 18] },
+  { k: 'CONN2', v: 'Motor 16V AC 2VA (M400)', sv: 'Motor 16V AC', fp: 'TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal', n: { 1: 'OUT_A', 2: 'OUT_B' }, at: [30, 7] },
+], {
+  top: 6, h: 30, dx: 4,
+  wires: [[[0, 0], [20, 0], [20, 6], [27, 6]], [[0, 16], [22, 16], [22, 7], [27, 7]]],
+  labels: [['OUT_A', 0, 0, 'left'], ['OUT_B', 0, 16, 'left']],
+});
 
 // ---------- layout + emit ----------
 const refPrefix = { R: 'R', C: 'C', CP: 'C', L: 'L', D: 'D', DZ: 'D', LED: 'D', FUSE: 'F', SW: 'SW', PWRSW: 'SW', JACK: 'J', CONN2: 'J', ISP: 'J', PMOS: 'Q', POT: 'RV', TCXO: 'X1', PWR_FLAG: '#FLG' };
@@ -264,15 +284,44 @@ const bom = {};
 
 function addNet(net, ref, pin) { (netPins[net] = netPins[net] || []).push(`${ref}.${pin}`); }
 
-function wire(x1, y1, x2, y2) {
-  emit(`  (wire (pts (xy ${f(x1)} ${f(y1)}) (xy ${f(x2)} ${f(y2)})) (stroke (width 0) (type default)) (uuid ${q(randomUUID())}))`);
+// wires are collected and emitted at the end so they can be split at pins / T-points and get junction dots
+const segs = [];
+const pts = []; // component connection points (pins, power symbols, labels)
+const pt = (x, y) => pts.push([x, y]);
+function wire(x1, y1, x2, y2) { segs.push([x1, y1, x2, y2]); }
+const onSeg = (s, x, y) => {
+  const e = 0.01;
+  if (Math.abs(s[0] - s[2]) < e) return Math.abs(x - s[0]) < e && y > Math.min(s[1], s[3]) + e && y < Math.max(s[1], s[3]) - e;
+  return Math.abs(y - s[1]) < e && x > Math.min(s[0], s[2]) + e && x < Math.max(s[0], s[2]) - e;
+};
+function emitWires() {
+  const cand = [...pts];
+  for (const s of segs) { cand.push([s[0], s[1]], [s[2], s[3]]); }
+  const out2 = [];
+  for (const s of segs) {
+    if (Math.abs(s[0] - s[2]) > 0.01 && Math.abs(s[1] - s[3]) > 0.01) throw new Error('diagonal wire ' + s);
+    const mid = cand.filter(([x, y]) => onSeg(s, x, y));
+    const horiz = Math.abs(s[1] - s[3]) < 0.01;
+    const key = (p) => (horiz ? p[0] : p[1]);
+    const chain = [[s[0], s[1]], ...mid, [s[2], s[3]]].sort((a, b) => (key([s[0], s[1]]) <= key([s[2], s[3]]) ? key(a) - key(b) : key(b) - key(a)));
+    const uniq = chain.filter((p, i) => i === 0 || Math.abs(key(p) - key(chain[i - 1])) > 0.01);
+    for (let i = 0; i + 1 < uniq.length; i++) out2.push([uniq[i][0], uniq[i][1], uniq[i + 1][0], uniq[i + 1][1]]);
+  }
+  const cnt = new Map();
+  const bump = (x, y) => { const k = f(x) + ',' + f(y); cnt.set(k, (cnt.get(k) || 0) + 1); };
+  for (const [x, y] of pts) bump(x, y);
+  for (const s of out2) { bump(s[0], s[1]); bump(s[2], s[3]); }
+  for (const s of out2) emit(`  (wire (pts (xy ${f(s[0])} ${f(s[1])}) (xy ${f(s[2])} ${f(s[3])})) (stroke (width 0) (type default)) (uuid ${q(randomUUID())}))`);
+  for (const [k, n] of cnt) if (n >= 3) { const [x, y] = k.split(','); emit(`  (junction (at ${x} ${y}) (diameter 0) (color 0 0 0 0) (uuid ${q(randomUUID())}))`); }
 }
 function label(net, x, y, dir) {
+  pt(x, y);
   const ang = { right: 0, up: 90, left: 180, down: 270 }[dir];
   const j = dir === 'left' || dir === 'down' ? 'right' : 'left';
   emit(`  (label ${q(net)} (at ${f(x)} ${f(y)} ${ang}) (effects ${FONT} (justify ${j} bottom)) (uuid ${q(randomUUID())}))`);
 }
 function powerSym(net, x, y, dir) {
+  pt(x, y);
   const up = POWER[net] === 'up';
   let rot = 0;
   if (up && dir === 'down') rot = 180;
@@ -299,13 +348,46 @@ emit('  )');
 for (const sec of sections) {
   emit(`  (text ${q(sec.title)} (exclude_from_sim no) (at 20.32 ${f(snap(curY))} 0) (effects (font (size 3 3) bold) (justify left bottom)) (uuid ${q(randomUUID())}))`);
   curY += 10;
+  const lastPow = {};
+  const placedSec = sec.parts.some((p) => p.at);
+  const ox = 40.64 + (sec.opts.dx || 0) * 2.54, oy = snap(curY) + (sec.opts.top || 0) * 2.54, g = 2.54;
+  const G = ([gx, gy]) => [ox + gx * g, oy + gy * g];
+  const own = []; // explicit wire segments of this section (mm)
+  for (const pl of sec.opts.wires || []) {
+    for (let i = 0; i + 1 < pl.length; i++) { const [a, b] = [G(pl[i]), G(pl[i + 1])]; own.push([a[0], a[1], b[0], b[1]]); wire(a[0], a[1], b[0], b[1]); }
+  }
+  const ownPts = [];
+  for (const [net, gx, gy, d] of sec.opts.labels || []) { const [lx, ly] = G([gx, gy]); label(net, lx, ly, d); }
+  for (const [net, gx, gy] of sec.opts.pwr || []) { const [px2, py2] = G([gx, gy]); powerSym(net, px2, py2, POWER[net]); ownPts.push([px2, py2]); }
+  const isWired = (x2, y2) => ownPts.some(([a, b]) => Math.abs(a - x2) < 0.01 && Math.abs(b - y2) < 0.01) ||
+    own.some((s) => (Math.abs(s[0] - s[2]) < 0.01 ? Math.abs(x2 - s[0]) < 0.01 && y2 >= Math.min(s[1], s[3]) - 0.01 && y2 <= Math.max(s[1], s[3]) + 0.01
+      : Math.abs(y2 - s[1]) < 0.01 && x2 >= Math.min(s[0], s[2]) - 0.01 && x2 <= Math.max(s[0], s[2]) + 0.01));
+  const ROT = { up: 'left', left: 'down', down: 'right', right: 'up' };
   let x = 40, rowH = 0, rowTop = curY;
   for (const p of sec.parts) {
     const lib = libs[p.k];
     const w = lib.w, h = lib.h;
-    if (x + w > maxX) { x = 40; rowTop += rowH + 10; rowH = 0; }
-    const cx = snap(x + w / 2), cy = snap(rowTop + h / 2);
-    x += w; rowH = Math.max(rowH, h);
+    // a PWR_FLAG on a net that already has a power symbol in this section is wired next to that symbol
+    const flagNet = p.k === 'PWR_FLAG' ? p.n[1] : null;
+    const anchor = !p.at && flagNet && lastPow[flagNet];
+    let cx, cy, rotF = p.rot || 0;
+    if (p.at) {
+      [cx, cy] = G(p.at);
+    } else if (anchor) {
+      cx = anchor.x + 7.62; cy = anchor.y;
+      rotF = POWER[flagNet] === 'up' ? 0 : 180;
+      wire(anchor.x, anchor.y, cx, cy);
+    } else {
+      if (x + w > maxX) { x = 40; rowTop += rowH + 10; rowH = 0; }
+      cx = snap(x + w / 2); cy = snap(rowTop + h / 2);
+      x += w; rowH = Math.max(rowH, h);
+    }
+    const th = (rotF * Math.PI) / 180, cs = Math.round(Math.cos(th)), sn = Math.round(Math.sin(th));
+    const tp = (pin) => {
+      let d = pin.dir;
+      for (let i = 0; i < rotF / 90; i++) d = ROT[d];
+      return { x: cx + pin.x * cs - pin.y * sn, y: cy - (pin.x * sn + pin.y * cs), dir: d };
+    };
     const prefix = p.k === 'PWR_FLAG' ? '#FLG' : (refPrefix[p.k] || (libs[p.k].text.match(/"Reference" "(\w+)"/) || [])[1] || 'U');
     const ref = p.k === 'TCXO' ? nextRef('X') : (p.k === 'PWR_FLAG' ? `#FLG${String(++flgN).padStart(4, '0')}` : nextRef(prefix));
     const fp = p.fp || '';
@@ -314,31 +396,39 @@ for (const sec of sections) {
       (bom[key] = bom[key] || { v: p.v, fp, refs: [] }).refs.push(ref);
     }
     // symbol instance
-    const refAt = lib.vertical ? `${f(cx + 2.54)} ${f(cy - 1.27)}` : `${f(cx)} ${f(cy - lib.hh - 1.27 - (Object.values(lib.pins).some((q2) => q2.dir === 'up') ? 3 : 0))}`;
-    const valAt = lib.vertical ? `${f(cx + 2.54)} ${f(cy + 1.27)}` : `${f(cx)} ${f(cy + lib.hh + 2.54 + (Object.values(lib.pins).some((q2) => q2.dir === 'down') ? 3.5 : 0))}`;
-    const just = lib.vertical ? '(justify left)' : '';
+    const horiz = lib.vertical && (rotF === 90 || rotF === 270);
+    let refAt = lib.vertical ? `${f(cx + 2.54)} ${f(cy - 1.27)}` : `${f(cx)} ${f(cy - lib.hh - 1.27 - (Object.values(lib.pins).some((q2) => q2.dir === 'up') ? 3 : 0))}`;
+    let valAt = lib.vertical ? `${f(cx + 2.54)} ${f(cy + 1.27)}` : `${f(cx)} ${f(cy + lib.hh + 2.54 + (Object.values(lib.pins).some((q2) => q2.dir === 'down') ? 3.5 : 0))}`;
+    let just = lib.vertical ? '(justify left)' : '';
+    if (horiz) { refAt = `${f(cx)} ${f(cy - 3.8)}`; valAt = `${f(cx)} ${f(cy + 3.8)}`; just = ''; }
+    if (p.lab === 'left' && lib.vertical && !horiz) { refAt = `${f(cx - 2.54)} ${f(cy - 1.27)}`; valAt = `${f(cx - 2.54)} ${f(cy + 1.27)}`; just = '(justify right)'; }
     const hideRef = p.k === 'PWR_FLAG' ? ' (hide yes)' : '';
-    emit(`  (symbol (lib_id ${q('speedbox:' + p.k)}) (at ${f(cx)} ${f(cy)} 0) (unit 1) (exclude_from_sim no) (in_bom ${p.k === 'PWR_FLAG' ? 'no' : 'yes'}) (on_board ${p.k === 'PWR_FLAG' ? 'no' : 'yes'}) (dnp no) (uuid ${q(randomUUID())})
-    (property "Reference" ${q(ref)} (at ${refAt} 0) (effects ${FONT} ${just}${hideRef}))
-    (property "Value" ${q(p.v)} (at ${valAt} 0) (effects ${FONT} ${just}${p.k === 'PWR_FLAG' ? ' (hide yes)' : ''}))
+    const hideVal = p.k === 'PWR_FLAG' || p.sv ? ' (hide yes)' : '';
+    emit(`  (symbol (lib_id ${q('speedbox:' + p.k)}) (at ${f(cx)} ${f(cy)} ${rotF}) (unit 1) (exclude_from_sim no) (in_bom ${p.k === 'PWR_FLAG' ? 'no' : 'yes'}) (on_board ${p.k === 'PWR_FLAG' ? 'no' : 'yes'}) (dnp no) (uuid ${q(randomUUID())})
+    (property "Reference" ${q(ref)} (at ${refAt} ${horiz ? 90 : 0}) (effects ${FONT} ${just}${hideRef}))
+    (property "Value" ${q(p.v)} (at ${valAt} ${horiz ? 90 : 0}) (effects ${FONT} ${just}${hideVal}))
     (property "Footprint" ${q(fp)} (at ${f(cx)} ${f(cy)} 0) (effects ${FONT} (hide yes)))
     (property "Datasheet" "~" (at ${f(cx)} ${f(cy)} 0) (effects ${FONT} (hide yes)))
 ${Object.keys(p.n).map((n) => `    (pin ${q(n)} (uuid ${q(randomUUID())}))`).join('\n')}
     (instances (project "speedbox" (path "/${ROOT}" (reference ${q(ref)}) (unit 1)))))`);
+    if (p.sv) emit(`  (text ${q(p.sv)} (exclude_from_sim no) (at ${valAt} 0) (effects ${FONT} ${just}) (uuid ${q(randomUUID())}))`);
     // pin stubs
     for (const [n, net] of Object.entries(p.n)) {
       const pin = lib.pins[n];
       if (!pin) throw new Error(`no pin ${n} on ${p.k} (${p.v})`);
-      const px = cx + pin.x, py = cy - pin.y;
-      const d = { left: [-1, 0], right: [1, 0], up: [0, -1], down: [0, 1] }[pin.dir];
+      const { x: px, y: py, dir } = tp(pin);
+      pt(px, py);
+      addNet(net, ref, n);
+      if (anchor || p.k === 'PWR_FLAG' || isWired(px, py)) continue;
+      const d = { left: [-1, 0], right: [1, 0], up: [0, -1], down: [0, 1] }[dir];
       const ex = px + d[0] * 5.08, ey = py + d[1] * 5.08;
       wire(px, py, ex, ey);
-      if (POWER[net]) powerSym(net, ex, ey, pin.dir); else label(net, ex, ey, pin.dir);
-      addNet(net, ref, n);
+      if (POWER[net]) { powerSym(net, ex, ey, dir); lastPow[net] = { x: ex, y: ey }; } else label(net, ex, ey, dir);
     }
   }
-  curY = rowTop + rowH + 30;
+  curY = placedSec ? oy + (sec.opts.h || 14) * g + 20 : rowTop + rowH + 30;
 }
+emitWires();
 emit(`  (sheet_instances (path "/" (page "1")))`);
 emit(')');
 
