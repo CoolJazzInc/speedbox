@@ -7,7 +7,7 @@ const { randomUUID } = require('crypto');
 const OUT = __dirname;
 const ROOT = randomUUID();
 const FONT = '(font (size 1.27 1.27))';
-const POWER = { 'GND': 'down', '+VS': 'up', '+5V': 'up', 'VMID': 'up', 'AVCC': 'up' };
+const POWER = { 'GND': 'down', '+VS': 'up', '+5V': 'up', 'VMID': 'up' };
 const q = (s) => '"' + String(s).replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"';
 const f = (n) => Number(n.toFixed(3));
 const snap = (v) => Math.round(v / 2.54) * 2.54;
@@ -95,21 +95,22 @@ function ic(name, ref, spec) {
 const P = (n, nm, t) => ({ n: String(n), nm, t });
 
 ic('OPA2134', 'U', { left: [P(3, '+INA'), P(2, '-INA'), P(5, '+INB'), P(6, '-INB'), P(4, 'V-')], right: [P(1, 'OUTA'), null, P(7, 'OUTB'), null, P(8, 'V+')] });
-// Pinout per TI SBOS070D: 1 VIN+, 2 VIN-, 3 ILIM, 4 V-, 5 V+, 6 VO, 7 E/S (tab = V-)
-ic('OPA548', 'U', { left: [P(2, '-IN'), P(1, '+IN'), P(7, 'E/S'), P(3, 'ILIM')], right: [P(6, 'OUT'), null, P(5, 'V+'), P(4, 'V-')] });
+// Pinout per TI SBOS056F: 1 VIN+, 2 VIN-, 3 ILIM, 4 V-, 5 V+, 6 VO, 7 E/S (tab = V-)
+ic('OPA547', 'U', { left: [P(2, '-IN'), P(1, '+IN'), P(7, 'E/S'), P(3, 'ILIM')], right: [P(6, 'OUT'), null, P(5, 'V+'), P(4, 'V-')] });
 ic('L78M05', 'U', { left: [P(1, 'IN')], right: [P(3, 'OUT')], bottom: [P(2, 'GND')] });
-ic('ADMOD', 'J', { left: [P(1, 'REF', 'nc'), P(2, 'VCC'), null, P(4, 'DAT'), P(5, 'CLK'), P(6, 'FNC'), null, P(3, 'GND')], right: [P(7, 'OUT')] });
+ic('ADMOD', 'J', { left: [P(1, 'VCC'), P(2, 'DGND'), null, P(3, 'SDATA'), P(4, 'SCLK'), P(5, 'FSYNC'), null, P(6, 'AGND')], right: [P(7, 'OUT')] });
 ic('ISP', 'J', { left: [P(1, 'MISO'), P(3, 'SCK'), P(5, 'RESET')], right: [P(2, 'VCC'), P(4, 'MOSI'), P(6, 'GND')] });
 ic('JACK', 'J', { right: [P(1, '+'), P(2, '-')], left: [] });
 ic('CONN2', 'J', { left: [P(1, 'A'), P(2, 'B')], right: [] });
 ic('POT', 'RV', { left: [P(1, '1')], right: [P(3, '3')], bottom: [P(2, 'W')] });
-// ATmega328P DIP-28 pinout
-const atL = [[1, 'PC6/RESET'], [2, 'PD0'], [3, 'PD1'], [4, 'PD2'], [5, 'PD3'], [6, 'PD4'], [7, 'VCC'], [8, 'GND'], [9, 'PB6'], [10, 'PB7'], [11, 'PD5'], [12, 'PD6'], [13, 'PD7'], [14, 'PB0']];
-const atR = [[15, 'PB1'], [16, 'PB2'], [17, 'PB3'], [18, 'PB4'], [19, 'PB5'], [20, 'AVCC'], [21, 'AREF'], [22, 'GND'], [23, 'PC0'], [24, 'PC1'], [25, 'PC2'], [26, 'PC3'], [27, 'PC4'], [28, 'PC5']];
-const atUsed = new Set([1, 4, 5, 6, 7, 8, 16, 17, 18, 19, 20, 21, 22, 23]);
+ic('ENC', 'ENC', { left: [], right: [P(1, 'A'), P(2, 'GND'), P(3, 'B')] });
+// Arduino Nano V3 30-pin socket pinout (matches KiCad footprint Module:Arduino_Nano)
+const nanoL = [[1, 'D1/TX'], [2, 'D0/RX'], [3, 'RESET'], [4, 'GND'], [5, 'D2'], [6, 'D3'], [7, 'D4'], [8, 'D5'], [9, 'D6'], [10, 'D7'], [11, 'D8'], [12, 'D9'], [13, 'D10/SS'], [14, 'D11/MOSI'], [15, 'D12/MISO']];
+const nanoR = [[30, 'VIN'], [29, 'GND'], [28, 'RESET'], [27, '+5V'], [26, 'A7'], [25, 'A6'], [24, 'A5'], [23, 'A4'], [22, 'A3'], [21, 'A2'], [20, 'A1'], [19, 'A0'], [18, 'AREF'], [17, '3V3'], [16, 'D13/SCK']];
+const nanoUsed = new Set([4, 5, 6, 7, 13, 14, 16, 19, 20, 21, 27, 29]);
 // power pins are listed last so their symbols do not crowd the signal labels
-const atOrder = (a, last) => [...a.filter(([n]) => !last.includes(n)), ...a.filter(([n]) => last.includes(n))];
-ic('ATmega328P', 'U', { left: atOrder(atL, [7, 8]).map(([n, nm]) => P(n, nm, atUsed.has(n) ? undefined : 'nc')), right: atOrder(atR, [20, 21, 22]).map(([n, nm]) => P(n, nm, atUsed.has(n) ? undefined : 'nc')) });
+const nanoOrder = (a, last) => [...a.filter(([n]) => !last.includes(n)), ...a.filter(([n]) => last.includes(n))];
+ic('ArduinoNano', 'U', { left: nanoOrder(nanoL, [4]).map(([n, nm]) => P(n, nm, nanoUsed.has(n) ? undefined : 'nc')), right: nanoOrder(nanoR, [27, 29]).map(([n, nm]) => P(n, nm, nanoUsed.has(n) ? undefined : 'nc')) });
 
 // power symbols
 for (const [nm, dir] of Object.entries(POWER)) {
@@ -141,12 +142,15 @@ const FP = {
   C: 'Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm',
   CP10: 'Capacitor_THT:CP_Radial_D5.0mm_P2.00mm',
   CFILM: 'Capacitor_THT:C_Rect_L7.2mm_W5.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2',
-  CP100: 'Capacitor_THT:CP_Radial_D6.3mm_P2.50mm',
-  CP470: 'Capacitor_THT:CP_Radial_D10.0mm_P5.00mm',
+  CP100: 'Capacitor_THT:CP_Radial_D8.0mm_P3.50mm',
+  CP470_35: 'Capacitor_THT:CP_Radial_D10.0mm_P5.00mm',
+  CP470_50: 'Capacitor_THT:CP_Radial_D12.5mm_P5.00mm',
   L: 'Inductor_THT:L_Axial_L5.3mm_D2.2mm_P10.16mm_Horizontal_Vishay_IM-1',
   D41: 'Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal',
   TO220: 'Package_TO_SOT_THT:TO-220-3_Vertical',
   DIP8: 'Package_DIP:DIP-8_W7.62mm',
+  TB2: 'TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal',
+  TB3: 'TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal',
 };
 const sections = [];
 // opts (hand-placed sections): wires = polylines [[gx,gy],...], pwr = [[net,gx,gy]], h = height in grid units
@@ -155,61 +159,69 @@ const R = (v, a, b, fp) => ({ k: 'R', v, fp: fp || FP.R, n: { 1: a, 2: b } });
 const C = (v, a, b, fp) => ({ k: 'C', v, fp: fp || FP.C, n: { 1: a, 2: b } });
 const CP = (v, fp, plus, minus) => ({ k: 'CP', v, fp, n: { 1: plus, 2: minus } });
 
-S('1. DC INPUT: 24 V regulated DC wall-wart (centre +), fuse, power switch, series Schottky for reverse protection', [
-  { k: 'JACK', v: 'DC jack 5.5/2.1', fp: 'Connector_BarrelJack:BarrelJack_Horizontal', n: { 1: 'VJACK', 2: 'GND' }, at: [0, 0] },
+S('1. DC INPUT: 28 V regulated DC wall-wart (centre +), fuse, power switch, series Schottky for reverse protection', [
+  { k: 'JACK', v: 'DC jack 5.5/2.1 (off-board, 2-pin 5.08mm terminal)', sv: 'DC in (TB2)', fp: FP.TB2, n: { 1: 'VJACK', 2: 'GND' }, at: [0, 0] },
   { k: 'FUSE', v: 'Fuse 5x20 T500mA slow + holder', sv: 'T500mA', fp: 'Fuse:Fuseholder_Clip-5x20mm_Keystone_3517_Inline_P23.11x6.76mm_D1.70mm_Horizontal', n: { 1: 'VJACK', 2: 'VFUSE' }, at: [9, -1], rot: 90 },
-  { k: 'SW', v: 'Power switch SPST toggle (DC-rated 30V, >=1A)', sv: 'SPST 30V 1A', fp: 'Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical', n: { 1: 'VFUSE', 2: 'VSW' }, at: [15, -1], rot: 90 },
-  { k: 'D', v: '1N5819 Schottky (reverse protection)', sv: '1N5819', fp: FP.D41, n: { 1: '+VS', 2: 'VSW' }, at: [21, -1], rot: 270 },
-  { ...CP('470u/35V', FP.CP470, '+VS', 'GND'), at: [27, 1] },
+  { k: 'SW', v: 'Power switch SPST toggle (>=36V DC, >=1A; off-board, 2-pin 5.08mm terminal)', sv: 'SPST 36V 1A', fp: FP.TB2, n: { 1: 'VFUSE', 2: 'VSW' }, at: [15, -1], rot: 90 },
+  { k: 'D', v: 'SB160 Schottky 60V 1A (reverse protection)', sv: 'SB160', fp: FP.D41, n: { 1: '+VS', 2: 'VSW' }, at: [21, -1], rot: 270 },
+  { ...CP('470u/50V', FP.CP470_50, '+VS', 'GND'), at: [27, 1] },
   { ...C('100n', '+VS', 'GND'), at: [33, 1] },
-  { ...CP('10u/35V', FP.CP10, '+VS', 'GND'), at: [39, 1] },
+  { ...CP('10u/50V', FP.CP10, '+VS', 'GND'), at: [39, 1] },
   { k: 'PWR_FLAG', v: 'PWR_FLAG', n: { 1: '+VS' }, at: [43, -1] },
   { k: 'PWR_FLAG', v: 'PWR_FLAG', n: { 1: 'GND' } },
 ], { h: 9, wires: [[[3, -1], [7, -1]], [[11, -1], [13, -1]], [[17, -1], [19, -1]], [[23, -1], [47, -1]]], pwr: [['+VS', 47, -1]] });
 
-S('2. MID-RAIL REFERENCE  VMID = +VS/2 (12 V), passive divider with large reservoir cap', [
+S('2. MID-RAIL REFERENCE  VMID = +VS/2 (~13.8 V), passive divider with large reservoir cap', [
   { ...R('10k 0.1%', '+VS', 'VMID'), at: [0, 0] },
   { ...R('10k 0.1%', 'VMID', 'GND'), at: [0, 6] },
-  { ...CP('470u/25V', FP.CP470, 'VMID', 'GND'), at: [7, 6] },
+  { ...CP('470u/35V', FP.CP470_35, 'VMID', 'GND'), at: [7, 6] },
   { ...C('100n', 'VMID', 'GND'), at: [14, 6] },
   { k: 'PWR_FLAG', v: 'PWR_FLAG', n: { 1: 'VMID' }, at: [18, 4] },
 ], { h: 12, top: 4, wires: [[[0, 2], [0, 4], [22, 4]]], pwr: [['VMID', 22, 4]] });
 
-S('3. LOGIC SUPPLY  +5 V (L78M05 straight from +VS, about 0.5 W) and filtered AVCC', [
-  { k: 'L78M05', v: 'L78M05CV', fp: FP.TO220, n: { 1: '+VS', 2: 'GND', 3: '+5V' }, at: [0, 0] },
-  { ...CP('10u/35V', FP.CP10, '+5V', 'GND'), at: [9, 2] },
+S('3. LOGIC SUPPLY  +5 V (L78M05 straight from +VS, ~0.8-1.0 W with Nano -> use small clip-on TO-220 heatsink)', [
+  { k: 'L78M05', v: 'L78M05CV (+ clip-on TO-220 heatsink ~15-20 K/W)', sv: 'L78M05CV', fp: FP.TO220, n: { 1: '+VS', 2: 'GND', 3: '+5V' }, at: [0, 0] },
+  { ...CP('10u/50V', FP.CP10, '+5V', 'GND'), at: [9, 2] },
   { ...C('100n', '+5V', 'GND'), at: [15, 2] },
-  { k: 'L', v: '10uH', fp: FP.L, n: { 1: '+5V', 2: 'AVCC' }, at: [21, 0], rot: 90 },
-  { ...C('100n', 'AVCC', 'GND'), at: [26, 2] },
   { k: 'PWR_FLAG', v: 'PWR_FLAG', n: { 1: '+5V' }, at: [6, 0] },
-  { k: 'PWR_FLAG', v: 'PWR_FLAG', n: { 1: 'AVCC' }, at: [29, 0] },
-], { h: 9, wires: [[[3, 0], [19, 0]], [[23, 0], [31, 0]]], pwr: [['+5V', 12, 0], ['AVCC', 31, 0]] });
+], { h: 9, wires: [[[3, 0], [18, 0]]], pwr: [['+5V', 18, 0]] });
 
-S('4. CONTROL: ATmega328P, 33/45 switch, fine-tune pot, speed LEDs, ISP header', [
-  { k: 'ATmega328P', v: 'ATmega328P-PU', fp: 'Package_DIP:DIP-28_W7.62mm', n: { 5: 'LED1_D', 6: 'LED2_D', 7: '+5V', 8: 'GND', 22: 'GND', 16: 'FSYNC', 17: 'SDATA', 18: 'MISO', 19: 'SCLK', 20: 'AVCC', 21: 'AREF', 23: 'FINE',   1: 'RESET', 4: 'SW_SEL' }, at: [24, 0] },
+S('4. CONTROL: Arduino Nano V3 (2x15 female header socket), momentary 33/45 button, rotary encoder + reset switch, PCB speed LEDs', [
+  { k: 'ArduinoNano', v: 'Arduino Nano V3 (2x15 female header socket)', sv: 'Arduino Nano V3', fp: 'Module:Arduino_Nano', n: { 4: 'GND', 5: 'SW_SEL', 6: 'LED1_D', 7: 'LED2_D', 13: 'FSYNC', 14: 'SDATA', 16: 'SCLK', 19: 'ENC_A', 20: 'ENC_B', 21: 'ENC_SW', 27: '+5V', 29: 'GND' }, at: [24, 0] },
     { ...C('100n', '+5V', 'GND'), at: [38, -9] },
-    { ...C('100n', '+5V', 'GND'), at: [42, -9] },
-    { ...C('100n', 'AREF', 'GND'), at: [46, -9] },
-    { ...R('10k', '+5V', 'RESET'), at: [15, -9], lab: 'left' },
-  { k: 'ISP', v: 'ISP 2x3', fp: 'Connector_PinHeader_2.54mm:PinHeader_2x03_P2.54mm_Vertical', n: { 1: 'MISO', 2: '+5V', 3: 'SCLK', 4: 'SDATA',   5: 'RESET', 6: 'GND' }, at: [54, -1] },
     { ...R('10k', '+5V', 'SW_SEL'), at: [11, -6] },
     { ...C('100n', 'SW_SEL', 'GND'), at: [7, -2] },
-  { k: 'SW', v: 'Toggle 33/45 (closed = 45)', sv: 'Toggle 33/45', fp: 'Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical', n: { 1: 'SW_SEL', 2:   'GND' }, at: [0, -2], lab: 'left' },
-    { k: 'POT', v: '10k lin fine-tune', fp: 'Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical', n: { 1: 'AVCC', 2: 'FINE', 3: 'GND' }, at: [28, 14] },
-    { ...C('100n', 'FINE', 'GND'), at: [36, 14] },
-    { ...R('470', 'LED1_D', 'LED1_A'), at: [48, 14], rot: 90 },
-  { k: 'LED', v: 'LED 33 (green)', sv: 'green 33', fp: 'LED_THT:LED_D3.0mm', n: { 1: 'GND', 2: 'LED1_A' },   at: [52, 16], rot: 180 },
-    { ...R('470', 'LED2_D', 'LED2_A'), at: [66, 14], rot: 90 },
-  { k: 'LED', v: 'LED 45 (amber)', sv: 'amber 45', fp: 'LED_THT:LED_D3.0mm', n: { 1: 'GND', 2: 'LED2_A' },   at: [70, 16], rot: 180 },
-  ], { top: 14, h: 22, wires: [[[19, -7], [15, -7]], [[19, -4], [0, -4]], [[50, 14], [52, 14]], [[68, 14], [70, 14]]], labels: [['RESET', 17, -7, 'up']] });
+  { k: 'SW', v: 'Momentary 33/45 push button (off-board, 2-pin 5.08mm terminal)', sv: '33/45 btn (TB2)', fp: FP.TB2, n: { 1: 'SW_SEL', 2: 'GND' }, at: [0, -2], lab: 'left' },
+  { k: 'ENC', v: 'Rotary encoder A/GND/B (off-board, 3-pin 5.08mm terminal)', sv: 'Encoder (TB3)', fp: FP.TB3, n: { 1: 'ENC_A', 2: 'GND', 3: 'ENC_B' }, at: [3, 18] },
+    { ...R('10k', '+5V', 'ENC_A'), at: [14, 15] },
+    { ...C('100n', 'ENC_A', 'GND'), at: [18, 19] },
+    { ...R('10k', '+5V', 'ENC_B'), at: [10, 23] },
+    { ...C('100n', 'ENC_B', 'GND'), at: [14, 27] },
+  { k: 'SW', v: 'Encoder push switch — reset trim (off-board, 2-pin 5.08mm terminal)', sv: 'Enc SW (TB2)', fp: FP.TB2, n: { 1: 'ENC_SW', 2: 'GND' }, at: [29, 19], lab: 'left' },
+    { ...R('10k', '+5V', 'ENC_SW'), at: [35, 15] },
+    { ...C('100n', 'ENC_SW', 'GND'), at: [40, 19] },
+    { ...R('470', 'LED1_D', 'LED1_A'), at: [52, 14], rot: 90 },
+  { k: 'LED', v: 'LED 33 (green)', sv: 'green 33', fp: 'LED_THT:LED_D3.0mm', n: { 1: 'GND', 2: 'LED1_A' }, at: [56, 16], rot: 180 },
+    { ...R('470', 'LED2_D', 'LED2_A'), at: [70, 14], rot: 90 },
+  { k: 'LED', v: 'LED 45 (amber)', sv: 'amber 45', fp: 'LED_THT:LED_D3.0mm', n: { 1: 'GND', 2: 'LED2_A' }, at: [74, 16], rot: 180 },
+  ], {
+    top: 14, h: 33,
+    wires: [
+      [[19, -4], [0, -4]],
+      [[6, 17], [20, 17]], [[6, 19], [6, 25], [20, 25]],
+      [[29, 17], [42, 17]],
+      [[54, 14], [56, 14]], [[72, 14], [74, 14]],
+    ],
+    labels: [['ENC_A', 20, 17, 'right'], ['ENC_B', 20, 25, 'right'], ['ENC_SW', 42, 17, 'right']],
+  });
 
 S('5. SIGNAL GENERATOR: AD9833 DDS breakout module (through-hole header; on-board 25 MHz oscillator)', [
-  { k: 'ADMOD', v: 'AD9833 module 7-pin (REF VCC GND DAT CLK FNC OUT)', sv: 'AD9833 module', fp: 'Connector_PinHeader_2.54mm:PinHeader_1x07_P2.54mm_Vertical', n: { 2: '+5V', 3: 'GND', 4: 'SDATA', 5: 'SCLK', 6: 'FSYNC', 7: 'DDS_OUT' },   at: [8, 0] },
+  { k: 'ADMOD', v: 'AD9833 module 7-pin (VCC DGND SDATA SCLK FSYNC AGND OUT)', sv: 'AD9833 module', fp: 'Connector_PinHeader_2.54mm:PinHeader_1x07_P2.54mm_Vertical', n: { 1: '+5V', 2: 'GND', 3: 'SDATA', 4: 'SCLK', 5: 'FSYNC', 6: 'GND', 7: 'DDS_OUT' }, at: [8, 0] },
     { ...C('100n', '+5V', 'GND'), at: [22, -1] },
-    { ...CP('10u/35V', FP.CP10, '+5V', 'GND'), at: [28, -1] },
+    { ...CP('10u/50V', FP.CP10, '+5V', 'GND'), at: [28, -1] },
 ], { top: 6, h: 12 });
 
-S('6. ANALOG CHAIN: DC block, 2nd-order Sallen-Key LPF (fc~330Hz), OPA2134 level stage straight from +VS, gain x3.2-5.2 (level trim), AC coupling   [all referenced to VMID]', [
+S('6. ANALOG CHAIN: DC block, 2nd-order Sallen-Key LPF (fc~330Hz), OPA2134 level stage straight from +VS, gain x2.0-7.0 (level trim), AC coupling   [all referenced to VMID]', [
   { ...C('2.2u film', 'DDS_OUT', 'SIG_IN', FP.CFILM), at: [0, 0], rot: 90 },
   { ...R('100k', 'SIG_IN', 'VMID'), at: [4, -2], rot: 180 },
   { ...R('10k', 'SIG_IN', 'SK1'), at: [8, 0], rot: 90 },
@@ -218,8 +230,8 @@ S('6. ANALOG CHAIN: DC block, 2nd-order Sallen-Key LPF (fc~330Hz), OPA2134 level
   { ...C('68n film', 'SK1', 'FILT', FP.CFILM), sv: '68n', at: [11, -2], rot: 180, lab: 'left' },
   { k: 'OPA2134', v: 'OPA2134PA', fp: FP.DIP8, n: { 3: 'SK2', 2: 'FILT', 1: 'FILT', 5: 'FILT', 6: 'FB8', 7: 'PRE', 8: '+VS', 4: 'GND' }, at: [27, 2] },
   { ...C('100n', '+VS', 'GND'), at: [55, 6] },
-  { ...R('22k 0.1%', 'PRE', 'GAINX'), sv: '22k', at: [36, 4] },
-  { k: 'POT', v: '20k trimmer (level)', sv: '20k trimmer', fp: 'Potentiometer_THT:Potentiometer_Bourns_3296W_Vertical', n: { 1: 'GAINX', 2: 'FB8', 3: 'FB8' }, at: [40, 8] },
+  { ...R('10k 0.1%', 'PRE', 'GAINX'), sv: '10k', at: [36, 4] },
+  { k: 'POT', v: '50k trimmer (level)', sv: '50k trimmer', fp: 'Potentiometer_THT:Potentiometer_Bourns_3296W_Vertical', n: { 1: 'GAINX', 2: 'FB8', 3: 'FB8' }, at: [40, 8] },
   { ...R('10k 0.1%', 'FB8', 'VMID'), at: [43, 12] },
   { ...C('2.2u film', 'PRE', 'NA', FP.CFILM), at: [43, 2], rot: 90 },
   { ...R('100k', 'NA', 'VMID'), at: [49, 0], rot: 180 },
@@ -229,21 +241,21 @@ S('6. ANALOG CHAIN: DC block, 2nd-order Sallen-Key LPF (fc~330Hz), OPA2134 level
   labels: [['FB8', 45, 8, 'right'], ['NA', 51, 2, 'right']],
 });
 
-S('7. BTL POWER STAGE: 2 x OPA548 (A: gain +7.06, B: unity inverter about VMID) -> floating motor drive.  Rcl 82k: ILIM = 71250/(13750+Rcl) = 0.74 A (motor needs ~0.2 A peak).  E/S open (enabled) + 1n to V-', [
-  { k: 'OPA548', v: 'OPA548T (A)', fp: 'Package_TO_SOT_THT:TO-220-7_P2.54x3.7mm_StaggerOdd_Lead3.8mm_Vertical', n: { 1: 'NA', 2: 'FB_A', 3: 'ILIM_A', 7: 'ES_A', 6: 'OUT_A', 5: '+VS', 4: 'GND' }, at: [0, 0] },
+S('7. BTL POWER STAGE: 2 x OPA547 (A: gain +7.06, B: unity inverter about VMID) -> floating motor drive.  Rcl 15k: ILIM = 23750/(31600+Rcl) = 0.51 A (motor needs ~0.2 A peak).  E/S open (enabled) + 1n to V-', [
+  { k: 'OPA547', v: 'OPA547T (A, staggered TO-220-7)', sv: 'OPA547T (A)', fp: 'Library:TO-220-7_P2.54x3.7mm_StaggerOdd_Lead3.8mm_Vertical', n: { 1: 'NA', 2: 'FB_A', 3: 'ILIM_A', 7: 'ES_A', 6: 'OUT_A', 5: '+VS', 4: 'GND' }, at: [0, 0] },
   { ...R('20k 0.1%', 'OUT_A', 'FB_A'), at: [0, -7], rot: 270 },
   { ...R('3.3k 0.1%', 'FB_A', 'VMID'), sv: '3.3k', at: [-9, -4], rot: 180, lab: 'left' },
-  { ...R('82k Rcl', 'ILIM_A', 'GND'), sv: '82k', at: [-6, 3] },
+  { ...R('15k Rcl', 'ILIM_A', 'GND'), sv: '15k', at: [-6, 3] },
   { ...C('1n', 'ES_A', 'GND'), at: [-9, 2], lab: 'left' },
   { ...C('100n', '+VS', 'GND'), at: [12, 2] },
-  { ...CP('100u/35V', FP.CP100, '+VS', 'GND'), at: [16, 2] },
-  { k: 'OPA548', v: 'OPA548T (B)', fp: 'Package_TO_SOT_THT:TO-220-7_P2.54x3.7mm_StaggerOdd_Lead3.8mm_Vertical', n: { 1: 'VMID_B', 2: 'FB_B', 3: 'ILIM_B', 7: 'ES_B', 6: 'OUT_B', 5: '+VS', 4: 'GND' }, at: [0, 18] },
+  { ...CP('100u/50V', FP.CP100, '+VS', 'GND'), at: [16, 2] },
+  { k: 'OPA547', v: 'OPA547T (B, staggered TO-220-7)', sv: 'OPA547T (B)', fp: 'Library:TO-220-7_P2.54x3.7mm_StaggerOdd_Lead3.8mm_Vertical', n: { 1: 'VMID_B', 2: 'FB_B', 3: 'ILIM_B', 7: 'ES_B', 6: 'OUT_B', 5: '+VS', 4: 'GND' }, at: [0, 18] },
   { ...R('10k 0.1%', 'OUT_A', 'FB_B'), at: [-12, 16], rot: 90 },
   { ...R('10k 0.1%', 'OUT_B', 'FB_B'), at: [0, 11], rot: 270 },
-  { ...R('82k Rcl', 'ILIM_B', 'GND'), sv: '82k', at: [-6, 21] },
+  { ...R('15k Rcl', 'ILIM_B', 'GND'), sv: '15k', at: [-6, 21] },
   { ...C('1n', 'ES_B', 'GND'), at: [-9, 20], lab: 'left' },
   { ...C('100n', '+VS', 'GND'), at: [12, 20] },
-  { ...CP('100u/35V', FP.CP100, '+VS', 'GND'), at: [16, 20] },
+  { ...CP('100u/50V', FP.CP100, '+VS', 'GND'), at: [16, 20] },
 ], {
   top: 10, h: 36, dx: 8,
   wires: [
@@ -259,11 +271,11 @@ S('8. OUTPUT: Zobel networks, flyback clamps, motor connector (floating; do NOT 
   { ...R('10R', 'OUT_B', 'ZB'), at: [4, 18] },
   { ...C('100n', 'ZB', 'GND'), at: [4, 22] },
   { ...R('10k', 'VMID', 'VMID_B'), at: [36, 10] },
-  { k: 'D', v: '1N5819 Schottky', sv: '1N5819', fp: FP.D41, n: { 1: '+VS', 2: 'OUT_A' }, at: [10, -2] },
-  { k: 'D', v: '1N5819 Schottky', sv: '1N5819', fp: FP.D41, n: { 1: 'OUT_A', 2: 'GND' }, at: [10, 2] },
-  { k: 'D', v: '1N5819 Schottky', sv: '1N5819', fp: FP.D41, n: { 1: '+VS', 2: 'OUT_B' }, at: [10, 14] },
-  { k: 'D', v: '1N5819 Schottky', sv: '1N5819', fp: FP.D41, n: { 1: 'OUT_B', 2: 'GND' }, at: [10, 18] },
-  { k: 'CONN2', v: 'Motor 16V AC 2VA (M400)', sv: 'Motor 16V AC', fp: 'TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal', n: { 1: 'OUT_A', 2: 'OUT_B' }, at: [30, 7] },
+  { k: 'D', v: 'SB160 Schottky 60V 1A', sv: 'SB160', fp: FP.D41, n: { 1: '+VS', 2: 'OUT_A' }, at: [10, -2] },
+  { k: 'D', v: 'SB160 Schottky 60V 1A', sv: 'SB160', fp: FP.D41, n: { 1: 'OUT_A', 2: 'GND' }, at: [10, 2] },
+  { k: 'D', v: 'SB160 Schottky 60V 1A', sv: 'SB160', fp: FP.D41, n: { 1: '+VS', 2: 'OUT_B' }, at: [10, 14] },
+  { k: 'D', v: 'SB160 Schottky 60V 1A', sv: 'SB160', fp: FP.D41, n: { 1: 'OUT_B', 2: 'GND' }, at: [10, 18] },
+  { k: 'CONN2', v: 'Motor 16V AC 2VA (M400)', sv: 'Motor 16V AC', fp: FP.TB2, n: { 1: 'OUT_A', 2: 'OUT_B' }, at: [30, 7] },
 ], {
   top: 6, h: 30, dx: 4,
   wires: [[[0, 0], [20, 0], [20, 6], [27, 6]], [[0, 16], [22, 16], [22, 7], [27, 7]]],
@@ -271,7 +283,7 @@ S('8. OUTPUT: Zobel networks, flyback clamps, motor connector (floating; do NOT 
 });
 
 // ---------- layout + emit ----------
-const refPrefix = { R: 'R', C: 'C', CP: 'C', L: 'L', D: 'D', DZ: 'D', LED: 'D', FUSE: 'F', SW: 'SW', PWRSW: 'SW', JACK: 'J', CONN2: 'J', ISP: 'J', PMOS: 'Q', POT: 'RV', TCXO: 'X1', PWR_FLAG: '#FLG' };
+const refPrefix = { R: 'R', C: 'C', CP: 'C', L: 'L', D: 'D', DZ: 'D', LED: 'D', FUSE: 'F', SW: 'SW', PWRSW: 'SW', ENC: 'ENC', JACK: 'J', CONN2: 'J', ISP: 'J', PMOS: 'Q', POT: 'RV', TCXO: 'X1', PWR_FLAG: '#FLG' };
 const counters = {};
 const nextRef = (p) => { counters[p] = (counters[p] || 0) + 1; return p + counters[p]; };
 let pwrN = 0, flgN = 0;
@@ -340,7 +352,7 @@ function powerSym(net, x, y, dir) {
 const maxX = 1100;
 let curY = 40;
 emit(`(kicad_sch (version 20231120) (generator "speedbox_gen") (generator_version "1.0") (uuid ${q(ROOT)}) (paper "A0")`);
-emit(`  (title_block (title "Speed Box for Pro-Ject RPM 5.1 (24 V DC wall-wart, BTL)") (rev "2.0") (comment 1 "24V regulated DC in -> 33/45 rpm sine (50 / 67.5 Hz) -> about 14 Vrms floating motor drive for the 16 V AC / 2 VA M400 motor"))`);
+emit(`  (title_block (title "Speed Box for Pro-Ject RPM 5.1 (28 V DC wall-wart, BTL)") (rev "2.1") (comment 1 "28V regulated DC in -> 33/45 rpm sine (50 / 67.5 Hz) -> up to 16 Vrms floating motor drive for the 16 V AC / 2 VA M400 motor"))`);
 emit('  (lib_symbols');
 for (const [nm, l] of Object.entries(libs)) emit('  ' + l.text.replace(/\n/g, '\n  '));
 emit('  )');

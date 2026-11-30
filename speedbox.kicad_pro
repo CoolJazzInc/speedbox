@@ -243,7 +243,7 @@
       "internal_id": "",
       "mfg": "",
       "mpn": "",
-      "sch_revision": "2.0"
+      "sch_revision": "2.1"
     },
     "layer_pairs": [],
     "layer_presets": [],
@@ -662,7 +662,7 @@
       {
         "filename": "speedbox.kicad_sch",
         "name": "speedbox",
-        "uuid": "dbbda4a4-c81d-4cc1-8631-19b4f978750f"
+        "uuid": "b3dd0d51-18e5-41ff-a910-7a29f38bc70a"
       }
     ],
     "used_designators": "",
@@ -670,7 +670,7 @@
   },
   "sheets": [
     [
-      "dbbda4a4-c81d-4cc1-8631-19b4f978750f",
+      "b3dd0d51-18e5-41ff-a910-7a29f38bc70a",
       "speedbox"
     ]
   ],
