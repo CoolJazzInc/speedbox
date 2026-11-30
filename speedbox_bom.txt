@@ -4,7 +4,7 @@ Speed Box (Rev 2.1) - Bill of Materials
 resistors (0.25W or 0.6W axial metal film, DIN 0207):
 10R 1% - quantity 2 - R21, R22
 470R 1% - quantity 2 - R7, R8
-3.3k 0.1% - quantity 1 - R16
+3.3k 1% - quantity 1 - R16
 10k 0.1% - quantity 6 - R1, R2, R12, R13, R18, R19
 10k 1% - quantity 7 - R3, R4, R5, R6, R10, R11, R23
 15k 1% - quantity 2 - R17, R20
@@ -12,16 +12,16 @@ resistors (0.25W or 0.6W axial metal film, DIN 0207):
 100k 1% - quantity 2 - R9, R14
 
 trimmers:
-50k multi-turn trimmer (Bourns 3296W vertical) - quantity 1 - RV1
+50k multi-turn trimmer (Bourns 3299W vertical) - quantity 1 - RV1
 
 capacitors:
 1nF ceramic (>=50V, 5.0mm pitch) - quantity 2 - C20, C23
 100nF ceramic (>=50V, 5.0mm pitch) - quantity 14 - C2, C5, C7, C8, C9, C10, C11, C12, C13, C18, C21, C24, C26, C27
-33nF film (MKT/MKP, 5.0mm pitch) - quantity 1 - C16
-68nF film (MKT/MKP, 5.0mm pitch) - quantity 1 - C17
-2.2uF film (MKT/MKP) - quantity 2 - C15, C19
+33nF film (MKS4 PET, 7.5mm pitch, >=63V; Reichelt MKS4-63 33N) - quantity 1 - C16
+68nF film (MKS4 PET, 7.5mm pitch, >=63V) - quantity 1 - C17
+2.2uF film (MKS4 PET, 7.5mm pitch, 10.3 x 5.7mm, >=50V; Reichelt MKS4 2,2u/50V RM7,5) - quantity 2 - C15, C19
 10uF 50V electrolytic (D5.0mm, P2.00mm) - quantity 3 - C3, C6, C14
-100uF 50V electrolytic (D8.0mm, P3.50mm) - quantity 2 - C22, C25
+100uF 50V electrolytic (D8.0mm, P3.50mm) - quantity 3 - C22, C25, C28
 470uF 35V electrolytic (D10.0mm, P5.00mm) - quantity 1 - C4
 470uF 50V electrolytic (D12.5mm, P5.00mm) - quantity 1 - C1
 

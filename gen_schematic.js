@@ -142,6 +142,7 @@ const FP = {
   C: 'Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm',
   CP10: 'Capacitor_THT:CP_Radial_D5.0mm_P2.00mm',
   CFILM: 'Capacitor_THT:C_Rect_L7.2mm_W5.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2',
+  CFILM22: 'Capacitor_THT:C_Rect_L10.3mm_W5.7mm_P7.50mm_MKS4',
   CP100: 'Capacitor_THT:CP_Radial_D8.0mm_P3.50mm',
   CP470_35: 'Capacitor_THT:CP_Radial_D10.0mm_P5.00mm',
   CP470_50: 'Capacitor_THT:CP_Radial_D12.5mm_P5.00mm',
@@ -163,7 +164,7 @@ S('1. DC INPUT: 28 V regulated DC wall-wart (centre +), fuse, power switch, seri
   { k: 'JACK', v: 'DC jack 5.5/2.1 (off-board, 2-pin 5.08mm terminal)', sv: 'DC in (TB2)', fp: FP.TB2, n: { 1: 'VJACK', 2: 'GND' }, at: [0, 0] },
   { k: 'FUSE', v: 'Fuse 5x20 T500mA slow + holder', sv: 'T500mA', fp: 'Fuse:Fuseholder_Clip-5x20mm_Keystone_3517_Inline_P23.11x6.76mm_D1.70mm_Horizontal', n: { 1: 'VJACK', 2: 'VFUSE' }, at: [9, -1], rot: 90 },
   { k: 'SW', v: 'Power switch SPST toggle (>=36V DC, >=1A; off-board, 2-pin 5.08mm terminal)', sv: 'SPST 36V 1A', fp: FP.TB2, n: { 1: 'VFUSE', 2: 'VSW' }, at: [15, -1], rot: 90 },
-  { k: 'D', v: 'SB160 Schottky 60V 1A (reverse protection)', sv: 'SB160', fp: FP.D41, n: { 1: '+VS', 2: 'VSW' }, at: [21, -1], rot: 270 },
+  { k: 'D', v: 'SB160 Schottky 60V 1A', sv: 'SB160', fp: FP.D41, n: { 1: '+VS', 2: 'VSW' }, at: [21, -1], rot: 270 },
   { ...CP('470u/50V', FP.CP470_50, '+VS', 'GND'), at: [27, 1] },
   { ...C('100n', '+VS', 'GND'), at: [33, 1] },
   { ...CP('10u/50V', FP.CP10, '+VS', 'GND'), at: [39, 1] },
@@ -222,18 +223,18 @@ S('5. SIGNAL GENERATOR: AD9833 DDS breakout module (through-hole header; on-boar
 ], { top: 6, h: 12 });
 
 S('6. ANALOG CHAIN: DC block, 2nd-order Sallen-Key LPF (fc~330Hz), OPA2134 level stage straight from +VS, gain x2.0-7.0 (level trim), AC coupling   [all referenced to VMID]', [
-  { ...C('2.2u film', 'DDS_OUT', 'SIG_IN', FP.CFILM), at: [0, 0], rot: 90 },
+  { ...C('2.2u film', 'DDS_OUT', 'SIG_IN', FP.CFILM22), at: [0, 0], rot: 90 },
   { ...R('100k', 'SIG_IN', 'VMID'), at: [4, -2], rot: 180 },
   { ...R('10k', 'SIG_IN', 'SK1'), at: [8, 0], rot: 90 },
   { ...R('10k', 'SK1', 'SK2'), at: [14, 0], rot: 90 },
-  { ...C('33n film', 'SK2', 'VMID', FP.CFILM), sv: '33n', at: [17, -2], rot: 180 },
-  { ...C('68n film', 'SK1', 'FILT', FP.CFILM), sv: '68n', at: [11, -2], rot: 180, lab: 'left' },
+  { ...C('33n film', 'SK2', 'VMID', 'Capacitor_THT:C_Rect_L10.3mm_W4.5mm_P7.50mm_MKS4'), sv: '33n', at: [17, -2], rot: 180 },
+  { ...C('68n film', 'SK1', 'FILT', 'Capacitor_THT:C_Rect_L10.3mm_W4.5mm_P7.50mm_MKS4'), sv: '68n', at: [11, -2], rot: 180, lab: 'left' },
   { k: 'OPA2134', v: 'OPA2134PA', fp: FP.DIP8, n: { 3: 'SK2', 2: 'FILT', 1: 'FILT', 5: 'FILT', 6: 'FB8', 7: 'PRE', 8: '+VS', 4: 'GND' }, at: [27, 2] },
   { ...C('100n', '+VS', 'GND'), at: [55, 6] },
   { ...R('10k 0.1%', 'PRE', 'GAINX'), sv: '10k', at: [36, 4] },
-  { k: 'POT', v: '50k trimmer (level)', sv: '50k trimmer', fp: 'Potentiometer_THT:Potentiometer_Bourns_3296W_Vertical', n: { 1: 'GAINX', 2: 'FB8', 3: 'FB8' }, at: [40, 8] },
+  { k: 'POT', v: '50k trimmer (level)', sv: '50k trimmer', fp: 'Potentiometer_THT:Potentiometer_Bourns_3299W_Vertical', n: { 1: 'GAINX', 2: 'FB8', 3: 'FB8' }, at: [40, 8] },
   { ...R('10k 0.1%', 'FB8', 'VMID'), at: [43, 12] },
-  { ...C('2.2u film', 'PRE', 'NA', FP.CFILM), at: [43, 2], rot: 90 },
+  { ...C('2.2u film', 'PRE', 'NA', FP.CFILM22), at: [43, 2], rot: 90 },
   { ...R('100k', 'NA', 'VMID'), at: [49, 0], rot: 180 },
 ], {
   top: 8, h: 26,
@@ -244,7 +245,7 @@ S('6. ANALOG CHAIN: DC block, 2nd-order Sallen-Key LPF (fc~330Hz), OPA2134 level
 S('7. BTL POWER STAGE: 2 x OPA547 (A: gain +7.06, B: unity inverter about VMID) -> floating motor drive.  Rcl 15k: ILIM = 23750/(31600+Rcl) = 0.51 A (motor needs ~0.2 A peak).  E/S open (enabled) + 1n to V-', [
   { k: 'OPA547', v: 'OPA547T (A, staggered TO-220-7)', sv: 'OPA547T (A)', fp: 'Library:TO-220-7_P2.54x3.7mm_StaggerOdd_Lead3.8mm_Vertical', n: { 1: 'NA', 2: 'FB_A', 3: 'ILIM_A', 7: 'ES_A', 6: 'OUT_A', 5: '+VS', 4: 'GND' }, at: [0, 0] },
   { ...R('20k 0.1%', 'OUT_A', 'FB_A'), at: [0, -7], rot: 270 },
-  { ...R('3.3k 0.1%', 'FB_A', 'VMID'), sv: '3.3k', at: [-9, -4], rot: 180, lab: 'left' },
+  { ...R('3.3k 1%', 'FB_A', 'RG_A'), sv: '3.3k', at: [-9, -4], rot: 180, lab: 'left' },
   { ...R('15k Rcl', 'ILIM_A', 'GND'), sv: '15k', at: [-6, 3] },
   { ...C('1n', 'ES_A', 'GND'), at: [-9, 2], lab: 'left' },
   { ...C('100n', '+VS', 'GND'), at: [12, 2] },
@@ -276,6 +277,7 @@ S('8. OUTPUT: Zobel networks, flyback clamps, motor connector (floating; do NOT 
   { k: 'D', v: 'SB160 Schottky 60V 1A', sv: 'SB160', fp: FP.D41, n: { 1: '+VS', 2: 'OUT_B' }, at: [10, 14] },
   { k: 'D', v: 'SB160 Schottky 60V 1A', sv: 'SB160', fp: FP.D41, n: { 1: 'OUT_B', 2: 'GND' }, at: [10, 18] },
   { k: 'CONN2', v: 'Motor 16V AC 2VA (M400)', sv: 'Motor 16V AC', fp: FP.TB2, n: { 1: 'OUT_A', 2: 'OUT_B' }, at: [30, 7] },
+  { ...CP('100u/50V', FP.CP100, 'RG_A', 'VMID'), at: [40, 2] },
 ], {
   top: 6, h: 30, dx: 4,
   wires: [[[0, 0], [20, 0], [20, 6], [27, 6]], [[0, 16], [22, 16], [22, 7], [27, 7]]],

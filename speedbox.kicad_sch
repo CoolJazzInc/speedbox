@@ -6127,16 +6127,6 @@
 	)
 	(wire
 		(pts
-			(xy 38.1 581.66) (xy 38.1 576.58)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f393b9cb-5293-45b7-b6cb-19c7b9fb8a33")
-	)
-	(wire
-		(pts
 			(xy 132.08 490.22) (xy 132.08 495.3)
 		)
 		(stroke
@@ -7665,7 +7655,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_THT:C_Rect_L7.2mm_W5.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2"
+		(property "Footprint" "Capacitor_THT:C_Rect_L10.3mm_W4.5mm_P7.50mm_MKS4"
 			(at 83.82 469.9 0)
 			(hide yes)
 			(show_name no)
@@ -8062,7 +8052,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Potentiometer_THT:Potentiometer_Bourns_3296W_Vertical"
+		(property "Footprint" "Potentiometer_THT:Potentiometer_Bourns_3299W_Vertical"
 			(at 142.24 495.3 0)
 			(hide yes)
 			(show_name no)
@@ -10577,7 +10567,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_THT:C_Rect_L7.2mm_W5.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2"
+		(property "Footprint" "Capacitor_THT:C_Rect_L10.3mm_W5.7mm_P7.50mm_MKS4"
 			(at 149.86 480.06 0)
 			(hide yes)
 			(show_name no)
@@ -10886,7 +10876,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_THT:C_Rect_L7.2mm_W5.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2"
+		(property "Footprint" "Capacitor_THT:C_Rect_L10.3mm_W5.7mm_P7.50mm_MKS4"
 			(at 40.64 474.98 0)
 			(hide yes)
 			(show_name no)
@@ -11828,7 +11818,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "3.3k 0.1%"
+		(property "Value" "3.3k 1%"
 			(at 35.56 588.01 0)
 			(hide yes)
 			(show_name no)
@@ -13585,7 +13575,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Capacitor_THT:C_Rect_L7.2mm_W5.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2"
+		(property "Footprint" "Capacitor_THT:C_Rect_L10.3mm_W4.5mm_P7.50mm_MKS4"
 			(at 68.58 469.9 0)
 			(hide yes)
 			(show_name no)
@@ -14127,7 +14117,7 @@
 				)
 			)
 		)
-		(property "Value" "SB160 Schottky 60V 1A (reverse protection)"
+		(property "Value" "SB160 Schottky 60V 1A"
 			(at 93.98 52.06 90)
 			(hide yes)
 			(show_name no)
@@ -16884,29 +16874,18 @@
 		)
 	)
 	(symbol
-		(lib_id "speedbox:VMID")
-		(at 38.1 576.58 0)
+		(lib_id "speedbox:CP")
+		(at 38.1 576.58 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
+		(in_bom yes)
+		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "d3acf87e-c99a-4aa3-9cf9-2b127abed0af")
-		(property "Reference" "#PWR0051"
-			(at 38.1 576.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "VMID"
-			(at 40.1 573.08 0)
+		(uuid "5e1a7c42-9b3d-4f60-a8c1-2d47e9b05f13")
+		(property "Reference" "C28"
+			(at 40.64 575.31 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16916,7 +16895,18 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Value" "100u/50V"
+			(at 40.64 577.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm"
 			(at 38.1 576.58 0)
 			(hide yes)
 			(show_name no)
@@ -16940,6 +16930,86 @@
 		)
 		(property "Description" ""
 			(at 38.1 576.58 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "7c3f2a90-1b84-4d5e-b6a7-93e0d1c2f458")
+		)
+		(pin "2"
+			(uuid "a94d0e17-6c25-4b83-8f1a-e5b7c3d92064")
+		)
+		(instances
+			(project "speedbox"
+				(path "/b3dd0d51-18e5-41ff-a910-7a29f38bc70a"
+					(reference "C28")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "speedbox:VMID")
+		(at 38.1 571.5 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d3acf87e-c99a-4aa3-9cf9-2b127abed0af")
+		(property "Reference" "#PWR0051"
+			(at 38.1 571.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VMID"
+			(at 40.1 568 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 38.1 571.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 38.1 571.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 38.1 571.5 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

@@ -118,12 +118,12 @@ U3B (gain): Rf = 10k 0.1% + 50k trimmer RV1 (level), Rg = 10k 0.1% to Vmid → g
 U3B out ─ 2.2uF film ─┬─ 100k to Vmid
                       └─► OPA547 A (+)
 ```
-- Required level: with the BTL stage at gain 14.1 (7.06 × 2), 16 Vrms needs about 1.13 Vrms at the OPA547 input, i.e. 0.21–0.32 Vrms from the DDS × the stage gain. A gain of 2.0–7.0 trims smoothly from ~6–9 Vrms up to full 16+ Vrms for both 0.6 and 0.9 Vpp modules.
+- Required level: with the BTL stage at gain 14.1 (7.06 × 2), 16 Vrms needs about 1.13 Vrms at the OPA547 input, i.e. 0.21–0.32 Vrms from the DDS × the stage gain (about 3.5–5.4×). A gain of 2.0–7.0 trims smoothly from ~6–9 Vrms up to full 16+ Vrms for both 0.6 and 0.9 Vpp modules; with the 0.6 Vpp module, 16 Vrms needs the trimmer at about 5.4×.
 - Vmid ≈ 13.8 V is well inside the OPA2134 input range on a 28 V supply.
 
 ### 3.6 BTL power stage
 ```
-OPA547 A (non-inverting): (+) ← coupling node; Rg 3.3k to Vmid; Rf 20k from OUT_A to (−) → gain 7.06
+OPA547 A (non-inverting): (+) ← coupling node; Rg 3.3k in series with C28 100uF/50V to Vmid (DC gain 1, so no amplified DC offset; corner ≈ 0.5 Hz); Rf 20k from OUT_A to (−) → AC gain 7.06
 OPA547 B (inverting):     (−) ← 10k 0.1% from OUT_A; Rf 10k 0.1% from OUT_B; (+) = Vmid through 10k (R23; limits back-feed into the input clamp diodes when +VS collapses at power-off) → gain −1
 Each: 100nF + 100uF/50V at V+ (to GND), Rcl = 15k from ILIM (pin 3) to V− → ILIM = 23750/(31600+Rcl) ≈ 0.51 A; E/S (pin 7) left open = enabled, 1nF to V−
 OPA547T pinout (staggered TO-220-7): 1 VIN+, 2 VIN−, 3 ILIM, 4 V−, 5 V+, 6 VO, 7 E/S; tab = V− (= GND here)
@@ -189,11 +189,11 @@ loop / interrupts:
 | U4, U5 | 2 | OPA547T (staggered TO-220-7; note `-1` suffix is straight leads) | 28 |
 | HS1 | 1 | Heatsink ≤ 10 K/W (6–8 K/W preferred) for both OPA547 (tabs at GND, no insulator needed) + thermal paste, 2 screws | 3.5 |
 | R | 2 / 2 / 7 / 6 / 2 / 2 | 100k ×2, 10R ×2, 10k ×7, 10k 0.1 % ×6, 470 ×2, 15k ×2 axial | 1.7 |
-| R | 1 each | 20k 0.1 %, 3.3k 0.1 % axial | 0.4 |
+| R | 1 each | 20k 0.1 %, 3.3k 1 % axial | 0.4 |
 | ENC1, SW3 | 1 | Rotary encoder with built-in push switch (e.g. EC11, panel mount) + knob + 3-pin & 2-pin 5.08 mm screw terminals | 4.5 |
-| RV1 | 1 | 50 kΩ multi-turn trimmer (Bourns 3296W) | 1.5 |
+| RV1 | 1 | 50 kΩ multi-turn trimmer (Bourns 3299W) | 1.5 |
 | C | 14 / 2 | 100 nF radial ceramic ×14 (≥ 50 V), 1 nF ×2 | 1.8 |
-| C | 3 / 1 / 2 | Electrolytic radial: 10 µF/50 V ×3, 470 µF/35 V, 100 µF/50 V ×2 (`D8.0 / P3.50 mm`) | 2.5 |
+| C | 3 / 1 / 3 | Electrolytic radial: 10 µF/50 V ×3, 470 µF/35 V, 100 µF/50 V ×3 (`D8.0 / P3.50 mm`) | 2.8 |
 | C | 2 / 1 / 1 | 2.2 µF film ×2, 33 nF film, 68 nF film | 3 |
 | D2, D3 | 2 | LED 3 mm green + amber (PCB-mounted) | 0.4 |
 | D4–D7 | 4 | SB160 Schottky 60 V / 1 A (DO-41) | 0.8 |
@@ -213,5 +213,5 @@ loop / interrupts:
 ## 8. Optional upgrades
 - A switching regulator for +5V if the 0.5 W in the L78M05 is a problem in the enclosure.
 - 1 Hz-step display (OLED): not required, adds noise.
-- Add an output DC check/servo if the DC offset across the motor exceeds about 20 mV (motor heating).
+- Add an output DC check/servo if the DC offset across the motor exceeds about 20 mV (motor heating). Stage A already has DC gain 1 via C28 in series with R16, so the offset is only a few mV.
 - Tune the snubber with the real motor on the bench.
