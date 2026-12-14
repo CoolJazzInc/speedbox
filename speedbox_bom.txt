@@ -21,9 +21,9 @@ capacitors:
 2.2uF film (MKS4 PET, 7.5mm pitch, 10.3 x 5.7mm, >=50V; Reichelt MKS4 2,2u/50V RM7,5) - quantity 2 - C15, C19
 10uF film (WIMA MKS4 PET 63V, 27.5mm pitch, 31.5 x 11.0mm; MKS4C051006B00KSSD) - quantity 1 - C28
 10uF 50V electrolytic (D5.0mm, P2.00mm) - quantity 4 - C3, C6, C14, C30
-100uF 50V electrolytic (D8.0mm, P3.50mm) - quantity 2 - C22, C25
+100uF 50V electrolytic (D8.0mm, P5.00mm) - quantity 2 - C22, C25
 470uF 35V electrolytic (D10.0mm, P5.00mm) - quantity 1 - C4
-470uF 50V electrolytic (D12.5mm, P5.00mm) - quantity 1 - C1
+470uF 50V electrolytic (D10.0mm, P5.00mm; must be a 10 mm diameter part) - quantity 1 - C1
 
 diodes:
 SB160 Schottky 60V 1A (DO-41) - quantity 5 - D1, D4, D5, D6, D7
@@ -36,24 +36,24 @@ OPA547T (power op-amp, staggered TO-220-7; not -1) - quantity 2 - U4, U5
 AD9833 7-pin DDS module (blue: VCC, DGND, SDATA, SCLK, FSYNC, AGND, OUT) - quantity 1 - J2
 
 fuse:
-5x20mm T500mA slow-blow fuse + PCB clip holder (Keystone 3517 / inline) - quantity 1 - F1
+5x20mm T500mA slow-blow fuse + 2x PCB fuse clips (Littelfuse 100 series, inline, 20.5mm pitch) - quantity 1 - F1
 
 PCB connectors & sockets:
-2-pin 5.08mm screw terminal (Phoenix MKDS 1,5/2-5.08) - quantity 5 - J1, SW1, SW2, SW3, J3
-3-pin 5.08mm screw terminal (Phoenix MKDS 1,5/3-5.08) - quantity 1 - ENC1
-1x4 2.54mm straight male pin header - quantity 1 - J4
+2-pin 5.08mm screw terminal (Phoenix MKDS 1,5/2-5.08) - quantity 4 - J1, SW1, SW2, J3
+JST EH 4-pin vertical header (B4B-EH-A, 2.50mm) - quantity 1 - J4
 1x15 2.54mm straight female header (8.5mm height, e.g. PPPC151LFBN-RC / SSW-115-01-T-S) - quantity 2 - U2
 1x7 2.54mm straight female header (8.5mm height) - quantity 1 - J2
 DIP-8 IC socket (optional) - quantity 1 - U3
+Alps EC11E153440D rotary encoder (15 pulses / 30 detents, push switch, PCB-mount) + knob - quantity 1 - ENC1
 
 heatsinks & mounting:
 AAVID 531002B02500G extruded TO-220 heatsink (11 K/W, 34.9x12.7x25.4mm, PCB-mount) + thermal paste + 3x M3 screws/nuts - quantity 3 - HS1 (U1), HS2 (U4), HS3 (U5)
+M3 standoffs + screws for the 4 PCB mounting holes (3.2mm) - quantity 4
 
 off-board / panel-mount & power supply:
 28V DC regulated power adapter (>= 0.5A, 1A recommended, <= 30V unloaded, 5.5/2.1mm center +) - quantity 1 - PS1
 DC barrel jack 5.5/2.1mm (panel mount) - quantity 1 - J1
 SPST toggle power switch (>= 36V DC, >= 1A, panel mount) - quantity 1 - SW1
 Momentary (non-latching, SPST-NO) 33/45 push button (panel mount) - quantity 1 - SW2
-Rotary encoder with built-in push switch (e.g. EC11, panel mount) + knob - quantity 1 - ENC1, SW3
-TinyTronics TM1637-RED4MINI 4-digit red 7-segment display (0.36", clock/colon variant, panel mount) + 4-pin female-to-female DuPont cable + 4x M2 screws/standoffs - quantity 1 - J4
+TinyTronics TM1637-RED4MINI 4-digit red 7-segment display (0.36", clock/colon variant, panel mount) + 4-wire cable: JST EH 4-pin housing (EHR-4) on the PCB end, 2.54mm DuPont female on the module end, wired 1-to-1 (CLK, DIO, VCC, GND) + 4x M2 screws/standoffs - quantity 1 - J4
 Motor output connector (matching Pro-Ject RPM 5.1 plug) - quantity 1 - J3

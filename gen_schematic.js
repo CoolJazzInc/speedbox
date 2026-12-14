@@ -104,7 +104,8 @@ ic('JACK', 'J', { right: [P(1, '+'), P(2, '-')], left: [] });
 ic('CONN2', 'J', { left: [P(1, 'A'), P(2, 'B')], right: [] });
 ic('CONN4', 'J', { left: [P(1, 'CLK'), P(2, 'DIO'), null, null, P(3, 'VCC'), P(4, 'GND')], right: [] });
 ic('POT', 'RV', { left: [P(1, '1')], right: [P(3, '3')], bottom: [P(2, 'W')] });
-ic('ENC', 'ENC', { left: [], right: [P(1, 'A'), P(2, 'GND'), P(3, 'B')] });
+// pin numbers match the pad names of Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm
+ic('ENC', 'ENC', { left: [P('S1', 'S1'), P('S2', 'S2'), P('MP', 'MP')], right: [P('A', 'A'), P('C', 'C'), P('B', 'B')] });
 ic('HS', 'HS', { bottom: [P(1, 'GND')] });
 // Arduino Nano V3 30-pin socket pinout (matches KiCad footprint Module:Arduino_Nano)
 const nanoL = [[1, 'D1/TX'], [2, 'D0/RX'], [3, 'RESET'], [4, 'GND'], [5, 'D2'], [6, 'D3'], [7, 'D4'], [8, 'D5'], [9, 'D6'], [10, 'D7'], [11, 'D8'], [12, 'D9'], [13, 'D10/SS'], [14, 'D11/MOSI'], [15, 'D12/MISO']];
@@ -146,16 +147,17 @@ const FP = {
   CFILM: 'Capacitor_THT:C_Rect_L7.2mm_W5.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2',
   CFILM22: 'Capacitor_THT:C_Rect_L10.3mm_W5.7mm_P7.50mm_MKS4',
   CFILM10: 'Capacitor_THT:C_Rect_L31.5mm_W11.0mm_P27.50mm_MKS4',
-  CP100: 'Capacitor_THT:CP_Radial_D8.0mm_P3.50mm',
+  CP100: 'Capacitor_THT:CP_Radial_D8.0mm_P5.00mm',
   CP470_35: 'Capacitor_THT:CP_Radial_D10.0mm_P5.00mm',
-  CP470_50: 'Capacitor_THT:CP_Radial_D12.5mm_P5.00mm',
+  CP470_50: 'Capacitor_THT:CP_Radial_D10.0mm_P5.00mm',
   L: 'Inductor_THT:L_Axial_L5.3mm_D2.2mm_P10.16mm_Horizontal_Vishay_IM-1',
   D41: 'Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal',
   TO220: 'Package_TO_SOT_THT:TO-220-3_Vertical',
   DIP8: 'Package_DIP:DIP-8_W7.62mm',
   TB2: 'TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal',
   TB3: 'TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal',
-  PH4: 'Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical',
+  JST4: 'Connector_JST:JST_EH_B4B-EH-A_1x04_P2.50mm_Vertical',
+  EC11: 'Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm',
   HS_TO220: 'Heatsink:Heatsink_AAVID_Extruded_531002B02500G_34.9x12.7mm_H25.4mm',
 };
 const sections = [];
@@ -167,8 +169,8 @@ const CP = (v, fp, plus, minus) => ({ k: 'CP', v, fp, n: { 1: plus, 2: minus } }
 
 S('1. DC INPUT: 28 V regulated DC wall-wart (centre +), fuse, power switch, series Schottky for reverse protection', [
   { k: 'JACK', v: 'DC jack 5.5/2.1 (off-board, 2-pin 5.08mm terminal)', sv: 'DC in (TB2)', fp: FP.TB2, n: { 1: 'VJACK', 2: 'GND' }, at: [0, 0] },
-  { k: 'FUSE', v: 'Fuse 5x20 T500mA slow + holder', sv: 'T500mA', fp: 'Fuse:Fuseholder_Clip-5x20mm_Keystone_3517_Inline_P23.11x6.76mm_D1.70mm_Horizontal', n: { 1: 'VJACK', 2: 'VFUSE' }, at: [9, -1], rot: 90 },
-  { k: 'SW', v: 'Power switch SPST toggle (>=36V DC, >=1A; off-board, 2-pin 5.08mm terminal)', sv: 'SPST 36V 1A', fp: FP.TB2, n: { 1: 'VFUSE', 2: 'VSW' }, at: [15, -1], rot: 90 },
+  { k: 'FUSE', v: 'Fuse 5x20 T500mA slow + holder', sv: 'T500mA', fp: 'Fuse:Fuseholder_Clip-5x20mm_Littelfuse_100_Inline_P20.50x4.60mm_D1.30mm_Horizontal', n: { 1: 'VJACK', 2: 'VFUSE' }, at: [9, -1], rot: 90 },
+  { k: 'SW', v: 'Power switch SPST toggle (>=36V DC, >=1A; off-board, 2-pin 5.08mm terminal)', sv: 'SPST 36V 1A', fp: FP.TB2, n: { 1: 'VSW', 2: 'VFUSE' }, at: [15, -1], rot: 270 },
   { k: 'D', v: 'SB160 Schottky 60V 1A', sv: 'SB160', fp: FP.D41, n: { 1: '+VS', 2: 'VSW' }, at: [21, -1], rot: 270 },
   { ...CP('470u/50V', FP.CP470_50, '+VS', 'GND'), at: [27, 1] },
   { ...C('100n', '+VS', 'GND'), at: [33, 1] },
@@ -199,15 +201,14 @@ S('4. CONTROL: Arduino Nano V3 (2x15 female header socket), momentary 33/45 butt
     { ...R('10k', '+5V', 'SW_SEL'), at: [11, -6] },
     { ...C('100n', 'SW_SEL', 'GND'), at: [7, -2] },
   { k: 'SW', v: 'Momentary 33/45 push button (off-board, 2-pin 5.08mm terminal)', sv: '33/45 btn (TB2)', fp: FP.TB2, n: { 1: 'SW_SEL', 2: 'GND' }, at: [0, -2], lab: 'left' },
-  { k: 'ENC', v: 'Rotary encoder A/GND/B (off-board, 3-pin 5.08mm terminal)', sv: 'Encoder (TB3)', fp: FP.TB3, n: { 1: 'ENC_A', 2: 'GND', 3: 'ENC_B' }, at: [3, 18] },
+  { k: 'ENC', v: 'Alps EC11E153440D rotary encoder, 15 P / 30 detents, push switch (on-board)', sv: 'EC11E153440D', fp: FP.EC11, n: { A: 'ENC_A', C: 'GND', B: 'ENC_B', S1: 'ENC_SW', S2: 'GND', MP: 'GND' }, at: [3, 18] },
     { ...R('10k', '+5V', 'ENC_A'), at: [14, 15] },
     { ...C('100n', 'ENC_A', 'GND'), at: [18, 19] },
     { ...R('10k', '+5V', 'ENC_B'), at: [10, 23] },
     { ...C('100n', 'ENC_B', 'GND'), at: [14, 27] },
-  { k: 'SW', v: 'Encoder push switch — reset trim (off-board, 2-pin 5.08mm terminal)', sv: 'Enc SW (TB2)', fp: FP.TB2, n: { 1: 'ENC_SW', 2: 'GND' }, at: [29, 19], lab: 'left' },
     { ...R('10k', '+5V', 'ENC_SW'), at: [35, 15] },
     { ...C('100n', 'ENC_SW', 'GND'), at: [40, 19] },
-  { ref: 'J4', k: 'CONN4', v: 'TM1637-RED4MINI 4-digit red display (Catalex, off-board, 1x4 2.54mm male header: CLK DIO VCC GND)', sv: 'TM1637 (1x4 hdr)', fp: FP.PH4, n: { 1: 'DISP_CLK', 2: 'DISP_DIO', 3: '+5V', 4: 'GND' }, at: [66, 18] },
+  { ref: 'J4', k: 'CONN4', v: 'TM1637-RED4MINI 4-digit red display (Catalex, off-board, JST EH 4-pin B4B-EH-A: CLK DIO VCC GND)', sv: 'TM1637 (JST EH)', fp: FP.JST4, n: { 1: 'DISP_CLK', 2: 'DISP_DIO', 3: '+5V', 4: 'GND' }, at: [66, 18] },
     { ref: 'C29', ...C('100n', '+5V', 'GND'), at: [74, 18] },
     { ref: 'C30', ...CP('10u/50V', FP.CP10, '+5V', 'GND'), at: [80, 18] },
   ], {
@@ -215,13 +216,15 @@ S('4. CONTROL: Arduino Nano V3 (2x15 female header socket), momentary 33/45 butt
     wires: [
       [[19, -4], [0, -4]],
       [[6, 17], [20, 17]], [[6, 19], [6, 25], [20, 25]],
-      [[29, 17], [42, 17]],
+      [[35, 17], [42, 17]],
+      [[0, 18], [-2, 18], [-2, 19]], [[0, 19], [-2, 19]],
     ],
     labels: [['ENC_A', 20, 17, 'right'], ['ENC_B', 20, 25, 'right'], ['ENC_SW', 42, 17, 'right']],
+    pwr: [['GND', -2, 19]],
   });
 
 S('5. SIGNAL GENERATOR: AD9833 DDS breakout module (through-hole header; on-board 25 MHz oscillator)', [
-  { k: 'ADMOD', v: 'AD9833 module 7-pin (VCC DGND SDATA SCLK FSYNC AGND OUT)', sv: 'AD9833 module', fp: 'Connector_PinHeader_2.54mm:PinHeader_1x07_P2.54mm_Vertical', n: { 1: '+5V', 2: 'GND', 3: 'SDATA', 4: 'SCLK', 5: 'FSYNC', 6: 'GND', 7: 'DDS_OUT' }, at: [8, 0] },
+  { k: 'ADMOD', v: 'AD9833 module 7-pin (VCC DGND SDATA SCLK FSYNC AGND OUT)', sv: 'AD9833 module', fp: 'Connector_PinSocket_2.54mm:PinSocket_1x07_P2.54mm_Vertical', n: { 1: '+5V', 2: 'GND', 3: 'SDATA', 4: 'SCLK', 5: 'FSYNC', 6: 'GND', 7: 'DDS_OUT' }, at: [8, 0] },
     { ...C('100n', '+5V', 'GND'), at: [22, -1] },
     { ...CP('10u/50V', FP.CP10, '+5V', 'GND'), at: [28, -1] },
 ], { top: 6, h: 12 });
@@ -293,7 +296,7 @@ S('8. OUTPUT: Zobel networks, flyback clamps, motor connector (floating; do NOT 
 // ---------- layout + emit ----------
 const refPrefix = { R: 'R', C: 'C', CP: 'C', L: 'L', D: 'D', DZ: 'D', LED: 'D', FUSE: 'F', SW: 'SW', PWRSW: 'SW', ENC: 'ENC', JACK: 'J', CONN2: 'J', CONN4: 'J', ISP: 'J', PMOS: 'Q', POT: 'RV', TCXO: 'X1', HS: 'HS', PWR_FLAG: '#FLG' };
 const counters = {};
-const skipRef = new Set(['R7', 'R8', 'D2', 'D3']);
+const skipRef = new Set(['R7', 'R8', 'D2', 'D3', 'SW3']);
 const nextRef = (p) => { let r; do { counters[p] = (counters[p] || 0) + 1; r = p + counters[p]; } while (skipRef.has(r)); return r; };
 let pwrN = 0, flgN = 0;
 

@@ -1994,25 +1994,7 @@
 							)
 						)
 					)
-					(number "1"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 7.62 0 180)
-					(length 2.54)
-					(name "GND"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-					(number "2"
+					(number "A"
 						(effects
 							(font
 								(size 1.016 1.016)
@@ -2030,7 +2012,79 @@
 							)
 						)
 					)
-					(number "3"
+					(number "B"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 0 180)
+					(length 2.54)
+					(name "C"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "C"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -7.62 -2.54 0)
+					(length 2.54)
+					(name "MP"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "MP"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -7.62 2.54 0)
+					(length 2.54)
+					(name "S1"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "S1"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -7.62 0 0)
+					(length 2.54)
+					(name "S2"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "S2"
 						(effects
 							(font
 								(size 1.016 1.016)
@@ -4237,17 +4291,6 @@
 		)
 		(uuid "4aaa1543-8bbc-41c1-859f-1189a5efb965")
 	)
-	(text "Enc SW (TB2)"
-		(exclude_from_sim no)
-		(at 111.76 313.69 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "4cee4279-7985-47d8-b5e7-4251a69f97f1")
-	)
 	(text "HS 11 K/W (U5)"
 		(exclude_from_sim no)
 		(at 121.92 651.2 0)
@@ -4337,7 +4380,7 @@
 		)
 		(uuid "85fb6263-3203-440a-a56f-0f513571ba4b")
 	)
-	(text "Encoder (TB3)"
+	(text "EC11E153440D"
 		(exclude_from_sim no)
 		(at 48.26 317.5 0)
 		(effects
@@ -4595,6 +4638,12 @@
 		(uuid "53822db9-4b34-49b0-98e9-1683598bdb77")
 	)
 	(junction
+		(at 35.56 312.42)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "59b3b668-0251-4d72-a30b-68346372287e")
+	)
+	(junction
 		(at 165.1 480.06)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -4635,12 +4684,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "8b8cd7f1-2fb3-4af7-8465-516fea7c1715")
-	)
-	(junction
-		(at 129.54 307.34)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "9d81c35e-a8d3-4b64-962e-7f458a7a7689")
 	)
 	(junction
 		(at 76.2 307.34)
@@ -4871,6 +4914,16 @@
 			(type default)
 		)
 		(uuid "10bcdf41-7f10-41c9-a7b4-ae44df5f2df6")
+	)
+	(wire
+		(pts
+			(xy 40.64 307.34) (xy 35.56 307.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "17617cc6-9690-4749-9ec4-5bc9d3e59e10")
 	)
 	(wire
 		(pts
@@ -5334,6 +5387,16 @@
 	)
 	(wire
 		(pts
+			(xy 40.64 312.42) (xy 35.56 312.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "695f7979-3bba-45da-aaaf-bd828b39ec77")
+	)
+	(wire
+		(pts
 			(xy 45.72 637.54) (xy 45.72 624.84)
 		)
 		(stroke
@@ -5381,6 +5444,16 @@
 			(type default)
 		)
 		(uuid "6e9110c3-dbaf-45e3-8407-0a1086a06dec")
+	)
+	(wire
+		(pts
+			(xy 40.64 309.88) (xy 35.56 309.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "700389b6-6ce7-49fd-96c8-4ddf2b64bc12")
 	)
 	(wire
 		(pts
@@ -5924,16 +5997,6 @@
 	)
 	(wire
 		(pts
-			(xy 114.3 317.5) (xy 114.3 322.58)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b6275e1b-df36-47bf-bdea-0854af2de1cc")
-	)
-	(wire
-		(pts
 			(xy 68.58 596.9) (xy 73.66 596.9)
 		)
 		(stroke
@@ -6011,16 +6074,6 @@
 			(type default)
 		)
 		(uuid "c2cb290e-984a-4e57-9463-a10546b1b5db")
-	)
-	(wire
-		(pts
-			(xy 114.3 307.34) (xy 129.54 307.34)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c33d72dc-38da-4689-a367-cb1462211e13")
 	)
 	(wire
 		(pts
@@ -6281,6 +6334,16 @@
 			(type default)
 		)
 		(uuid "dca720e1-f627-41c8-bf50-3e7a3c1d9236")
+	)
+	(wire
+		(pts
+			(xy 35.56 309.88) (xy 35.56 312.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dd46b6c9-78d1-403a-b122-00d46467aa68")
 	)
 	(wire
 		(pts
@@ -6701,6 +6764,16 @@
 			(justify right bottom)
 		)
 		(uuid "35d8cd28-5d8f-4faa-a77c-30450f442594")
+	)
+	(label "ENC_SW"
+		(at 35.56 307.34 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "388a26eb-0f23-450f-b323-812220dcd9ff")
 	)
 	(label "FB8"
 		(at 93.98 482.6 180)
@@ -7634,7 +7707,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm"
+		(property "Footprint" "Capacitor_THT:CP_Radial_D8.0mm_P5.00mm"
 			(at 101.6 601.98 0)
 			(hide yes)
 			(show_name no)
@@ -11121,7 +11194,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x07_P2.54mm_Vertical"
+		(property "Footprint" "Connector_PinSocket_2.54mm:PinSocket_1x07_P2.54mm_Vertical"
 			(at 60.96 393.7 0)
 			(hide yes)
 			(show_name no)
@@ -12807,7 +12880,7 @@
 	)
 	(symbol
 		(lib_id "speedbox:GND")
-		(at 114.3 322.58 0)
+		(at 35.56 312.42 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12817,7 +12890,7 @@
 		(dnp no)
 		(uuid "6c7cf8e2-5080-46ca-80b6-d774ab4e3597")
 		(property "Reference" "#PWR0030"
-			(at 114.3 322.58 0)
+			(at 35.56 312.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12828,7 +12901,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 116.3 326.08 0)
+			(at 37.56 315.92 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12839,7 +12912,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 114.3 322.58 0)
+			(at 35.56 312.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12850,7 +12923,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 114.3 322.58 0)
+			(at 35.56 312.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12861,7 +12934,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 114.3 322.58 0)
+			(at 35.56 312.42 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13502,7 +13575,7 @@
 				)
 			)
 		)
-		(property "Value" "Rotary encoder A/GND/B (off-board, 3-pin 5.08mm terminal)"
+		(property "Value" "Alps EC11E153440D rotary encoder, 15 P / 30 detents, push switch (on-board)"
 			(at 48.26 317.5 0)
 			(hide yes)
 			(show_name no)
@@ -13513,7 +13586,7 @@
 				)
 			)
 		)
-		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal"
+		(property "Footprint" "Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm"
 			(at 48.26 309.88 0)
 			(hide yes)
 			(show_name no)
@@ -13545,14 +13618,23 @@
 				)
 			)
 		)
-		(pin "1"
+		(pin "A"
 			(uuid "08b6c6be-c8f6-4b5d-9927-0b316c6ae392")
 		)
-		(pin "2"
+		(pin "C"
 			(uuid "c82ef1c8-c846-4307-8ef4-9636cfd53d80")
 		)
-		(pin "3"
+		(pin "B"
 			(uuid "cbdbead7-4ef2-4cb0-96aa-641343f05a2d")
+		)
+		(pin "S1"
+			(uuid "20581069-daa1-49ea-a07b-bae1bfa45f19")
+		)
+		(pin "S2"
+			(uuid "96a2c2b6-d1d5-41ff-8602-23c01d89c60b")
+		)
+		(pin "MP"
+			(uuid "30252a17-9246-477c-8174-c8157c61a765")
 		)
 		(instances
 			(project "speedbox_layout-v2"
@@ -14017,7 +14099,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical"
+		(property "Footprint" "Connector_JST:JST_EH_B4B-EH-A_1x04_P2.50mm_Vertical"
 			(at 208.28 309.88 0)
 			(hide yes)
 			(show_name no)
@@ -16042,7 +16124,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_THT:CP_Radial_D12.5mm_P5.00mm"
+		(property "Footprint" "Capacitor_THT:CP_Radial_D10.0mm_P5.00mm"
 			(at 109.22 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -16173,93 +16255,6 @@
 			(project "speedbox_layoutv2"
 				(path "/b3dd0d51-18e5-41ff-a910-7a29f38bc70a"
 					(reference "#PWR0065")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "speedbox:SW")
-		(at 114.3 312.42 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "b1be51ee-d037-4ec4-8275-edb83ae45e2f")
-		(property "Reference" "SW3"
-			(at 111.76 311.15 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "Encoder push switch — reset trim (off-board, 2-pin 5.08mm terminal)"
-			(at 111.76 313.69 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
-			(at 114.3 312.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 114.3 312.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 114.3 312.42 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "6ed5c1dc-0a5f-4be6-8bec-1e70de0eb3c9")
-		)
-		(pin "2"
-			(uuid "5d06ff6d-d201-4736-b2ec-ce5ff74655b5")
-		)
-		(instances
-			(project "speedbox_layout-v2"
-				(path "/1337c1a7-a81a-40ca-9f4c-4739f760c16a"
-					(reference "SW3")
-					(unit 1)
-				)
-			)
-			(project "speedbox_layoutv2"
-				(path "/b3dd0d51-18e5-41ff-a910-7a29f38bc70a"
-					(reference "SW3")
 					(unit 1)
 				)
 			)
@@ -17148,7 +17143,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Fuse:Fuseholder_Clip-5x20mm_Eaton_1A5601-01_Inline_P20.80x6.76mm_D1.70mm_Horizontal"
+		(property "Footprint" "Fuse:Fuseholder_Clip-5x20mm_Littelfuse_100_Inline_P20.50x4.60mm_D1.30mm_Horizontal"
 			(at 63.5 48.26 0)
 			(hide yes)
 			(show_name no)
@@ -19090,7 +19085,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm"
+		(property "Footprint" "Capacitor_THT:CP_Radial_D8.0mm_P5.00mm"
 			(at 101.6 647.7 0)
 			(hide yes)
 			(show_name no)
