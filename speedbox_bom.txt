@@ -3,7 +3,6 @@ Speed Box (Rev 2.1) - Bill of Materials
 
 resistors (0.25W or 0.6W axial metal film, DIN 0207):
 10R 1% - quantity 2 - R21, R22
-470R 1% - quantity 2 - R7, R8
 3.3k 1% - quantity 1 - R16
 10k 0.1% - quantity 6 - R1, R2, R12, R13, R18, R19
 10k 1% - quantity 7 - R3, R4, R5, R6, R10, R11, R23
@@ -16,19 +15,18 @@ trimmers:
 
 capacitors:
 1nF ceramic (>=50V, 5.0mm pitch) - quantity 2 - C20, C23
-100nF ceramic (>=50V, 5.0mm pitch) - quantity 14 - C2, C5, C7, C8, C9, C10, C11, C12, C13, C18, C21, C24, C26, C27
+100nF ceramic (>=50V, 5.0mm pitch) - quantity 15 - C2, C5, C7, C8, C9, C10, C11, C12, C13, C18, C21, C24, C26, C27, C29
 33nF film (MKS4 PET, 7.5mm pitch, >=63V; Reichelt MKS4-63 33N) - quantity 1 - C16
 68nF film (MKS4 PET, 7.5mm pitch, >=63V) - quantity 1 - C17
 2.2uF film (MKS4 PET, 7.5mm pitch, 10.3 x 5.7mm, >=50V; Reichelt MKS4 2,2u/50V RM7,5) - quantity 2 - C15, C19
-10uF 50V electrolytic (D5.0mm, P2.00mm) - quantity 3 - C3, C6, C14
-100uF 50V electrolytic (D8.0mm, P3.50mm) - quantity 3 - C22, C25, C28
+10uF film (WIMA MKS4 PET 63V, 27.5mm pitch, 31.5 x 11.0mm; MKS4C051006B00KSSD) - quantity 1 - C28
+10uF 50V electrolytic (D5.0mm, P2.00mm) - quantity 4 - C3, C6, C14, C30
+100uF 50V electrolytic (D8.0mm, P3.50mm) - quantity 2 - C22, C25
 470uF 35V electrolytic (D10.0mm, P5.00mm) - quantity 1 - C4
 470uF 50V electrolytic (D12.5mm, P5.00mm) - quantity 1 - C1
 
-diodes & LEDs:
+diodes:
 SB160 Schottky 60V 1A (DO-41) - quantity 5 - D1, D4, D5, D6, D7
-LED 3mm green (33 rpm) - quantity 1 - D2
-LED 3mm amber (45 rpm) - quantity 1 - D3
 
 ICs & modules:
 L78M05CV (5V regulator, TO-220) - quantity 1 - U1
@@ -43,13 +41,13 @@ fuse:
 PCB connectors & sockets:
 2-pin 5.08mm screw terminal (Phoenix MKDS 1,5/2-5.08) - quantity 5 - J1, SW1, SW2, SW3, J3
 3-pin 5.08mm screw terminal (Phoenix MKDS 1,5/3-5.08) - quantity 1 - ENC1
+1x4 2.54mm straight male pin header - quantity 1 - J4
 1x15 2.54mm straight female header (8.5mm height, e.g. PPPC151LFBN-RC / SSW-115-01-T-S) - quantity 2 - U2
 1x7 2.54mm straight female header (8.5mm height) - quantity 1 - J2
 DIP-8 IC socket (optional) - quantity 1 - U3
 
 heatsinks & mounting:
-Clip-on TO-220 heatsink (~15-20 K/W) - quantity 1 - U1
-Shared aluminum heatsink (<= 3.5-5 K/W, e.g. Fischer SK 481 75 SA / SK 574 75 SA) + thermal paste + 2x M3 screws/nuts - quantity 1 - U4, U5
+AAVID 531002B02500G extruded TO-220 heatsink (11 K/W, 34.9x12.7x25.4mm, PCB-mount) + thermal paste + 3x M3 screws/nuts - quantity 3 - HS1 (U1), HS2 (U4), HS3 (U5)
 
 off-board / panel-mount & power supply:
 28V DC regulated power adapter (>= 0.5A, 1A recommended, <= 30V unloaded, 5.5/2.1mm center +) - quantity 1 - PS1
@@ -57,4 +55,5 @@ DC barrel jack 5.5/2.1mm (panel mount) - quantity 1 - J1
 SPST toggle power switch (>= 36V DC, >= 1A, panel mount) - quantity 1 - SW1
 Momentary (non-latching, SPST-NO) 33/45 push button (panel mount) - quantity 1 - SW2
 Rotary encoder with built-in push switch (e.g. EC11, panel mount) + knob - quantity 1 - ENC1, SW3
+TinyTronics TM1637-RED4MINI 4-digit red 7-segment display (0.36", clock/colon variant, panel mount) + 4-pin female-to-female DuPont cable + 4x M2 screws/standoffs - quantity 1 - J4
 Motor output connector (matching Pro-Ject RPM 5.1 plug) - quantity 1 - J3

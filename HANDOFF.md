@@ -2,15 +2,15 @@
 
 ## 1. Goal
 Custom Pro-Ject Speed Box for a Pro-Ject RPM 5.1 turntable. Motor label: **Pro-Ject Synchronmotor M400, 16 V AC, 2 VA**, 8.2 uF phase capacitor (inside the turntable) for both 50 and 60 Hz, 300 rpm at 50 Hz / 360 rpm at 60 Hz, two windings, two supply terminals (single-phase feed). The stock adapter is 16 V AC, 500 mA, 8 VA (its capacity, not the motor's draw; the motor draws about 0.125 A). Features:
-- 33 / 45 rpm momentary push button (chassis-mounted), rotary encoder fine-tune with push-to-reset (independent 33/45 trims + last speed saved in EEPROM), 2 PCB-mounted LEDs showing the selected speed.
+- 33 / 45 rpm momentary push button (chassis-mounted), rotary encoder fine-tune with push-to-reset (independent 33/45 trims + last speed saved in EEPROM), panel-mounted **TinyTronics TM1637-RED4MINI** 4-digit red 7-segment display (`J4`).
 - Priorities: precise and stable rpm, cool running (small plastic enclosure), **simpler beats slightly noisier**.
 - Powered from a **28 V regulated DC wall-wart** (user's decision; no mains wiring in the box; gives clean ≥ 16 Vrms BTL headroom).
-- **Through-hole parts only.** The AD9833 is a breakout module (chip is MSOP-10 only).
+- **Through-hole parts only.** The AD9833 and TM1637 display are plug-in/off-board modules.
 - EU use. 33 rpm = **50.000 Hz**, 45 rpm = **67.500 Hz** (belt stays on the same pulley step).
 
 ## 2. Architecture (rev 2.1)
 `AD9833 module -> DC block -> 2nd-order Sallen-Key LPF (~330 Hz) -> OPA2134PA gain stage (level trimmer) -> OPA547 A (gain ~7) -> OPA547 B (unity inverter)`, bridge-tied load between OUT_A and OUT_B. Do not ground either motor lead.
-- **Arduino Nano V3** (`U2`, snaps into 2x15 2.54 mm female pin headers, footprint `Module:Arduino_Nano`) sets the DDS frequency over hardware SPI mode 2 (`D10` FSYNC, `D11` SDATA, `D13` SCLK). Momentary 33/45 button on `D2` (`SW2`), rotary encoder A/B on `A0`/`A1` (`ENC1`) + push-to-reset switch on `A2` (`SW3`), PCB-mounted LEDs on `D3`/`D4`. Last speed and per-speed fine-tune offsets are stored in EEPROM. Unplug Nano from socket before connecting USB to flash.
+- **Arduino Nano V3** (`U2`, snaps into 2x15 2.54 mm female pin headers, footprint `Module:Arduino_Nano`) sets the DDS frequency over hardware SPI mode 2 (`D10` FSYNC, `D11` SDATA, `D13` SCLK). Momentary 33/45 button on `D2` (`SW2`), rotary encoder A/B on `A0`/`A1` (`ENC1`) + push-to-reset switch on `A2` (`SW3`), panel-mount Catalex **TM1637-RED4MINI** display on `D3` (`DISP_CLK`) / `D4` (`DISP_DIO`) via 1×4 2.54 mm vertical male pin header `J4` (`1:CLK, 2:DIO, 3:+5V, 4:GND` — matches module header 1-to-1 for a female-to-female DuPont cable; local `C29` 100 nF + `C30` 10 uF/50 V decoupling). Last speed and per-speed fine-tune offsets are stored in EEPROM. Unplug Nano from socket before connecting USB to flash.
 - Vmid = +VS/2 (2x10k 0.1% divider + 470 uF/35 V + 100 nF) ≈ 13.8 V; settles in about 7 s, so firmware waits 5 s before enabling the DDS.
 - OPA547 B's VIN+ goes to Vmid through `R23` (10k), net `VMID_B`, so +VS collapsing at power-off cannot back-feed the input clamps.
 - Gain stage: Rf = 10k 0.1% + RV1 (50k trimmer), Rg = 10k -> gain 2.0-7.0 (~6-9 Vrms min up to ~16.8-17.3 Vrms max clean BTL at 28 V); set the trimmer by scope to what the motor needs without clipping.
@@ -18,8 +18,8 @@ Custom Pro-Ject Speed Box for a Pro-Ject RPM 5.1 turntable. Motor label: **Pro-J
 ## 3. Power chain
 DC jack J1 (off-board, 2-pin 5.08 mm terminal) -> F1 (T500mA slow) -> SW1 (off-board SPST >=36 V DC, 2-pin 5.08 mm terminal) -> D1 SB160 (60 V, 1 A) reverse protection -> `+VS` (C1 470 uF/50 V, 100 nF, 10 uF/50 V).
 - OPA2134PA (36 V abs max) and both OPA547 (60 V max) run directly from +VS (~27.6 V).
-- Logic: `+VS` -> L78M05CV (35 V abs max) -> `+5V` (feeds Arduino Nano pin 27 `+5V` directly; do NOT connect `VIN`). With Nano + AD9833 + 1 LED (~35-45 mA), L78M05 dissipates ~0.8-1.0 W -> **use a small clip-on TO-220 heatsink**.
-- Removed vs rev 1 (30 V): LM2596HV buck, L7824, IRF4905 + gate network, P6KE36A TVS, choke, DPDT switch/bleeder, SB560 diodes, 2200 uF cap. Also removed standalone ATmega328P support parts (ISP header, RESET pull-up, L1/AVCC filter, extra decoupling caps) now handled on the Nano. Assumes a regulated 28 V adapter that stays <= 30 V unloaded (capacitors on `+VS` are 50 V, diodes are 60 V SB160).
+- Logic: `+VS` -> L78M05CV (35 V abs max) -> `+5V` (feeds Arduino Nano pin 27 `+5V` directly; do NOT connect `VIN`). With Nano (~25-30 mA) + AD9833 (~5-10 mA) + dimmed TM1637-RED4MINI (~25-30 mA at level 2-3/8) ≈ 65-75 mA, L78M05 dissipates ~1.5-1.7 W -> fitted with PCB-mount **AAVID 531002B02500G** 11 K/W heatsink (`HS1`, grounded, ~17-19 C rise).
+- Removed vs rev 1 (30 V): LM2596HV buck, L7824, IRF4905 + gate network, P6KE36A TVS, choke, DPDT switch/bleeder, SB560 diodes, 2200 uF cap. Also removed standalone ATmega328P support parts (ISP header, RESET pull-up, L1/AVCC filter, extra decoupling caps) now handled on the Nano, and replaced PCB indicator LEDs (`D2`, `D3`, `R7`, `R8` retired) with `J4` + `C29`/`C30` for the TM1637-RED4MINI display. Assumes a regulated 28 V adapter that stays <= 30 V unloaded (capacitors on `+VS` are 50 V, diodes are 60 V SB160).
 - Old 30 V versions are not in git history; copies are in the session files folder (`gen_schematic_30V_linear.js`, etc.).
 
 ## 4. OPA547 facts (verified against TI SBOS056F)
@@ -28,36 +28,37 @@ DC jack J1 (off-board, 2-pin 5.08 mm terminal) -> F1 (T500mA slow) -> SW1 (off-b
 - Quiescent current (normal): 10 mA typ / 15 mA max per amp (E/S open).
 - Current limit = 23750 / (31600 + Rcl). Rcl 15k gives about 0.51 A. E/S open = enabled (1 nF on it).
 - SB160 (60 V, 1 A) Schottky clamp diodes on each output (to +VS and GND) and 10R + 100 nF Zobel.
-- Estimated dissipation ~2.0-2.8 W total at 28 V (~1.0-1.4 W per amp); one shared heatsink <=10 K/W (~6-8 K/W preferred; tabs at GND, no insulator). Target heatsink <= about 55 C.
+- Estimated dissipation ~1.0-1.2 W each typical (~2.0-2.4 W total), up to ~2.0 W each worst case; each OPA547 gets its own PCB-mount **AAVID 531002B02500G** 11 K/W heatsink (`HS2` for `U4`, `HS3` for `U5`, tabs at GND, no insulator needed -> ~12 C rise normal, ~22 C rise worst case).
 
 ## 5. Open concerns / unverified
 - Real motor current and voltage: measure with the stock adapter (unregulated 16 VAC may read higher than 16 V unloaded). Motor behaviour at 67.5 Hz and 16 Vrms.
 - Actual amp dissipation and OPA547 saturation swing at 0.2 A peak (verify on bench).
 - U5 input-current abs max (through `R23`) unverified.
 - AD9833 module (`J2`): **confirmed** 7-pin blue module (`1: VCC, 2: DGND, 3: SDATA, 4: SCLK, 5: FSYNC, 6: AGND, 7: OUT`; 25 MHz crystal, ~0.60–0.65 Vpp sine output, ~0.093 Hz DDS step). Oscillator ppm still unverified (trimmed out by encoder).
-- Footprints: all off-board wiring (`J1`, `SW1`, `SW2`, `SW3`, `J3` = 2-pin; `ENC1` = 3-pin) uses 5.08 mm Phoenix screw terminals; `U2` uses `Module:Arduino_Nano` (2x15 female headers); `U4`/`U5` (`OPA547T`) use local `Library:TO-220-7_P2.54x3.7mm_StaggerOdd_Lead3.8mm_Vertical` (do not change); `C1` (470u/50V) is `D12.5/P5.00` and `C22`/`C25` (100u/50V) are `D8.0/P3.50`. The 2.2 uF film cap footprint (7.2 x 5.5 mm) is probably too small; check when the part is chosen.
-- Schematic layout never visually reviewed. No PCB yet.
+- `TM1637-RED4MINI` (`J4`): **confirmed** Catalex 02/10/2014 board (`1:CLK, 2:DIO, 3:VCC, 4:GND` [square pad], onboard 10 kΩ pull-ups `R1`/`R2` and filter caps `C3`/`C4`). Use ~100 us bit-delay in firmware (Catalex `C3`/`C4` are often 10 nF) and dim brightness (~level 2-3 of 8) to keep `U1` cool and mux noise low.
+- Footprints: off-board power/control wiring (`J1`, `SW1`, `SW2`, `SW3`, `J3` = 2-pin; `ENC1` = 3-pin) uses 5.08 mm Phoenix screw terminals; `J4` (TM1637 display) uses `Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical` (male header for DuPont cable); `U2` uses `Module:Arduino_Nano` (2x15 female headers); `U4`/`U5` (`OPA547T`) use local `Library:TO-220-7_P2.54x3.7mm_StaggerOdd_Lead3.8mm_Vertical` (do not change); `HS1`/`HS2`/`HS3` (for `U1`, `U4`, `U5`, 11 K/W each, grounded) all use `Heatsink:Heatsink_AAVID_Extruded_531002B02500G_34.9x12.7mm_H25.4mm`; `C1` (470u/50V) is `D12.5/P5.00`; `C22`/`C25` (100u/50V) are `D8.0/P3.50`; `C15`/`C19` (2.2u film) use `C_Rect_L10.3mm_W5.7mm_P7.50mm_MKS4`; `C28` (10u film in `U4` `Rg` leg to `VMID`, DC gain = 1, fc ≈ 4.8 Hz) uses `C_Rect_L31.5mm_W11.0mm_P27.50mm_MKS4` (`MKS4C051006B00KSSD`).
+- Schematic layout never visually reviewed. PCB layout in progress (`speedbox.kicad_pcb`).
 - Class-D (TPA3116D2) and TDA2030A were considered and rejected (idle power / gain rule / swing).
 
 ## 6. Files
 | File | Purpose |
 |---|---|
 | `gen_schematic.js` | **Source of truth.** Node generator for the schematic, BOM and nets. Run `node gen_schematic.js`. |
-| `speedbox.kicad_sch` | Generated KiCad schematic, 71 parts, 38 nets. |
-| `speedbox.kicad_pro`, `speedbox.kicad_prl` | Project files (`.kicad_prl` is old, not regenerated). |
-| `speedbox_bom.csv`, `speedbox_nets.txt` | Generated BOM and net report (single-pin nets: none). |
-| `speedbox-design.md` | The design document: concept, key numbers, THT substitutions, stages, budget, firmware outline, priced BOM (about EUR 115), build notes. |
+| `speedbox.kicad_sch` | Generated KiCad schematic, 74 parts, 37 nets. |
+| `speedbox.kicad_pro`, `speedbox.kicad_prl` | Project files (`.kicad_pro` is guarded against overwrite; `.kicad_prl` is not regenerated). |
+| `speedbox_bom.csv`, `speedbox_bom.txt`, `speedbox_nets.txt` | Generated BOM CSV, human-readable shopping list, and net report (single-pin nets: none). |
+| `speedbox-design.md` | The design document: concept, key numbers, THT substitutions, stages, budget, firmware outline, priced BOM, build notes. |
 | `HANDOFF.md` | This file. |
 
-Do not hand-edit the `.kicad_sch`; edit the generator and regenerate. Designators are assigned by the generator and renumber when parts are added or removed (add new parts at the end of the last section); `speedbox_bom.csv` is the authority.
+Do not hand-edit the `.kicad_sch`; edit the generator and regenerate. Retired designators (`R7`, `R8`, `D2`, `D3`) are skipped via `skipRef` and newer parts use explicit `ref` (`J4`, `C29`, `C30`) so existing PCB footprints in `speedbox.kicad_pcb` do not renumber on `F8`; `speedbox_bom.csv` is the authority.
 
 ## 7. Tooling and generator quirks
 - Node v24 available. KiCad 10 at `C:\Program Files\KiCad\10.0\bin\` (`kicad-cli.exe`).
-- Validate: `kicad-cli sch erc speedbox.kicad_sch -o erc.rpt`. Status: 0 errors, 147 warnings (symbol library not configured; expected, symbols are embedded). Delete `erc.rpt` afterwards.
+- Validate: `kicad-cli sch erc speedbox.kicad_sch -o erc.rpt`. Status: 0 errors, 157 warnings (symbol library not configured; expected, symbols are embedded). Delete `erc.rpt` afterwards.
 - All IC pins are typed passive; unused pins are `no_connect`. Power nets (GND, +VS, +5V, VMID) use power symbols with PWR_FLAGs; others use local labels.
 
 ## 8. Suggested next steps
-1. Visually review the schematic in KiCad and tidy the layout.
-2. Write the Arduino Nano V3 firmware (outline in `speedbox-design.md`).
-3. Design the PCB (star ground at C1, heatsink for the OPA547s, clip-on heatsink for L78M05, ventilation).
+1. Press `F8` in KiCad PCB Editor to sync `J4` (1x4 male header), `C29`, `C30`, `HS2`, `HS3` and remove retired `D2`/`D3`/`R7`/`R8`.
+2. Write the Arduino Nano V3 firmware (outline in `speedbox-design.md`, using `avishorp/TM1637` with ~100 us bit delay).
+3. Finish PCB routing (star ground at C1, AAVID `HS1`/`HS2`/`HS3` heatsinks, ventilation).
 4. Bench-check motor voltage/current at 50 and 67.5 Hz, the clipping level, and sync at start-up.

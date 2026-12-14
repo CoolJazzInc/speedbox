@@ -69,7 +69,13 @@
           "thermal_relief_spoke_width": 0.5
         }
       },
-      "diff_pair_dimensions": [],
+      "diff_pair_dimensions": [
+        {
+          "gap": 0.0,
+          "via_gap": 0.0,
+          "width": 0.0
+        }
+      ],
       "drc_exclusions": [],
       "meta": {
         "version": 2
@@ -206,7 +212,12 @@
           "td_width_to_size_filter_ratio": 0.9
         }
       ],
-      "track_widths": [],
+      "track_widths": [
+        0.0,
+        0.7,
+        1.0,
+        1.5
+      ],
       "tuning_pattern_settings": {
         "diff_pair_defaults": {
           "corner_radius_percentage": 80,
@@ -233,7 +244,12 @@
           "spacing": 0.6
         }
       },
-      "via_dimensions": [],
+      "via_dimensions": [
+        {
+          "diameter": 0.0,
+          "drill": 0.0
+        }
+      ],
       "zones_allow_external_fillets": false
     },
     "ipc2581": {
@@ -492,7 +508,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "speedbox.kicad_pro",
+    "filename": "speedbox_layout-v2.kicad_pro",
     "version": 3
   },
   "net_settings": {
@@ -510,7 +526,7 @@
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 2147483647,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.2,
+        "track_width": 0.7,
         "tuning_profile": "",
         "via_diameter": 0.6,
         "via_drill": 0.3,
@@ -527,10 +543,10 @@
   "pcbnew": {
     "last_paths": {
       "idf": "",
-      "netlist": "",
+      "netlist": "./",
       "plot": "",
       "specctra_dsn": "",
-      "step": "",
+      "step": "speedbox_layout-v2.step",
       "vrml": ""
     },
     "page_layout_descr_file": ""
@@ -660,9 +676,9 @@
     "subpart_id_separator": 0,
     "top_level_sheets": [
       {
-        "filename": "speedbox.kicad_sch",
-        "name": "speedbox",
-        "uuid": "b3dd0d51-18e5-41ff-a910-7a29f38bc70a"
+        "filename": "speedbox_layout-v2.kicad_sch",
+        "name": "speedbox_layout-v2",
+        "uuid": "1337c1a7-a81a-40ca-9f4c-4739f760c16a"
       }
     ],
     "used_designators": "",
@@ -670,8 +686,8 @@
   },
   "sheets": [
     [
-      "b3dd0d51-18e5-41ff-a910-7a29f38bc70a",
-      "speedbox"
+      "1337c1a7-a81a-40ca-9f4c-4739f760c16a",
+      "speedbox_layout-v2"
     ]
   ],
   "text_variables": {},

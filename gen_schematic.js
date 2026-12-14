@@ -102,8 +102,10 @@ ic('ADMOD', 'J', { left: [P(1, 'VCC'), P(2, 'DGND'), null, P(3, 'SDATA'), P(4, '
 ic('ISP', 'J', { left: [P(1, 'MISO'), P(3, 'SCK'), P(5, 'RESET')], right: [P(2, 'VCC'), P(4, 'MOSI'), P(6, 'GND')] });
 ic('JACK', 'J', { right: [P(1, '+'), P(2, '-')], left: [] });
 ic('CONN2', 'J', { left: [P(1, 'A'), P(2, 'B')], right: [] });
+ic('CONN4', 'J', { left: [P(1, 'CLK'), P(2, 'DIO'), null, null, P(3, 'VCC'), P(4, 'GND')], right: [] });
 ic('POT', 'RV', { left: [P(1, '1')], right: [P(3, '3')], bottom: [P(2, 'W')] });
 ic('ENC', 'ENC', { left: [], right: [P(1, 'A'), P(2, 'GND'), P(3, 'B')] });
+ic('HS', 'HS', { bottom: [P(1, 'GND')] });
 // Arduino Nano V3 30-pin socket pinout (matches KiCad footprint Module:Arduino_Nano)
 const nanoL = [[1, 'D1/TX'], [2, 'D0/RX'], [3, 'RESET'], [4, 'GND'], [5, 'D2'], [6, 'D3'], [7, 'D4'], [8, 'D5'], [9, 'D6'], [10, 'D7'], [11, 'D8'], [12, 'D9'], [13, 'D10/SS'], [14, 'D11/MOSI'], [15, 'D12/MISO']];
 const nanoR = [[30, 'VIN'], [29, 'GND'], [28, 'RESET'], [27, '+5V'], [26, 'A7'], [25, 'A6'], [24, 'A5'], [23, 'A4'], [22, 'A3'], [21, 'A2'], [20, 'A1'], [19, 'A0'], [18, 'AREF'], [17, '3V3'], [16, 'D13/SCK']];
@@ -143,6 +145,7 @@ const FP = {
   CP10: 'Capacitor_THT:CP_Radial_D5.0mm_P2.00mm',
   CFILM: 'Capacitor_THT:C_Rect_L7.2mm_W5.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2',
   CFILM22: 'Capacitor_THT:C_Rect_L10.3mm_W5.7mm_P7.50mm_MKS4',
+  CFILM10: 'Capacitor_THT:C_Rect_L31.5mm_W11.0mm_P27.50mm_MKS4',
   CP100: 'Capacitor_THT:CP_Radial_D8.0mm_P3.50mm',
   CP470_35: 'Capacitor_THT:CP_Radial_D10.0mm_P5.00mm',
   CP470_50: 'Capacitor_THT:CP_Radial_D12.5mm_P5.00mm',
@@ -152,6 +155,8 @@ const FP = {
   DIP8: 'Package_DIP:DIP-8_W7.62mm',
   TB2: 'TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal',
   TB3: 'TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal',
+  PH4: 'Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical',
+  HS_TO220: 'Heatsink:Heatsink_AAVID_Extruded_531002B02500G_34.9x12.7mm_H25.4mm',
 };
 const sections = [];
 // opts (hand-placed sections): wires = polylines [[gx,gy],...], pwr = [[net,gx,gy]], h = height in grid units
@@ -180,15 +185,16 @@ S('2. MID-RAIL REFERENCE  VMID = +VS/2 (~13.8 V), passive divider with large res
   { k: 'PWR_FLAG', v: 'PWR_FLAG', n: { 1: 'VMID' }, at: [18, 4] },
 ], { h: 12, top: 4, wires: [[[0, 2], [0, 4], [22, 4]]], pwr: [['VMID', 22, 4]] });
 
-S('3. LOGIC SUPPLY  +5 V (L78M05 straight from +VS, ~0.8-1.0 W with Nano -> use small clip-on TO-220 heatsink)', [
-  { k: 'L78M05', v: 'L78M05CV (+ clip-on TO-220 heatsink ~15-20 K/W)', sv: 'L78M05CV', fp: FP.TO220, n: { 1: '+VS', 2: 'GND', 3: '+5V' }, at: [0, 0] },
+S('3. LOGIC SUPPLY  +5 V (L78M05 straight from +VS, ~1.5-1.7 W with Nano + dimmed TM1637 -> AAVID 531002B02500G 11 K/W heatsink HS1, grounded)', [
+  { k: 'L78M05', v: 'L78M05CV', fp: FP.TO220, n: { 1: '+VS', 2: 'GND', 3: '+5V' }, at: [0, 0] },
   { ...CP('10u/50V', FP.CP10, '+5V', 'GND'), at: [9, 2] },
   { ...C('100n', '+5V', 'GND'), at: [15, 2] },
   { k: 'PWR_FLAG', v: 'PWR_FLAG', n: { 1: '+5V' }, at: [6, 0] },
+  { k: 'HS', v: 'AAVID 531002B02500G TO-220 heatsink (11 K/W)', sv: 'HS 11 K/W (U1)', fp: FP.HS_TO220, n: { 1: 'GND' }, at: [25, 0] },
 ], { h: 9, wires: [[[3, 0], [18, 0]]], pwr: [['+5V', 18, 0]] });
 
-S('4. CONTROL: Arduino Nano V3 (2x15 female header socket), momentary 33/45 button, rotary encoder + reset switch, PCB speed LEDs', [
-  { k: 'ArduinoNano', v: 'Arduino Nano V3 (2x15 female header socket)', sv: 'Arduino Nano V3', fp: 'Module:Arduino_Nano', n: { 4: 'GND', 5: 'SW_SEL', 6: 'LED1_D', 7: 'LED2_D', 13: 'FSYNC', 14: 'SDATA', 16: 'SCLK', 19: 'ENC_A', 20: 'ENC_B', 21: 'ENC_SW', 27: '+5V', 29: 'GND' }, at: [24, 0] },
+S('4. CONTROL: Arduino Nano V3 (2x15 female header socket), momentary 33/45 button, rotary encoder + reset switch, TM1637-RED4MINI display header', [
+  { k: 'ArduinoNano', v: 'Arduino Nano V3 (2x15 female header socket)', sv: 'Arduino Nano V3', fp: 'Module:Arduino_Nano', n: { 4: 'GND', 5: 'SW_SEL', 6: 'DISP_CLK', 7: 'DISP_DIO', 13: 'FSYNC', 14: 'SDATA', 16: 'SCLK', 19: 'ENC_A', 20: 'ENC_B', 21: 'ENC_SW', 27: '+5V', 29: 'GND' }, at: [24, 0] },
     { ...C('100n', '+5V', 'GND'), at: [38, -9] },
     { ...R('10k', '+5V', 'SW_SEL'), at: [11, -6] },
     { ...C('100n', 'SW_SEL', 'GND'), at: [7, -2] },
@@ -201,17 +207,15 @@ S('4. CONTROL: Arduino Nano V3 (2x15 female header socket), momentary 33/45 butt
   { k: 'SW', v: 'Encoder push switch — reset trim (off-board, 2-pin 5.08mm terminal)', sv: 'Enc SW (TB2)', fp: FP.TB2, n: { 1: 'ENC_SW', 2: 'GND' }, at: [29, 19], lab: 'left' },
     { ...R('10k', '+5V', 'ENC_SW'), at: [35, 15] },
     { ...C('100n', 'ENC_SW', 'GND'), at: [40, 19] },
-    { ...R('470', 'LED1_D', 'LED1_A'), at: [52, 14], rot: 90 },
-  { k: 'LED', v: 'LED 33 (green)', sv: 'green 33', fp: 'LED_THT:LED_D3.0mm', n: { 1: 'GND', 2: 'LED1_A' }, at: [56, 16], rot: 180 },
-    { ...R('470', 'LED2_D', 'LED2_A'), at: [70, 14], rot: 90 },
-  { k: 'LED', v: 'LED 45 (amber)', sv: 'amber 45', fp: 'LED_THT:LED_D3.0mm', n: { 1: 'GND', 2: 'LED2_A' }, at: [74, 16], rot: 180 },
+  { ref: 'J4', k: 'CONN4', v: 'TM1637-RED4MINI 4-digit red display (Catalex, off-board, 1x4 2.54mm male header: CLK DIO VCC GND)', sv: 'TM1637 (1x4 hdr)', fp: FP.PH4, n: { 1: 'DISP_CLK', 2: 'DISP_DIO', 3: '+5V', 4: 'GND' }, at: [66, 18] },
+    { ref: 'C29', ...C('100n', '+5V', 'GND'), at: [74, 18] },
+    { ref: 'C30', ...CP('10u/50V', FP.CP10, '+5V', 'GND'), at: [80, 18] },
   ], {
     top: 14, h: 33,
     wires: [
       [[19, -4], [0, -4]],
       [[6, 17], [20, 17]], [[6, 19], [6, 25], [20, 25]],
       [[29, 17], [42, 17]],
-      [[54, 14], [56, 14]], [[72, 14], [74, 14]],
     ],
     labels: [['ENC_A', 20, 17, 'right'], ['ENC_B', 20, 25, 'right'], ['ENC_SW', 42, 17, 'right']],
   });
@@ -250,6 +254,7 @@ S('7. BTL POWER STAGE: 2 x OPA547 (A: gain +7.06, B: unity inverter about VMID) 
   { ...C('1n', 'ES_A', 'GND'), at: [-9, 2], lab: 'left' },
   { ...C('100n', '+VS', 'GND'), at: [12, 2] },
   { ...CP('100u/50V', FP.CP100, '+VS', 'GND'), at: [16, 2] },
+  { k: 'HS', v: 'AAVID 531002B02500G TO-220 heatsink (11 K/W)', sv: 'HS 11 K/W (U4)', fp: FP.HS_TO220, n: { 1: 'GND' }, at: [24, 0] },
   { k: 'OPA547', v: 'OPA547T (B, staggered TO-220-7)', sv: 'OPA547T (B)', fp: 'Library:TO-220-7_P2.54x3.7mm_StaggerOdd_Lead3.8mm_Vertical', n: { 1: 'VMID_B', 2: 'FB_B', 3: 'ILIM_B', 7: 'ES_B', 6: 'OUT_B', 5: '+VS', 4: 'GND' }, at: [0, 18] },
   { ...R('10k 0.1%', 'OUT_A', 'FB_B'), at: [-12, 16], rot: 90 },
   { ...R('10k 0.1%', 'OUT_B', 'FB_B'), at: [0, 11], rot: 270 },
@@ -257,6 +262,7 @@ S('7. BTL POWER STAGE: 2 x OPA547 (A: gain +7.06, B: unity inverter about VMID) 
   { ...C('1n', 'ES_B', 'GND'), at: [-9, 20], lab: 'left' },
   { ...C('100n', '+VS', 'GND'), at: [12, 20] },
   { ...CP('100u/50V', FP.CP100, '+VS', 'GND'), at: [16, 20] },
+  { k: 'HS', v: 'AAVID 531002B02500G TO-220 heatsink (11 K/W)', sv: 'HS 11 K/W (U5)', fp: FP.HS_TO220, n: { 1: 'GND' }, at: [24, 18] },
 ], {
   top: 10, h: 36, dx: 8,
   wires: [
@@ -277,7 +283,7 @@ S('8. OUTPUT: Zobel networks, flyback clamps, motor connector (floating; do NOT 
   { k: 'D', v: 'SB160 Schottky 60V 1A', sv: 'SB160', fp: FP.D41, n: { 1: '+VS', 2: 'OUT_B' }, at: [10, 14] },
   { k: 'D', v: 'SB160 Schottky 60V 1A', sv: 'SB160', fp: FP.D41, n: { 1: 'OUT_B', 2: 'GND' }, at: [10, 18] },
   { k: 'CONN2', v: 'Motor 16V AC 2VA (M400)', sv: 'Motor 16V AC', fp: FP.TB2, n: { 1: 'OUT_A', 2: 'OUT_B' }, at: [30, 7] },
-  { ...CP('100u/50V', FP.CP100, 'RG_A', 'VMID'), at: [40, 2] },
+  { ...C('10u film (MKS4 63V RM27.5, MKS4C051006B00KSSD)', 'RG_A', 'VMID', FP.CFILM10), sv: '10u film', at: [40, 2] },
 ], {
   top: 6, h: 30, dx: 4,
   wires: [[[0, 0], [20, 0], [20, 6], [27, 6]], [[0, 16], [22, 16], [22, 7], [27, 7]]],
@@ -285,9 +291,10 @@ S('8. OUTPUT: Zobel networks, flyback clamps, motor connector (floating; do NOT 
 });
 
 // ---------- layout + emit ----------
-const refPrefix = { R: 'R', C: 'C', CP: 'C', L: 'L', D: 'D', DZ: 'D', LED: 'D', FUSE: 'F', SW: 'SW', PWRSW: 'SW', ENC: 'ENC', JACK: 'J', CONN2: 'J', ISP: 'J', PMOS: 'Q', POT: 'RV', TCXO: 'X1', PWR_FLAG: '#FLG' };
+const refPrefix = { R: 'R', C: 'C', CP: 'C', L: 'L', D: 'D', DZ: 'D', LED: 'D', FUSE: 'F', SW: 'SW', PWRSW: 'SW', ENC: 'ENC', JACK: 'J', CONN2: 'J', CONN4: 'J', ISP: 'J', PMOS: 'Q', POT: 'RV', TCXO: 'X1', HS: 'HS', PWR_FLAG: '#FLG' };
 const counters = {};
-const nextRef = (p) => { counters[p] = (counters[p] || 0) + 1; return p + counters[p]; };
+const skipRef = new Set(['R7', 'R8', 'D2', 'D3']);
+const nextRef = (p) => { let r; do { counters[p] = (counters[p] || 0) + 1; r = p + counters[p]; } while (skipRef.has(r)); return r; };
 let pwrN = 0, flgN = 0;
 
 let out = '';
@@ -403,7 +410,7 @@ for (const sec of sections) {
       return { x: cx + pin.x * cs - pin.y * sn, y: cy - (pin.x * sn + pin.y * cs), dir: d };
     };
     const prefix = p.k === 'PWR_FLAG' ? '#FLG' : (refPrefix[p.k] || (libs[p.k].text.match(/"Reference" "(\w+)"/) || [])[1] || 'U');
-    const ref = p.k === 'TCXO' ? nextRef('X') : (p.k === 'PWR_FLAG' ? `#FLG${String(++flgN).padStart(4, '0')}` : nextRef(prefix));
+    const ref = p.ref || (p.k === 'TCXO' ? nextRef('X') : (p.k === 'PWR_FLAG' ? `#FLG${String(++flgN).padStart(4, '0')}` : nextRef(prefix)));
     const fp = p.fp || '';
     if (p.k !== 'PWR_FLAG') {
       const key = [p.k, p.v, fp].join('|');
@@ -447,7 +454,8 @@ emit(`  (sheet_instances (path "/" (page "1")))`);
 emit(')');
 
 fs.writeFileSync(path.join(OUT, 'speedbox.kicad_sch'), out);
-fs.writeFileSync(path.join(OUT, 'speedbox.kicad_pro'), JSON.stringify({ meta: { filename: 'speedbox.kicad_pro', version: 1 } }, null, 2));
+const proPath = path.join(OUT, 'speedbox.kicad_pro');
+if (!fs.existsSync(proPath)) fs.writeFileSync(proPath, JSON.stringify({ meta: { filename: 'speedbox.kicad_pro', version: 1 } }, null, 2));
 
 // BOM
 const rows = ['Reference,Qty,Value,Footprint'];
