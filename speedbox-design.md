@@ -20,7 +20,7 @@ A single amplifier on a DC rail swings too little for 16 Vrms (45 Vpp). Solution
         │                           ▼                                           │
         └───────────► Arduino Nano V3 ─SPI─► AD9833 module ─► DC block ─► SK LPF ─► OPA2134 gain (trim) ─► OPA547 A (×7) ─► OPA547 B (×−1)
                             ▲                                                              motor ◄── A out ──── B out (floating, up to 16 Vrms)
-              33/45 push button, rotary encoder (+ reset SW), TM1637-RED4MINI 4-digit display on the Nano
+              33/45 push button, rotary encoder (+ reset SW), Seeed Grove HT16K33 I²C display on the Nano
 ```
 
 The load is small: the M400 motor is rated **16 V AC, 2 VA** (about 0.125 A). Everything is sized for that, so the amplifier stays cool and needs only a modest heatsink.
@@ -34,7 +34,7 @@ Key numbers
 | Output | up to **16.4 Vrms** worst-case at 0.5 A (~17.3 Vrms typ at 0.2 A) clean sine, about 0.125 A rms, current limit about 0.51 A |
 | Supply | 28 V regulated DC adapter ≥ 0.5 A (1 A recommended), Vmid ≈ 13.8 V, L78M05 → +5 V logic |
 | Expected THD | ~0.3–1 % (AD9833 10-bit DAC, filtered), fine for a motor |
-| Amp dissipation | about 1.0–1.2 W per amp typical (~2.0–2.4 W total), up to ~2.0 W each worst case → individual AAVID `531002B02500G` 11 K/W heatsinks (`HS2`, `HS3`; ~12 °C rise normal); L78M05 ~1.5–1.7 W with dimmed TM1637 display (`HS1` same 11 K/W heatsink) |
+| Amp dissipation | about 1.0–1.2 W per amp typical (~2.0–2.4 W total), up to ~2.0 W each worst case → individual AAVID `531002B02500G` 11 K/W heatsinks (`HS2`, `HS3`; ~12 °C rise normal); L78M05 ~1.5–1.7 W with dimmed HT16K33 display (`HS1` same 11 K/W heatsink) |
 
 **Motor facts (from the M400 label)**
 - Pro-Ject M400 synchronous motor, 16 V AC, 2 VA; 8.2 µF phase capacitor for both 50 and 60 Hz; 300 rpm at 50 Hz, 360 rpm at 60 Hz. Two windings with the capacitor between them and two supply terminals: a single-phase feed, no second drive channel needed. The capacitor is inside the turntable.
@@ -62,7 +62,7 @@ All parts in the BOM are through-hole or modules on pin headers. Substitutions m
 | L78M05CDT (DPAK) | L78M05CV (TO-220) | |
 | Polyfuse 1812 | 5×20 mm T500mA slow fuse in PCB clips (Littelfuse 100 series) | |
 
-Already through-hole: OPA547T (TO-220-7 staggered), SB160 diodes, electrolytics, film caps, trimmer, connectors; display is an off-board TM1637-RED4MINI module wired to `J4`.
+Already through-hole: OPA547T (TO-220-7 staggered), SB160 diodes, electrolytics, film caps, trimmer, connectors; display is an off-board Seeed Grove HT16K33 I²C module wired to `J4`.
 
 ## 3. Schematic (by stage)
 
@@ -85,10 +85,10 @@ Vmid references: filter, gain stage, power-amp inputs and bias resistors.
 
 ### 3.3 Logic supply
 ```
-+VS ─► L78M05CV (HS1 11 K/W) ─► +5V ─ 10uF/50V, 100nF ─► Arduino Nano V3 pin 27 (+5V), AD9833 VCC, TM1637 display (J4, with local C29 100nF + C30 10uF/50V)
++VS ─► L78M05CV (HS1 11 K/W) ─► +5V ─ 10uF/50V, 100nF ─► Arduino Nano V3 pin 27 (+5V), AD9833 VCC, Seeed Grove HT16K33 display (J4, with local C29 100nF + C30 10uF/50V)
 ```
-- A linear regulator straight from 28 V: with Arduino Nano V3 (~25–30 mA) + AD9833 (~5–10 mA) + dimmed `TM1637-RED4MINI` (~25–30 mA at brightness level 2–3 of 8) ≈ 65–75 mA, dissipation is **~1.5–1.7 W** → fitted with PCB-mount **AAVID `531002B02500G`** 11 K/W heatsink (`HS1`, grounded) for ~17–19 °C rise (even at full brightness ~80 mA display draw, ~2.7 W → ~30 °C rise).
-- Local decoupling `C29` (100 nF) + `C30` (10 µF/50 V) right at `J4` keeps TM1637 LED multiplexing current pulses off the `+5V` / AD9833 supply.
+- A linear regulator straight from 28 V: with Arduino Nano V3 (~25–30 mA) + AD9833 (~5–10 mA) + dimmed Seeed Grove `HT16K33` (~20–35 mA at brightness 2–4 of 15) ≈ 65–75 mA, dissipation is **~1.5–1.7 W** → fitted with PCB-mount **AAVID `531002B02500G`** 11 K/W heatsink (`HS1`, grounded) for ~17–19 °C rise (even at full brightness, well within `HS1` margin).
+- Local decoupling `C29` (100 nF) + `C30` (10 µF/50 V) right at `J4` keeps HT16K33 LED multiplexing current pulses off the `+5V` / AD9833 supply.
 - Feeds Nano pin 27 (`+5V`) directly — **do not connect `+VS` to Nano `VIN`**. Unplug the Nano from its 2×15 socket before connecting USB to flash firmware (avoids back-feeding `L78M05CV`).
 - Single star ground at C1.
 
@@ -98,15 +98,15 @@ Vmid references: filter, gain stage, power-amp inputs and bias resistors.
   D13 (pin 16, SCK)  ─► AD9833 module pin 4 (SCLK)
   D11 (pin 14, MOSI) ─► AD9833 module pin 3 (SDATA)
   D10 (pin 13, SS)   ─► AD9833 module pin 5 (FSYNC)
-  D2  (pin 5)        ◄─ SW2 momentary push button (33/45, off-board 2-pin 5.08 mm terminal), 10k pull-up, 100nF debounce
+  D2  (pin 5)        ◄─ SW2 momentary push button (33/45, off-board JST-XH 2-pin B2B-XH-A), 10k pull-up, 100nF debounce
   A0  (pin 19, PC0)  ◄─ ENC1 rotary encoder A (on-board Alps EC11E153440D, common C to GND), 10k pull-up, 100nF debounce
   A1  (pin 20, PC1)  ◄─ ENC1 rotary encoder B, 10k pull-up, 100nF debounce
   A2  (pin 21, PC2)  ◄─ ENC1 built-in push switch S1 (reset trim; S2 and mounting tabs MP to GND), 10k pull-up, 100nF debounce
-  D3  (pin 6)        ─► J4 pin 1 (DISP_CLK) ─► TM1637-RED4MINI CLK
-  D4  (pin 7)        ◄► J4 pin 2 (DISP_DIO) ─► TM1637-RED4MINI DIO
+  A5  (pin 24, SCL)  ─► J4 pin 1 (DISP_SCL) ─► Seeed Grove HT16K33 SCL
+  A4  (pin 23, SDA)  ◄► J4 pin 2 (DISP_SDA) ─► Seeed Grove HT16K33 SDA
   +5V (pin 27)       ◄─ +5V (with local 100nF bypass); GND (pins 4, 29) ─► GND
 ```
-- **Display (`J4`, JST EH 4-pin vertical header `B4B-EH-A`, 2.50 mm: `1:DISP_CLK, 2:DISP_DIO, 3:+5V, 4:GND`)**: same order as the Catalex `TM1637-RED4MINI` right-angle 4-pin 2.54 mm header (`CLK, DIO, VCC, GND`, square pad = `GND`), so the cable (JST EH `EHR-4` housing on the PCB end, 2.54 mm DuPont female on the module end) is wired 1-to-1 with no crossovers. The module has onboard 10 kΩ pull-ups (`R1`/`R2`) and filter caps (`C3`/`C4`) on `CLK`/`DIO` — on Catalex clones `C3`/`C4` are often 10 nF (100 µs RC time constant), so use a TM1637 library bit-delay of ~100 µs (e.g. `avishorp/TM1637` default) if communication glitches at high clock rates. Note it is the clock variant (center colon `:`, no per-digit decimal points).
+- **Display (`J4`, JST PH 4-pin vertical header `B4B-PH-K`, 2.00 mm: `1:DISP_SCL, 2:DISP_SDA, 3:+5V, 4:GND`)**: matches the Seeed Grove HT16K33 module pinout (`SCL, SDA, VCC, GND`) via a Grove-to-JST-PH 4-pin cable (verify wire colors at the JST-PH plug before powering up: Yellow=`SCL`, White=`SDA`, Red=`+5V`, Black=`GND`). The Grove module already has onboard `4.7 kΩ` I²C pull-ups, bidirectional level shifter, and power boost/decoupling circuitry, so no external pull-ups are needed on the main PCB. Default I²C address is **`0x70`** (`A0`–`A2` solder jumpers open); `D3` and `D4` are unused (`no_connect`).
 - The AD9833 uses hardware SPI mode 2. `A0`/`A1`/`A2` (`PC0`–`PC2`) share `PCINT1` for clean interrupt-driven encoder and reset-switch handling. Exact reference designators and pins are in `speedbox_layout-v2.kicad_sch`.
 - **AD9833 module (`J2`, confirmed 7-pin blue module: `1: VCC [square pad], 2: DGND, 3: SDATA, 4: SCLK, 5: FSYNC, 6: AGND, 7: OUT`).** Both `DGND` (pin 2) and `AGND` (pin 6) connect to `GND`. VCC range is 2.3–5.5 V, so `+5V` is fine. Sine output is ~0.60–0.65 Vpp (0.21–0.23 Vrms, ~200 Ω source impedance, direct AD9833 DAC output). On-board clock is 25 MHz (DDS step $25\text{ MHz}/2^{28} \approx 0.0931\text{ Hz}$). A ±50 ppm oscillator only shifts speed by 0.005 %, far below belt effects, and the rotary encoder fine-tune corrects it.
 - If you want the TCXO back: put an AD9833 on an MSOP-10-to-DIP adapter (one SMD solder job on the adapter) and a DIP-14-can TCXO. That breaks the no-SMD rule, so it is not in the BOM.
@@ -145,7 +145,7 @@ Motor connector: check the pinout of your turntable plug (two conductors). The o
 | Item | Estimate |
 |---|---|
 | Adapter | 28 V regulated DC, ≥ 0.5 A (1 A recommended), 5.5/2.1 mm barrel, centre +. Must stay ≤ 30 V unloaded |
-| Rail current | about 0.113 A (motor load) + 0.020 A (2× OPA547 Iq typ) + 0.070 A (Nano + AD9833 + dimmed TM1637) + 0.002 A (divider) ≈ 0.20–0.23 A |
+| Rail current | about 0.113 A (motor load) + 0.020 A (2× OPA547 Iq typ) + 0.070 A (Nano + AD9833 + dimmed HT16K33) + 0.002 A (divider) ≈ 0.20–0.23 A |
 | Max motor voltage | **16.4 Vrms** worst case (at 0.5 A spec) / ~17.3 Vrms typical at 0.2 A |
 | Amplifier dissipation | normal ~**1.0–1.2 W each** (~2.0–2.4 W total); worst-case reactive/heavy load ~**2.0 W each** (~4.0 W total) |
 | Heatsinks (`U4`, `U5`) | individual AAVID `531002B02500G` 11 K/W (`HS2`, `HS3`, grounded; ~12 °C rise normal, ~22 °C rise worst case) |
@@ -156,10 +156,10 @@ OPA547 quiescent current is 10 mA typ / 15 mA max per amp (TI SBOS056F), rated 5
 ## 5. Firmware notes
 ```
 const f33 = 50.000, f45 = 67.500, fine_range = ±5 % (1 DDS step ≈ 0.093 Hz per detent)
-display: TM1637-RED4MINI on D3 (CLK) / D4 (DIO), e.g. avishorp/TM1637 (~100 us bit delay), brightness level 2-3 (of 8)
+display: Seeed Grove HT16K33 on hardware I²C A4 (SDA) / A5 (SCL), addr 0x70 (Wire.h + Seeed_Alphanumeric_Display_HT16K33), brightness 2–4 (of 15)
 EEPROM stores: last_speed (33 or 45), trim_33, trim_45 (with magic/CRC header)
 at reset:
-  init TM1637 dimmed; load last_speed, trim_33, trim_45 from EEPROM (default: 33 rpm, 0, 0)
+  init HT16K33 (clear RAM, dimmed); load last_speed, trim_33, trim_45 from EEPROM (default: 33 rpm, 0, 0)
   wait 5 s (Vmid settling; show "--" or countdown), then enable the DDS
 loop / interrupts:
   SW2 (D2, momentary): debounce & toggle speed (33 ↔ 45), mark EEPROM dirty
@@ -170,11 +170,11 @@ loop / interrupts:
   slew target at ≤1 Hz/s (soft start from 0 → f at power-on, ramp on speed change)
   word = round(target * 2^28 / MCLK); write AD9833 FREQ0 (two 14-bit writes)
   if EEPROM dirty and idle for ~3 s: eeprom_update_block() (only writes changed bytes)
-  display (only update when value changes): show RPM (e.g. " 33 " / " 45 ", or "33:33" / "45:00" using the colon; blink colon while ramping)
+  display (only update when value changes): show RPM (e.g. "33" / "45", or trim offset while adjusting)
 ```
 - MCLK = the module's real oscillator frequency (25 MHz, calibrate with a counter if desired).
 - Delay 5 s after reset before enabling the DDS (Vmid needs about 7 s to settle fully; the outputs track Vmid meanwhile so the motor sees about 0 V); brown-out detection on (Nano default 2.7 V, protects EEPROM at power-off), watchdog on.
-- Only write to the TM1637 when the displayed value changes (keeps the 2-wire bus quiet while playing).
+- Only write to the HT16K33 when the displayed value changes (keeps the I²C bus quiet while playing).
 - Unplug the Nano from its socket before connecting USB to flash firmware.
 
 ## 6. BOM (approx. EUR; refs and footprints in `speedbox_bom.csv`)
@@ -182,16 +182,16 @@ loop / interrupts:
 | Part | Qty | Description | € |
 |---|---|---|---|
 | PS1 | 1 | 28 V DC regulated adapter ≥0.5 A (1 A), 5.5/2.1 mm centre +, CE | 15 |
-| J1 | 1 | DC barrel jack 5.5/2.1 mm (panel mount) + 2-pin 5.08 mm screw terminal | 1.5 |
+| J1 | 1 | DC barrel jack 5.5/2.1 mm (panel mount) + JST-XH 2-pin vertical header `B2B-XH-A` (2.50 mm) | 1.5 |
 | F1 | 1 | 5×20 mm T500mA slow fuse + 2× PCB fuse clips (Littelfuse 100 series, `Fuseholder_Clip-5x20mm_Littelfuse_100_Inline_P20.50x4.60mm_D1.30mm`) | 1.5 |
-| SW1 | 1 | SPST toggle, DC-rated ≥ 36 V, ≥ 1 A (panel mount) + 2-pin 5.08 mm screw terminal | 2 |
+| SW1 | 1 | SPST toggle, DC-rated ≥ 36 V, ≥ 1 A (panel mount) + JST-XH 2-pin vertical header `B2B-XH-A` (2.50 mm) | 2 |
 | D1 | 1 | SB160 Schottky 60 V / 1 A (DO-41, reverse protection) | 0.2 |
 | C1 | 1 | 470 µF / 50 V radial (`D10.0 / P5.00 mm`; needs a 10 mm diameter part) | 0.7 |
 | U1 | 1 | L78M05CV (TO-220) | 0.6 |
 | HS1–HS3 | 3 | AAVID `531002B02500G` extruded TO-220 heatsink (11 K/W, 34.9×12.7×25.4 mm, PCB-mount, grounded, for U1, U4, U5) + thermal paste + 3× M3 screws/nuts | 6 |
 | U2 | 1 | Arduino Nano V3 + 2× 15-pin 2.54 mm female pin headers (`Module:Arduino_Nano`) | 6 |
 | J2 | 1 | AD9833 breakout module (7-pin blue) + 1×7 2.54 mm female header (`PinSocket_1x07_P2.54mm_Vertical`) | 8 |
-| J4 | 1 | TinyTronics `TM1637-RED4MINI` 4-digit red 7-segment display (panel mount) + JST EH 4-pin header `B4B-EH-A` + 4-wire cable (JST EH `EHR-4` housing to 2.54 mm DuPont female) + 4× M2 screws | 3.5 |
+| J4 | 1 | Seeed Grove HT16K33 I²C display (`0x70`, panel mount) + JST PH 4-pin vertical header `B4B-PH-K` (2.00 mm) + Grove-to-JST-PH 4-pin cable | 8 |
 | U3 | 1 | OPA2134PA (DIP-8) | 4 |
 | U4, U5 | 2 | OPA547T (staggered TO-220-7; note `-1` suffix is straight leads) | 28 |
 | R | 2 / 2 / 7 / 6 / 2 | 100k ×2, 10R ×2, 10k ×7, 10k 0.1 % ×6, 15k ×2 axial | 1.5 |
@@ -202,8 +202,8 @@ loop / interrupts:
 | C | 4 / 1 / 2 | Electrolytic radial: 10 µF/50 V ×4, 470 µF/35 V, 100 µF/50 V ×2 (`D8.0 / P5.00 mm`) | 2.6 |
 | C | 1 / 2 / 1 / 1 | 10 µF film (WIMA MKS4 63 V RM27.5, `MKS4C051006B00KSSD`), 2.2 µF film ×2, 33 nF film, 68 nF film | 5.5 |
 | D4–D7 | 4 | SB160 Schottky 60 V / 1 A (DO-41) | 0.8 |
-| SW2 | 1 | Momentary push button 33/45 (panel mount) + 2-pin 5.08 mm screw terminal | 3 |
-| J3 | 1 | Motor connector (matching turntable plug) + 2-pin 5.08 mm screw terminal | 3 |
+| SW2 | 1 | Momentary push button 33/45 (panel mount) + JST-XH 2-pin vertical header `B2B-XH-A` (2.50 mm) | 3 |
+| J3 | 1 | Motor connector (matching turntable plug) + JST-XH 2-pin vertical header `B2B-XH-A` (2.50 mm) | 3 |
 | – | – | PCB, plastic enclosure, standoffs, wire | 25 |
 | | | **Total (approx.)** | **≈ 122** |
 

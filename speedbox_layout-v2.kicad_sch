@@ -613,7 +613,7 @@
 						)
 					)
 				)
-				(pin passive line
+				(pin no_connect line
 					(at -12.7 7.62 0)
 					(length 2.54)
 					(name "D3"
@@ -631,7 +631,7 @@
 						)
 					)
 				)
-				(pin passive line
+				(pin no_connect line
 					(at -12.7 5.08 0)
 					(length 2.54)
 					(name "D4"
@@ -919,10 +919,10 @@
 						)
 					)
 				)
-				(pin no_connect line
+				(pin passive line
 					(at 12.7 5.08 180)
 					(length 2.54)
-					(name "A4"
+					(name "A4/SDA"
 						(effects
 							(font
 								(size 1.016 1.016)
@@ -937,10 +937,10 @@
 						)
 					)
 				)
-				(pin no_connect line
+				(pin passive line
 					(at 12.7 7.62 180)
 					(length 2.54)
-					(name "A5"
+					(name "A5/SCL"
 						(effects
 							(font
 								(size 1.016 1.016)
@@ -1392,7 +1392,7 @@
 				(pin passive line
 					(at -7.62 7.62 0)
 					(length 2.54)
-					(name "CLK"
+					(name "SCL"
 						(effects
 							(font
 								(size 1.016 1.016)
@@ -1410,7 +1410,7 @@
 				(pin passive line
 					(at -7.62 5.08 0)
 					(length 2.54)
-					(name "DIO"
+					(name "SDA"
 						(effects
 							(font
 								(size 1.016 1.016)
@@ -4216,7 +4216,7 @@
 		)
 		(uuid "00b30148-507a-4830-8cb0-d087ab09de68")
 	)
-	(text "4. CONTROL: Arduino Nano V3 (2x15 female header socket), momentary 33/45 button, rotary encoder + reset switch, TM1637-RED4MINI display header"
+	(text "4. CONTROL: Arduino Nano V3 (2x15 female header socket), momentary 33/45 button, rotary encoder + reset switch, Seeed Grove HT16K33 I2C display header (JST-PH 4p)"
 		(exclude_from_sim no)
 		(at 20.32 218.44 0)
 		(effects
@@ -4334,7 +4334,7 @@
 		)
 		(uuid "7207b503-9a7c-4864-b2ba-f27a1344c214")
 	)
-	(text "3. LOGIC SUPPLY  +5 V (L78M05 straight from +VS, ~1.5-1.7 W with Nano + dimmed TM1637 -> AAVID 531002B02500G 11 K/W heatsink HS1, grounded)"
+	(text "3. LOGIC SUPPLY  +5 V (L78M05 straight from +VS, ~1.5-1.7 W with Nano + dimmed HT16K33 -> AAVID 531002B02500G 11 K/W heatsink HS1, grounded)"
 		(exclude_from_sim no)
 		(at 20.32 165.1 0)
 		(effects
@@ -4476,7 +4476,7 @@
 		)
 		(uuid "ace8de67-1ae4-4940-bd6c-3358678e20d3")
 	)
-	(text "TM1637 (1x4 hdr)"
+	(text "HT16K33 I2C (JST-PH 4p)"
 		(exclude_from_sim no)
 		(at 208.28 322.58 0)
 		(effects
@@ -4486,7 +4486,7 @@
 		)
 		(uuid "ba257a1d-0c4f-4476-a01c-e5017d6e8827")
 	)
-	(text "33/45 btn (TB2)"
+	(text "33/45 btn (JST-XH 2p)"
 		(exclude_from_sim no)
 		(at 38.1 260.35 0)
 		(effects
@@ -4552,7 +4552,7 @@
 		)
 		(uuid "e591b304-45e7-4c63-89ba-997237e0687c")
 	)
-	(text "DC in (TB2)"
+	(text "DC in (JST-XH 2p)"
 		(exclude_from_sim no)
 		(at 40.64 58.42 0)
 		(effects
@@ -5067,7 +5067,7 @@
 	)
 	(wire
 		(pts
-			(xy 88.9 259.08) (xy 83.82 259.08)
+			(xy 114.3 259.08) (xy 119.38 259.08)
 		)
 		(stroke
 			(width 0)
@@ -5477,7 +5477,7 @@
 	)
 	(wire
 		(pts
-			(xy 88.9 256.54) (xy 83.82 256.54)
+			(xy 114.3 256.54) (xy 119.38 256.54)
 		)
 		(stroke
 			(width 0)
@@ -6755,7 +6755,7 @@
 		)
 		(uuid "3079d711-a5ff-4fde-a3d6-fcfc89cea008")
 	)
-	(label "DISP_DIO"
+	(label "DISP_SDA"
 		(at 195.58 304.8 180)
 		(effects
 			(font
@@ -6955,7 +6955,7 @@
 		)
 		(uuid "87c066e0-924c-45bf-9ad6-7a887a3a538e")
 	)
-	(label "DISP_CLK"
+	(label "DISP_SCL"
 		(at 195.58 302.26 180)
 		(effects
 			(font
@@ -6975,13 +6975,13 @@
 		)
 		(uuid "9575b38e-b116-46ce-ade0-f719a0f6c309")
 	)
-	(label "DISP_CLK"
-		(at 83.82 256.54 180)
+	(label "DISP_SCL"
+		(at 119.38 256.54 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
 		(uuid "9a2c9ee6-aa77-47cf-ac4e-d39ce356a110")
 	)
@@ -7045,13 +7045,13 @@
 		)
 		(uuid "d63f7438-ed97-4c22-9a12-089e07f3a0c5")
 	)
-	(label "DISP_DIO"
-		(at 83.82 259.08 180)
+	(label "DISP_SDA"
+		(at 119.38 259.08 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
 		(uuid "e88144b2-12a6-4b1e-932e-6757c8a1b2de")
 	)
@@ -8466,7 +8466,7 @@
 				)
 			)
 		)
-		(property "Value" "Power switch SPST toggle (>=36V DC, >=1A; off-board, 2-pin 5.08mm terminal)"
+		(property "Value" "Power switch SPST toggle (>=36V DC, >=1A; off-board, JST-XH 2-pin B2B-XH-A)"
 			(at 78.74 52.06 90)
 			(hide yes)
 			(show_name no)
@@ -8477,7 +8477,7 @@
 				)
 			)
 		)
-		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
+		(property "Footprint" "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical"
 			(at 78.74 48.26 0)
 			(hide yes)
 			(show_name no)
@@ -10421,7 +10421,7 @@
 				)
 			)
 		)
-		(property "Value" "Motor 16V AC 2VA (M400)"
+		(property "Value" "Motor 16V AC 2VA (M400, off-board, JST-XH 2-pin B2B-XH-A)"
 			(at 127 759.46 0)
 			(hide yes)
 			(show_name no)
@@ -10432,7 +10432,7 @@
 				)
 			)
 		)
-		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
+		(property "Footprint" "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical"
 			(at 127 751.84 0)
 			(hide yes)
 			(show_name no)
@@ -12313,7 +12313,7 @@
 				)
 			)
 		)
-		(property "Value" "DC jack 5.5/2.1 (off-board, 2-pin 5.08mm terminal)"
+		(property "Value" "DC jack 5.5/2.1 (off-board, JST-XH 2-pin B2B-XH-A)"
 			(at 40.64 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -12324,7 +12324,7 @@
 				)
 			)
 		)
-		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
+		(property "Footprint" "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical"
 			(at 40.64 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -13323,7 +13323,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "Momentary 33/45 push button (off-board, 2-pin 5.08mm terminal)"
+		(property "Value" "Momentary 33/45 push button (off-board, JST-XH 2-pin B2B-XH-A)"
 			(at 38.1 260.35 0)
 			(hide yes)
 			(show_name no)
@@ -13335,7 +13335,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
+		(property "Footprint" "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical"
 			(at 40.64 259.08 0)
 			(hide yes)
 			(show_name no)
@@ -14088,7 +14088,7 @@
 				)
 			)
 		)
-		(property "Value" "TM1637-RED4MINI 4-digit red display (Catalex, off-board, 1x4 2.54mm male header: CLK DIO VCC GND)"
+		(property "Value" "Seeed Grove HT16K33 I2C display (0x70, off-board via Grove-to-JST-PH cable: SCL SDA VCC GND)"
 			(at 208.28 322.58 0)
 			(hide yes)
 			(show_name no)
@@ -14099,7 +14099,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_EH_B4B-EH-A_1x04_P2.50mm_Vertical"
+		(property "Footprint" "Connector_JST:JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical"
 			(at 208.28 309.88 0)
 			(hide yes)
 			(show_name no)

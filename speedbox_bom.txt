@@ -39,8 +39,8 @@ fuse:
 5x20mm T500mA slow-blow fuse + 2x PCB fuse clips (Littelfuse 100 series, inline, 20.5mm pitch) - quantity 1 - F1
 
 PCB connectors & sockets:
-2-pin 5.08mm screw terminal (Phoenix MKDS 1,5/2-5.08) - quantity 4 - J1, SW1, SW2, J3
-JST EH 4-pin vertical header (B4B-EH-A, 2.50mm) - quantity 1 - J4
+JST XH 2-pin vertical header (B2B-XH-A, 2.50mm) + mating 2-pin JST-XH cables/plugs (color-coded recommended) - quantity 4 - J1, SW1, SW2, J3
+JST PH 4-pin vertical header (B4B-PH-K, 2.00mm) - quantity 1 - J4
 1x15 2.54mm straight female header (8.5mm height, e.g. PPPC151LFBN-RC / SSW-115-01-T-S) - quantity 2 - U2
 1x7 2.54mm straight female header (8.5mm height) - quantity 1 - J2
 DIP-8 IC socket (optional) - quantity 1 - U3
@@ -55,5 +55,5 @@ off-board / panel-mount & power supply:
 DC barrel jack 5.5/2.1mm (panel mount) - quantity 1 - J1
 SPST toggle power switch (>= 36V DC, >= 1A, panel mount) - quantity 1 - SW1
 Momentary (non-latching, SPST-NO) 33/45 push button (panel mount) - quantity 1 - SW2
-TinyTronics TM1637-RED4MINI 4-digit red 7-segment display (0.36", clock/colon variant, panel mount) + 4-wire cable: JST EH 4-pin housing (EHR-4) on the PCB end, 2.54mm DuPont female on the module end, wired 1-to-1 (CLK, DIO, VCC, GND) + 4x M2 screws/standoffs - quantity 1 - J4
+Seeed Grove HT16K33 I2C display (0x70, panel mount) + Grove-to-JST-PH 4-pin cable (verify 1:SCL, 2:SDA, 3:+5V, 4:GND) - quantity 1 - J4
 Motor output connector (matching Pro-Ject RPM 5.1 plug) - quantity 1 - J3
