@@ -229,14 +229,14 @@ S('5. SIGNAL GENERATOR: AD9833 DDS breakout module (through-hole header; on-boar
     { ...CP('10u/50V', FP.CP10, '+5V', 'GND'), at: [28, -1] },
 ], { top: 6, h: 12 });
 
-S('6. ANALOG CHAIN: DC block, 2nd-order Sallen-Key LPF (fc~330Hz), OPA2134 level stage straight from +VS, gain x2.0-7.0 (level trim), AC coupling   [all referenced to VMID]', [
+S('6. ANALOG CHAIN: DC block, 2nd-order Sallen-Key LPF (fc~330Hz), OPA2604 level stage straight from +VS, gain x2.0-7.0 (level trim), AC coupling   [all referenced to VMID]', [
   { ...C('2.2u film', 'DDS_OUT', 'SIG_IN', FP.CFILM22), at: [0, 0], rot: 90 },
   { ...R('100k', 'SIG_IN', 'VMID'), at: [4, -2], rot: 180 },
   { ...R('10k', 'SIG_IN', 'SK1'), at: [8, 0], rot: 90 },
   { ...R('10k', 'SK1', 'SK2'), at: [14, 0], rot: 90 },
   { ...C('33n film', 'SK2', 'VMID', 'Capacitor_THT:C_Rect_L10.3mm_W4.5mm_P7.50mm_MKS4'), sv: '33n', at: [17, -2], rot: 180 },
   { ...C('68n film', 'SK1', 'FILT', 'Capacitor_THT:C_Rect_L10.3mm_W4.5mm_P7.50mm_MKS4'), sv: '68n', at: [11, -2], rot: 180, lab: 'left' },
-  { k: 'OPA2134', v: 'OPA2134PA', fp: FP.DIP8, n: { 3: 'SK2', 2: 'FILT', 1: 'FILT', 5: 'FILT', 6: 'FB8', 7: 'PRE', 8: '+VS', 4: 'GND' }, at: [27, 2] },
+  { k: 'OPA2134', v: 'OPA2604AP', fp: FP.DIP8, n: { 3: 'SK2', 2: 'FILT', 1: 'FILT', 5: 'FILT', 6: 'FB8', 7: 'PRE', 8: '+VS', 4: 'GND' }, at: [27, 2] },
   { ...C('100n', '+VS', 'GND'), at: [55, 6] },
   { ...R('10k 0.1%', 'PRE', 'GAINX'), sv: '10k', at: [36, 4] },
   { k: 'POT', v: '50k trimmer (level)', sv: '50k trimmer', fp: 'Potentiometer_THT:Potentiometer_Bourns_3299W_Vertical', n: { 1: 'GAINX', 2: 'FB8', 3: 'FB8' }, at: [40, 8] },

@@ -20,7 +20,7 @@ Reference,Qty,Value,Footprint
 "R9 R14",2,"100k","Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
 "C16",1,"33n film","Capacitor_THT:C_Rect_L10.3mm_W4.5mm_P7.50mm_MKS4"
 "C17",1,"68n film","Capacitor_THT:C_Rect_L10.3mm_W4.5mm_P7.50mm_MKS4"
-"U3",1,"OPA2134PA","Package_DIP:DIP-8_W7.62mm"
+"U3",1,"OPA2604AP","Package_DIP:DIP-8_W7.62mm"
 "RV1",1,"50k trimmer (level)","Potentiometer_THT:Potentiometer_Bourns_3299W_Vertical"
 "U4",1,"OPA547T (A, staggered TO-220-7)","Library:TO-220-7_P2.54x3.7mm_StaggerOdd_Lead3.8mm_Vertical"
 "R15",1,"20k 0.1%","Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"

@@ -90,7 +90,6 @@
 		)
 		(capping no)
 		(filling no)
-		(zone_defaults)
 		(pcbplotparams
 			(layerselection 0x00000000_00000000_55555555_5755f5ff)
 			(plot_on_all_layers_selection 0x00000000_00000000_00000000_00000000)
@@ -3576,16 +3575,15 @@
 			)
 		)
 	)
-	(footprint "Heatsink:Heatsink_AAVID_Extruded_531002B02500G_34.9x12.7mm_H25.4mm"
+	(footprint "Heatsink:Heatsink_AAVID_Extruded_531102B02500G_34.9x12.7mm_H38.1mm"
 		(layer "F.Cu")
 		(uuid "2689f6aa-e874-44a2-ac76-d0782bc2afd5")
 		(at 144.04 81)
-		(descr "Extruded 5310, dual radial board level heatsink, TO‐220, 25.4mm height, 2.37mm dia. pins, https://info.boydcorp.com/hubfs/Thermal/Air-Cooling/Boyd-Board-Level-Cooling-Extruded-5310.pdf")
+		(descr "Extruded 5310, dual radial board level heatsink, TO‐220, 38.1mm height, 2.37mm dia. pins, https://info.boydcorp.com/hubfs/Thermal/Air-Cooling/Boyd-Board-Level-Cooling-Extruded-5310.pdf")
 		(tags "heatsink")
 		(property "Reference" "HS3"
 			(at 0 -7.8 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "df82c646-41e5-45fc-bebb-7b7c7282599e")
 			(effects
 				(font
@@ -4312,36 +4310,6 @@
 		)
 		(fp_line
 			(start -18 -7)
-			(end 18 -7)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "73859bc6-de54-481d-82b9-59a1d6d44706")
-		)
-		(fp_line
-			(start -18 7)
-			(end -18 -7)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "de08886e-0ab3-4bf8-b9bb-942f12ee891a")
-		)
-		(fp_line
-			(start -5.6 0.5)
-			(end -5.6 7)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "dcb913d9-b487-496a-8784-2efecf5beb5d")
-		)
-		(fp_line
-			(start -5.6 7)
 			(end -18 7)
 			(stroke
 				(width 0.05)
@@ -4351,28 +4319,18 @@
 			(uuid "b1ae10fd-07f6-4f76-a85d-fe5a7f091bed")
 		)
 		(fp_line
-			(start 5.6 0.5)
-			(end -5.6 0.5)
+			(start -18 -7)
+			(end 18 -7)
 			(stroke
 				(width 0.05)
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "5b2dfbcb-9fb8-4459-8952-15050756aae5")
+			(uuid "73859bc6-de54-481d-82b9-59a1d6d44706")
 		)
 		(fp_line
-			(start 5.6 7)
-			(end 5.6 0.5)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "64a3a667-eed6-4d4d-b952-ce3796ed4e59")
-		)
-		(fp_line
-			(start 18 -7)
-			(end 18 7)
+			(start 18 7)
+			(end -18 7)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -4382,7 +4340,7 @@
 		)
 		(fp_line
 			(start 18 7)
-			(end 5.6 7)
+			(end 18 -7)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -4421,7 +4379,7 @@
 			(net "GND")
 			(pinfunction "GND_1")
 			(pintype "passive")
-			(uuid "592e9a5a-d2b8-4c8a-8bb0-78c64e2c8928")
+			(uuid "77f2e258-c4ca-48ee-acc9-004edc87284c")
 		)
 		(pad "1" thru_hole circle
 			(at 12.7 0)
@@ -4432,10 +4390,46 @@
 			(net "GND")
 			(pinfunction "GND_1")
 			(pintype "passive")
-			(uuid "f72185e4-69d1-447d-bdcf-aebb3c19af85")
+			(uuid "e4d7a008-4d0c-4adc-abbe-2f032d4085df")
+		)
+		(group ""
+			(uuid "b6a90aec-8848-464e-b5db-f7716d1d58a9")
+			(members "01f66cfb-a238-457d-93c0-b91300759a7b" "0326b900-6e1f-4257-aadd-5c6719f6b190"
+				"12a453ed-7335-4170-8626-6b17ef6d3505" "1a71daba-2c21-4136-838f-ee1aed307830"
+				"1b88582b-5822-40e0-b597-79779dee331e" "21c155d7-2c13-44c8-a832-808ae91a4774"
+				"22ad737c-8288-454f-9de9-2e3f9868f05d" "24e12dcd-aeb2-4f3e-8f25-93f6c016feb3"
+				"29ee62cb-816a-4815-97b2-ab9b0437efa3" "2bc7cf7c-1904-4027-8fdc-2030bb75f1fd"
+				"2d86b4fa-1707-4e49-90cd-cee9b1dd71e5" "321a9e35-8f1a-4a4d-8075-6b9f741dbdc2"
+				"322e1bba-142e-4bea-9360-fc8658482ed2" "3338fa5c-b133-47d8-89a8-a38b479dcbfc"
+				"3cecadd5-0d7e-4414-9610-27c4b1296b1c" "405b3093-7ff8-4ddf-8bd8-c9a1fc857b63"
+				"40cacab0-d7e8-4b59-bd30-ebb4945af6cf" "4300eade-ec15-4e89-b415-af2f50f29361"
+				"46418857-2fd9-49fe-b2a9-f253026e5fc2" "49802d4d-1669-4430-a2ee-aafbfaf20357"
+				"543a2308-7404-4ad4-9d3f-7b5b29f69b5a" "599a43bf-5bc3-4b2b-bf73-241fbf3f7877"
+				"5ba9a68d-da1a-4d66-9e9e-7f012ab38162" "5d12772d-b3ed-459a-a3b0-e006ee02c97a"
+				"716dff47-52fa-4336-8499-20972bae8838" "77a6d686-b3ce-4e9e-b757-804a46849ec1"
+				"7a9819e4-cc8a-4091-ac2c-b5c105947836" "7b48ff55-40b9-4294-b9c9-81c26947b721"
+				"80adfc01-63c8-46eb-b4c7-297da63cd075" "816f12e6-0dc4-4793-a1b1-b23761c9e081"
+				"8504433c-1509-4a9e-8084-5c667f9675c5" "87f7145d-9611-4135-80c8-7d81fac3f647"
+				"8b30ab25-ad11-4928-a1b4-16ec5cd37300" "8bdd74d9-22b9-4c03-870f-1a5ca273826e"
+				"91b4232f-f6ee-405d-83c6-bf16042cd2d1" "93ff382d-b77d-460f-b401-40aff4c32738"
+				"9b1d8bd7-dc91-410c-b46b-2c310552f8b2" "9e38bc58-cbce-4db2-8d4e-9bfef47ab63c"
+				"9f05a222-cccf-4ee0-8b9f-b767d4907081" "9f56359f-561b-4efb-8034-8823ec638aad"
+				"a3712dc4-c76c-4f61-aa13-8e76b8f10d29" "a98bc692-b2f9-4a35-8b1c-9ff63566ae9e"
+				"aace3ee8-c7aa-4eae-bf56-0a7e2d415b54" "ab2443b3-d412-4cb1-8b64-c99a5686fe5f"
+				"ac38cf2d-afbb-4db4-a6b5-24adb3238de1" "b03122c6-c991-470b-b852-5764effe9e80"
+				"b43be8f6-2827-4b34-9128-8d12a611090a" "b650fb4e-8dc4-4b26-9143-7ded14db1699"
+				"cac47c67-64d8-42a0-b307-0d85e8550f50" "cce96bed-38bc-445c-9f00-ce00e731ee72"
+				"d089e7cd-d526-41f3-ba31-68d4e300f696" "d1feaed7-415f-4c9c-8218-5ec1fda73dd1"
+				"d39fdd16-f64e-4c89-ab70-aec0168d010d" "d9d419e0-98f3-4b43-a92e-163e28d33e7b"
+				"db7d505c-3212-4e0c-9d7d-9f7ec188621e" "dd9b7d47-917a-4920-84db-1d259be4d790"
+				"dffda5eb-8698-45bd-b0e9-f2979bb04cba" "e4b0f3f9-e752-4469-b7b4-c220c0bd61a7"
+				"f31d6090-2d25-4a0f-ada0-b5bd08f1d8c0" "f438db36-227e-488a-9556-4a1eaae4f745"
+				"f532bc11-780a-4866-9042-dd633c6a3669" "fa0d71e5-4ba8-4c27-ba1c-700d9658baf8"
+				"fad6203e-49ac-4734-a3f9-6b12772649f2" "fe5c8d02-3cee-43be-ae77-f3f8c1b4d993"
+			)
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Heatsink.3dshapes/Heatsink_AAVID_Extruded_531002B02500G_34.9x12.7mm_H25.4mm.step"
+		(model "${KICAD10_3DMODEL_DIR}/Heatsink.3dshapes/Heatsink_AAVID_Extruded_531102B02500G_34.9x12.7mm_H38.1mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -9782,16 +9776,15 @@
 			)
 		)
 	)
-	(footprint "Heatsink:Heatsink_AAVID_Extruded_531002B02500G_34.9x12.7mm_H25.4mm"
+	(footprint "Heatsink:Heatsink_AAVID_Extruded_531102B02500G_34.9x12.7mm_H38.1mm"
 		(layer "F.Cu")
 		(uuid "5ee6949b-b88e-4dfc-af98-d1ddef255718")
 		(at 68.8 81)
-		(descr "Extruded 5310, dual radial board level heatsink, TO‐220, 25.4mm height, 2.37mm dia. pins, https://info.boydcorp.com/hubfs/Thermal/Air-Cooling/Boyd-Board-Level-Cooling-Extruded-5310.pdf")
+		(descr "Extruded 5310, dual radial board level heatsink, TO‐220, 38.1mm height, 2.37mm dia. pins, https://info.boydcorp.com/hubfs/Thermal/Air-Cooling/Boyd-Board-Level-Cooling-Extruded-5310.pdf")
 		(tags "heatsink")
 		(property "Reference" "HS1"
 			(at 0 -7.8 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "dccd8a7e-1b39-4fd7-94bc-7416605c1460")
 			(effects
 				(font
@@ -10518,6 +10511,16 @@
 		)
 		(fp_line
 			(start -18 -7)
+			(end -18 7)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "76a9d48c-5ade-4c47-9e4d-19296c081e50")
+		)
+		(fp_line
+			(start -18 -7)
 			(end 18 -7)
 			(stroke
 				(width 0.05)
@@ -10527,27 +10530,7 @@
 			(uuid "b2d918c5-eba1-425b-bd34-d13b84021228")
 		)
 		(fp_line
-			(start -18 7)
-			(end -18 -7)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "82b0e08e-3801-4ad8-9d5e-41682464bbbf")
-		)
-		(fp_line
-			(start -5.6 0.5)
-			(end -5.6 7)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "fa99b2d7-82ca-4841-a24e-32fb2b5d9de5")
-		)
-		(fp_line
-			(start -5.6 7)
+			(start 18 7)
 			(end -18 7)
 			(stroke
 				(width 0.05)
@@ -10557,38 +10540,8 @@
 			(uuid "a3aa6562-b9f4-4950-8272-ba229257e6ce")
 		)
 		(fp_line
-			(start 5.6 0.5)
-			(end -5.6 0.5)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "76a9d48c-5ade-4c47-9e4d-19296c081e50")
-		)
-		(fp_line
-			(start 5.6 7)
-			(end 5.6 0.5)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "d8480e0b-cc67-4269-83d9-a5d540a25f5f")
-		)
-		(fp_line
-			(start 18 -7)
-			(end 18 7)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "087c079b-23ff-468c-b708-ac3626141714")
-		)
-		(fp_line
 			(start 18 7)
-			(end 5.6 7)
+			(end 18 -7)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -10627,7 +10580,7 @@
 			(net "GND")
 			(pinfunction "GND_1")
 			(pintype "passive")
-			(uuid "8a0c8e29-e633-41b1-83ae-79027341668e")
+			(uuid "72472828-b608-4c79-b520-2bd882e0b5cf")
 		)
 		(pad "1" thru_hole circle
 			(at 12.7 0)
@@ -10638,10 +10591,46 @@
 			(net "GND")
 			(pinfunction "GND_1")
 			(pintype "passive")
-			(uuid "fc561e73-01b4-432d-b31d-56da4d417ebf")
+			(uuid "28bf9c72-5d2d-4a97-8e90-fa72a6d36506")
+		)
+		(group ""
+			(uuid "a7522eee-c1e1-4d7b-9718-53187c65830f")
+			(members "00a5ae85-ecb0-4067-9a77-1e6ef9e23073" "058edcd4-ca63-46d9-b5d4-b35dd53ec8ae"
+				"060f463c-e366-4617-8183-16a86869122f" "0895acd5-fc75-45ef-8238-eab02d888158"
+				"0ae8999c-a697-4673-9731-dd2b2f4b0de4" "11ab504e-d5df-4f59-acbf-4ddc17a83f89"
+				"17eb47d0-6fee-411c-b738-7123cb993eed" "1eea08ed-e12b-4f88-9513-eab97a8cbef5"
+				"238d2ce1-2231-4ad5-9136-dd2bfc93d622" "25e8a2af-bde7-4933-8a16-11968860b33b"
+				"299d73d3-0c95-40b0-9e8c-7786bf81718f" "2b6be32c-f250-4877-943a-87f387149b9f"
+				"2e33343f-4544-4e7c-8c44-0f5735f18360" "33c169f2-cd7c-4a13-94f7-8ef72385ac12"
+				"34b4c94c-5d74-4616-be69-9ef58e512ee7" "38371c93-837c-4f87-8856-1c26282bb317"
+				"3d8b8f2f-eb60-4c6d-a7fe-cd35c0251069" "45aeb176-2ac5-4e1e-9148-10f081e14d5c"
+				"5614dbd7-d9fd-4f7d-a1b6-2e667b50da4c" "56b5786b-b9f1-42c7-9e60-72be61d3e45f"
+				"58f37ba6-90b7-4d68-bf32-a7ff6767aeb8" "632be869-d1d3-4c01-a64b-0c6dd0d91fd0"
+				"6573cb3f-18cc-4c52-b028-66f7ea86716f" "677986e4-b425-4791-84bd-b4c66f9849e1"
+				"6901a0f5-21f3-4b50-914c-bbc7d6910887" "6ebc0d3f-ea32-4e8a-8718-77d1bef7b0b6"
+				"705322d0-e246-4a98-a613-af21509c29ae" "712c7fa0-29b6-4239-a9d0-108eea366bee"
+				"71354174-85a8-4a0d-b100-38f05405cf19" "72e2ea39-3e8f-4caa-b394-d1d5ac339243"
+				"76f08aaf-9833-432e-9fab-3d2bd630e297" "77d766f6-7112-4527-b7e6-2ea8b8537c31"
+				"7b053820-2c36-448e-9668-14f7e66369e4" "7f21e0fe-cc39-4baf-848c-f3ff92a76606"
+				"8070f1d3-c8e4-4e6b-ac34-2b6e97eea40c" "857204ce-c9ea-419c-96ad-330d7e79802e"
+				"85c9bf11-bb5c-4297-ae8b-f3d26ff68e11" "971565d2-bd3f-4e99-8f78-65139e1fa267"
+				"97872e61-bee7-4582-afaa-8e244f683eb1" "9e991b1a-102c-4e4a-82aa-a204fc864026"
+				"a0c7b0b7-9c4d-436f-8782-57c3d4e812f9" "acf9f7d6-a632-4520-b980-b650bcc55416"
+				"b2241e1f-40ef-4aae-a2ed-9657e6927df9" "b7228554-050d-484a-8ba1-28a0b9a76173"
+				"b8d4f407-0bc3-4176-a24b-d40acbf7d880" "be4eefff-ff21-450e-8799-24276fd990b8"
+				"bfb4d574-16f7-44fb-b5e1-c4d382de4914" "c01b56fa-0131-432a-b67f-90c3251e26c0"
+				"c0b49b8d-6f7c-4ce1-b07f-f6592282adab" "c3b81b48-5ccc-41ec-b9f2-5f6c63ba27e7"
+				"c7240b26-f968-4497-96dd-4bd67c9a3c62" "c76cb13d-c8cc-4613-8a66-3870f5225084"
+				"c9c47ec9-0ebb-4178-a79d-c2749572d0fc" "cbb1c37a-eacd-4cd9-93fc-acca5d2abb3e"
+				"cc97ecaf-b4dc-4b49-ae6f-0755b6dbbcb2" "cf8848e5-b20f-4ecb-adf7-b487f5ed21b0"
+				"d0a1e82f-ec5a-43e9-860b-960972a46eb3" "d5c9d178-9797-43d1-b5cb-244c33d0142a"
+				"d9fa53d0-707d-433c-a54f-cde9aeace244" "dea69846-c617-45e5-8446-2aa760788520"
+				"e6a80541-1ac5-4d6e-80fc-cb8bc3b73166" "f36988e3-1bdc-4744-ac14-0a50fa1a257d"
+				"f570f961-7c0c-4a8a-ba20-503bb1d1aa5a" "fc133199-3d7c-4429-a9e4-f51555194a3b"
+			)
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Heatsink.3dshapes/Heatsink_AAVID_Extruded_531002B02500G_34.9x12.7mm_H25.4mm.step"
+		(model "${KICAD10_3DMODEL_DIR}/Heatsink.3dshapes/Heatsink_AAVID_Extruded_531102B02500G_34.9x12.7mm_H38.1mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -15038,7 +15027,7 @@
 				)
 			)
 		)
-		(property "Value" "Power switch SPST toggle (>=36V DC, >=1A; off-board, 2-pin 5.08mm terminal)"
+		(property "Value" "Power switch SPST toggle (>=36V DC, >=1A; off-board, JST-XH 2-pin B2B-XH-A)"
 			(at 1.25 4.6 0)
 			(layer "F.Fab")
 			(uuid "8e70c9d8-54ea-402a-a133-34ef5363b15d")
@@ -17181,7 +17170,7 @@
 				)
 			)
 		)
-		(property "Value" "OPA2134PA"
+		(property "Value" "OPA2604AP"
 			(at 3.81 9.95 0)
 			(layer "F.Fab")
 			(uuid "639fc159-cba2-4de3-80ac-1ac697c1aa80")
@@ -17192,7 +17181,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/opa2604.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -17768,7 +17757,7 @@
 				)
 			)
 		)
-		(property "Value" "DC jack 5.5/2.1 (off-board, 2-pin 5.08mm terminal)"
+		(property "Value" "DC jack 5.5/2.1 (off-board, JST-XH 2-pin B2B-XH-A)"
 			(at 1.25 4.6 0)
 			(layer "F.Fab")
 			(uuid "2ec2ba76-e330-4870-a2d2-edcdcbc2d95b")
@@ -21525,7 +21514,7 @@
 				)
 			)
 		)
-		(property "Value" "Motor 16V AC 2VA (M400)"
+		(property "Value" "Motor 16V AC 2VA (M400, off-board, JST-XH 2-pin B2B-XH-A)"
 			(at 1.25 4.6 0)
 			(layer "F.Fab")
 			(uuid "931a26da-8b7f-4e24-a15b-695dafa95d75")
@@ -23696,7 +23685,7 @@
 				)
 			)
 		)
-		(property "Value" "Momentary 33/45 push button (off-board, 2-pin 5.08mm terminal)"
+		(property "Value" "Momentary 33/45 push button (off-board, JST-XH 2-pin B2B-XH-A)"
 			(at 1.25 4.6 0)
 			(layer "F.Fab")
 			(uuid "10d47dc1-e147-4ad4-8174-eb000f7b063b")
@@ -29271,16 +29260,15 @@
 			)
 		)
 	)
-	(footprint "Heatsink:Heatsink_AAVID_Extruded_531002B02500G_34.9x12.7mm_H25.4mm"
+	(footprint "Heatsink:Heatsink_AAVID_Extruded_531102B02500G_34.9x12.7mm_H38.1mm"
 		(layer "F.Cu")
 		(uuid "ef10811e-1871-4ad0-bbef-2f3035d928bf")
 		(at 106.42 81)
-		(descr "Extruded 5310, dual radial board level heatsink, TO‐220, 25.4mm height, 2.37mm dia. pins, https://info.boydcorp.com/hubfs/Thermal/Air-Cooling/Boyd-Board-Level-Cooling-Extruded-5310.pdf")
+		(descr "Extruded 5310, dual radial board level heatsink, TO‐220, 38.1mm height, 2.37mm dia. pins, https://info.boydcorp.com/hubfs/Thermal/Air-Cooling/Boyd-Board-Level-Cooling-Extruded-5310.pdf")
 		(tags "heatsink")
 		(property "Reference" "HS2"
 			(at 0 -7.8 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "0a35fa04-707c-499b-b1b0-603df6122753")
 			(effects
 				(font
@@ -30007,36 +29995,6 @@
 		)
 		(fp_line
 			(start -18 -7)
-			(end 18 -7)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "3cb98145-e882-4b0a-89dc-9b388d9b4937")
-		)
-		(fp_line
-			(start -18 7)
-			(end -18 -7)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "5aa07f6e-3186-44c5-bd9c-7e1fead2c2d1")
-		)
-		(fp_line
-			(start -5.6 0.5)
-			(end -5.6 7)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "fd972aec-8e3f-448d-a50c-4cc734f919c3")
-		)
-		(fp_line
-			(start -5.6 7)
 			(end -18 7)
 			(stroke
 				(width 0.05)
@@ -30046,38 +30004,28 @@
 			(uuid "0ed295f8-28b0-4436-b57d-3e790d9afa3d")
 		)
 		(fp_line
-			(start 5.6 0.5)
-			(end -5.6 0.5)
+			(start -18 -7)
+			(end 18 -7)
 			(stroke
 				(width 0.05)
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "7624dc42-24fa-44eb-9867-89709b7c389b")
-		)
-		(fp_line
-			(start 5.6 7)
-			(end 5.6 0.5)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "1b3c1d0e-6865-4968-8028-8577e952dd2f")
-		)
-		(fp_line
-			(start 18 -7)
-			(end 18 7)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "2854bd24-0f56-4f33-99c9-4126dcb570a8")
+			(uuid "3cb98145-e882-4b0a-89dc-9b388d9b4937")
 		)
 		(fp_line
 			(start 18 7)
-			(end 5.6 7)
+			(end -18 7)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "fd972aec-8e3f-448d-a50c-4cc734f919c3")
+		)
+		(fp_line
+			(start 18 7)
+			(end 18 -7)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -30116,7 +30064,7 @@
 			(net "GND")
 			(pinfunction "GND_1")
 			(pintype "passive")
-			(uuid "f6033b8f-7608-4ea8-a4fd-cdbc52162925")
+			(uuid "db074095-8fce-465f-9970-3fb9fc77b20d")
 		)
 		(pad "1" thru_hole circle
 			(at 12.7 0)
@@ -30127,10 +30075,46 @@
 			(net "GND")
 			(pinfunction "GND_1")
 			(pintype "passive")
-			(uuid "41099747-9143-47d3-99dd-ddd30542246b")
+			(uuid "e22c5c44-ef76-47e4-8866-503d516c4d19")
+		)
+		(group ""
+			(uuid "5a9c0402-8eab-4326-835a-eff0e47cbdbc")
+			(members "0beb72a3-3c70-40f7-9a7e-2244e14bf8b2" "0c7eee96-bb3d-4990-af00-d180ead3954d"
+				"33c07ae8-943f-434d-a554-67030b7f540c" "36b7e088-a7ed-4283-9622-160cfdb83777"
+				"4756f608-9647-4dce-ab5d-736b5ff17092" "4a3777af-6021-4ddd-bd64-c51bc587cc4f"
+				"4bb42e56-9f6c-4632-adf4-0ddf44a84bd5" "54229d75-a84b-4710-8438-4a0935cb61fa"
+				"5586fdfe-0e1c-4017-a44c-5998a4a8a6d8" "57b2d91f-fc39-445e-a1db-e2faff64ab5d"
+				"58ab99f7-8e6f-4ccb-9ffb-86a70534e037" "5ccaad19-6a2d-4521-b083-176f02abf692"
+				"5e3ce169-ddcf-4e6e-919e-6416cc66944d" "645a6721-5bdf-4e78-bf0e-8eaa50c203e4"
+				"6efff3e5-7c6d-4766-8562-2cf489630cbd" "6f79dbc9-a3fb-4f03-bfd6-e48eec7c6481"
+				"726a0120-2fe6-474a-ac5c-2294c57b05af" "73d3be51-be52-4451-9179-857c42c3e2a7"
+				"73f7699c-a3f4-4400-bb25-66ed32921215" "75a355ea-3ceb-4779-a852-2157b20b9527"
+				"75de4257-4654-4242-a423-b844fd1411ae" "76c63c4e-2135-4f68-83f3-175ba47c8757"
+				"775e3a7b-f480-44b1-bd54-5009e5a802ed" "7a4fdd55-c819-4d3f-bba4-5dfee66d94e3"
+				"7c304c10-e6fa-4c8d-b8b6-6e9137416ee5" "7fd3a511-d7af-4abf-b692-c859c1341304"
+				"81e7389c-35e6-429e-8581-4ab79fdfb8ab" "84bc70da-948e-4ce0-b747-f1ab77afc9fb"
+				"84fbbd0d-89b6-47be-9e89-941d066be6d0" "8686b24a-e17d-49eb-854f-d3a4d19b2b2d"
+				"86d76885-36a6-4849-9f0b-521086d26ead" "87610d27-3c22-45d5-8f3d-9b7f9d81e987"
+				"906eb2a8-5dd7-4a13-b89d-7a5600fc3a4a" "98942c46-364e-462c-96c2-9dbb5017d5eb"
+				"9ba04759-c7c4-44e7-9cf4-2006636b6cb5" "9de5f3bb-fc42-4105-a966-28e9fd1affee"
+				"9f75c3c3-9ede-47de-a397-b53ca9f3955f" "a3de2f66-b2c0-4e8e-8fd2-53d9035b1729"
+				"ab39acbb-5a8f-4cfe-aa24-18a2b8ec163c" "b0f9d4c7-c0ca-4ba4-8536-231d60c0740f"
+				"b219f717-6e1d-43d7-ae91-872046ec6c93" "b222bd7c-96d1-48c4-a676-342a5693cef5"
+				"b40b8d74-c358-4623-a0fe-117e22eae120" "b48e1396-22a8-4a7b-99de-db68a9d8d430"
+				"b61b6f4b-36cf-4dbe-aba8-a8d15ce75ba9" "b7b83341-c652-46b8-907a-e7d385c920c9"
+				"bb86cb89-b51e-4bc1-83c7-d6a1926f9935" "bfa603e8-b492-49f8-a1d8-eac1d38f3476"
+				"c02102b7-b52b-4303-8959-687410f40631" "c1bcc9c1-b221-4ef1-b0b5-6456879ba380"
+				"c24e8056-687a-428a-82fd-c474acad95c3" "cb86c4ec-8b46-4427-9908-a3ccda99477f"
+				"cc54c7e9-97bf-4e18-92ad-301e1893b3f8" "d17c7614-c931-494b-9f91-31f05d52d91b"
+				"d8a10f0f-bef8-45f9-98ce-8983a4b067cf" "df6ba512-702d-44b5-aca5-1923829439bb"
+				"e3091abd-15d1-4027-8757-4d3231b23cf0" "eaba3215-2179-4d9d-ac99-478c7416d7cc"
+				"ee07c802-6e3e-49e7-8a8a-94b52d8d903e" "ee90808f-2296-42db-bc16-957355701216"
+				"f3834cfc-81c0-4a87-baec-4bda9640c654" "f8499cdd-1cb9-4942-97f3-e5a9e4a4b064"
+				"f8bccc94-071c-4ca9-b07e-6dd0db74da4d" "fb674eb5-4949-46d2-af91-4cde96eb07df"
+			)
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Heatsink.3dshapes/Heatsink_AAVID_Extruded_531002B02500G_34.9x12.7mm_H25.4mm.step"
+		(model "${KICAD10_3DMODEL_DIR}/Heatsink.3dshapes/Heatsink_AAVID_Extruded_531102B02500G_34.9x12.7mm_H38.1mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -30807,6 +30791,38 @@
 		(layer "F.Cu")
 		(net "Net-(R12-Pad2)")
 		(uuid "b34d2a72-6a22-4a01-a39e-a8a423b815db")
+	)
+	(segment
+		(start 78.04 113.24)
+		(end 78.04 122.05)
+		(width 1)
+		(layer "B.Cu")
+		(net "/DISP_SCL")
+		(uuid "4cd5804a-9886-4564-8681-13b23a2884cd")
+	)
+	(segment
+		(start 76.04 122.05)
+		(end 76.04 117.54)
+		(width 1)
+		(layer "B.Cu")
+		(net "/DISP_SDA")
+		(uuid "03d56aa2-6846-4ec0-8b5e-16414a6edf88")
+	)
+	(segment
+		(start 75.5 117)
+		(end 75.5 113.24)
+		(width 1)
+		(layer "B.Cu")
+		(net "/DISP_SDA")
+		(uuid "b81a5d7a-7a48-4781-8ce5-89feedafc534")
+	)
+	(segment
+		(start 76.04 117.54)
+		(end 75.5 117)
+		(width 1)
+		(layer "B.Cu")
+		(net "/DISP_SDA")
+		(uuid "dc1390e1-720e-443f-85c9-9e71f6a145f1")
 	)
 	(segment
 		(start 96.92 128.5)
@@ -33016,38 +33032,6 @@
 		(layer "F.Cu")
 		(net "Net-(U4-E{slash}S)")
 		(uuid "c43d81ba-0993-4cda-88ce-26d47b2fb1de")
-	)
-	(segment
-		(start 76.04 122.05)
-		(end 76.04 117.54)
-		(width 1)
-		(layer "B.Cu")
-		(net "/DISP_SDA")
-		(uuid "03d56aa2-6846-4ec0-8b5e-16414a6edf88")
-	)
-	(segment
-		(start 75.5 117)
-		(end 75.5 113.24)
-		(width 1)
-		(layer "B.Cu")
-		(net "/DISP_SDA")
-		(uuid "b81a5d7a-7a48-4781-8ce5-89feedafc534")
-	)
-	(segment
-		(start 76.04 117.54)
-		(end 75.5 117)
-		(width 1)
-		(layer "B.Cu")
-		(net "/DISP_SDA")
-		(uuid "dc1390e1-720e-443f-85c9-9e71f6a145f1")
-	)
-	(segment
-		(start 78.04 113.24)
-		(end 78.04 122.05)
-		(width 1)
-		(layer "B.Cu")
-		(net "/DISP_SCL")
-		(uuid "4cd5804a-9886-4564-8681-13b23a2884cd")
 	)
 	(zone
 		(net "GND")

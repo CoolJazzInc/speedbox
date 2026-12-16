@@ -2,7 +2,7 @@
 
 Design document. The schematic is `speedbox_layout-v2.kicad_sch` (edited in KiCad; `gen_schematic.js` is kept in sync and generates `speedbox_bom.csv`), the PCB is `speedbox_layout-v2.kicad_pcb`. `HANDOFF.md` is the hand-off file for another agent.
 
-Revision 2.1: simplified for the real motor load (2 VA) and a **28 V regulated DC adapter** (provides clean ≥ 16 Vrms BTL headroom while staying comfortably below the 35 V / 36 V limits of the L78M05CV and OPA2134PA). The earlier 30 V / 8 W-class version (heatsink, buck, 24 V sub-rail, MOSFET protection, TVS, bleeder) is not in this repo; the old files were saved in the session files folder.
+Revision 2.1: simplified for the real motor load (2 VA) and a **28 V regulated DC adapter** (provides clean ≥ 16 Vrms BTL headroom while staying comfortably below the 35 V / 36 V limits of the L78M05CV and the original OPA2134PA). Rev 2.2: U3 changed from OPA2134PA (36 V abs max) to **OPA2604AP** (same DIP-8 pinout, ±25 V / 50 V abs max) so a 30 V adapter (up to ~31.3 V on `+VS`) keeps a safe margin. The earlier 30 V / 8 W-class version (heatsink, buck, 24 V sub-rail, MOSFET protection, TVS, bleeder) is not in this repo; the old files were saved in the session files folder.
 
 ## 1. Design summary
 
@@ -18,7 +18,7 @@ A single amplifier on a DC rail swings too little for 16 Vrms (45 Vpp). Solution
   Vmid = +VS/2 (~13.8 V)     L78M05 → +5V                                 2x OPA547 (BTL)
    passive divider                  │                                           ▲
         │                           ▼                                           │
-        └───────────► Arduino Nano V3 ─SPI─► AD9833 module ─► DC block ─► SK LPF ─► OPA2134 gain (trim) ─► OPA547 A (×7) ─► OPA547 B (×−1)
+        └───────────► Arduino Nano V3 ─SPI─► AD9833 module ─► DC block ─► SK LPF ─► OPA2604 gain (trim) ─► OPA547 A (×7) ─► OPA547 B (×−1)
                             ▲                                                              motor ◄── A out ──── B out (floating, up to 16 Vrms)
               33/45 push button, rotary encoder (+ reset SW), Seeed Grove HT16K33 I²C display on the Nano
 ```
@@ -58,7 +58,7 @@ All parts in the BOM are through-hole or modules on pin headers. Substitutions m
 | 0805 / 1206 ceramics | Radial 5 mm ceramic (C0G/X7R, ≥50 V); electrolytic radials for 10 µF | |
 | ATmega328P-AU (TQFP-32) | **Arduino Nano V3 in 2×15 female header socket** | Footprint `Module:Arduino_Nano`; USB programming eliminates ISP header, RESET pull-up, crystal, and AVCC filter |
 | AD9833BRMZ (MSOP-10) + 25 MHz TCXO | **AD9833 breakout module on a 7-pin header** | The AD9833 only exists as MSOP-10. The module carries its own 25 MHz oscillator (see 3.4) |
-| OPA2990 (SOIC-8) | OPA2134PA (DIP-8) | OPA2134 is 36 V max, so it runs directly from the 28 V rail (~8 V margin) |
+| OPA2990 (SOIC-8) | OPA2604AP (DIP-8) | OPA2604 is ±25 V (50 V) abs max / 48 V operating, so it runs directly from `+VS` with ~19 V margin even on a 30 V adapter (replaced the OPA2134PA, 36 V max, same pinout) |
 | L78M05CDT (DPAK) | L78M05CV (TO-220) | |
 | Polyfuse 1812 | 5×20 mm T500mA slow fuse in PCB clips (Littelfuse 100 series) | |
 
@@ -73,7 +73,7 @@ J1 DC jack (+) ─► F1 fuse 5x20 T500mA slow ─► SW1 SPST power switch ─�
 ```
 - A regulated 28 V adapter staying ≤ 30 V unloaded is assumed. There is no TVS, choke or bleeder: the adapter is regulated and isolated, and the rail discharges within a couple of seconds through the divider, the amplifiers and the logic.
 - D1 (SB160, 60 V / 1 A) is the reverse-polarity protection (about 0.35 V drop at 0.2 A).
-- Abs-max check: OPA2134 36 V, L78M05 35 V, OPA547 60 V, `+VS` electrolytics 50 V, SB160 diodes 60 V.
+- Abs-max check: OPA2604 50 V (inputs (V−)−1 V to (V+)+1 V), L78M05 35 V, OPA547 60 V, `+VS` electrolytics 50 V, SB160 diodes 60 V.
 
 ### 3.2 Mid-rail reference (Vmid = ½ of +VS ≈ 13.8 V)
 ```
@@ -111,7 +111,7 @@ Vmid references: filter, gain stage, power-amp inputs and bias resistors.
 - **AD9833 module (`J2`, confirmed 7-pin blue module: `1: VCC [square pad], 2: DGND, 3: SDATA, 4: SCLK, 5: FSYNC, 6: AGND, 7: OUT`).** Both `DGND` (pin 2) and `AGND` (pin 6) connect to `GND`. VCC range is 2.3–5.5 V, so `+5V` is fine. Sine output is ~0.60–0.65 Vpp (0.21–0.23 Vrms, ~200 Ω source impedance, direct AD9833 DAC output). On-board clock is 25 MHz (DDS step $25\text{ MHz}/2^{28} \approx 0.0931\text{ Hz}$). A ±50 ppm oscillator only shifts speed by 0.005 %, far below belt effects, and the rotary encoder fine-tune corrects it.
 - If you want the TCXO back: put an AD9833 on an MSOP-10-to-DIP adapter (one SMD solder job on the adapter) and a DIP-14-can TCXO. That breaks the no-SMD rule, so it is not in the BOM.
 
-### 3.5 Analog chain (references at Vmid; OPA2134 directly on +VS)
+### 3.5 Analog chain (references at Vmid; OPA2604 directly on +VS)
 ```
 Module OUT ─ 2.2uF film ─┬─ 100k to Vmid
                           └─ 10k ─┬─ 10k ─► U3A (+)      (unity Sallen-Key Butterworth, fc ≈ 330 Hz)
@@ -121,7 +121,8 @@ U3B out ─ 2.2uF film ─┬─ 100k to Vmid
                       └─► OPA547 A (+)
 ```
 - Required level: with the BTL stage at gain 14.1 (7.06 × 2), 16 Vrms needs about 1.13 Vrms at the OPA547 input, i.e. 0.21–0.32 Vrms from the DDS × the stage gain (about 3.5–5.4×). A gain of 2.0–7.0 trims smoothly from ~6–9 Vrms up to full 16+ Vrms for both 0.6 and 0.9 Vpp modules; with the 0.6 Vpp module, 16 Vrms needs the trimmer at about 5.4×.
-- Vmid ≈ 13.8 V is well inside the OPA2134 input range on a 28 V supply.
+- Vmid ≈ 13.8 V (≈ 14.8 V on 30 V) is well inside the OPA2604 common-mode input range (guaranteed to within 3 V of each rail, i.e. ~3 V to `+VS` − 3 V).
+- At power-off `+VS` falls faster than Vmid (held by C4), so U3's inputs can briefly exceed (V+)+1 V; the 100k / 10k series resistors keep the input clamp current to about 1.5 mA. Do not reduce them to low values.
 
 ### 3.6 BTL power stage
 ```
@@ -192,7 +193,7 @@ loop / interrupts:
 | U2 | 1 | Arduino Nano V3 + 2× 15-pin 2.54 mm female pin headers (`Module:Arduino_Nano`) | 6 |
 | J2 | 1 | AD9833 breakout module (7-pin blue) + 1×7 2.54 mm female header (`PinSocket_1x07_P2.54mm_Vertical`) | 8 |
 | J4 | 1 | Seeed Grove HT16K33 I²C display (`0x70`, panel mount) + JST PH 4-pin vertical header `B4B-PH-K` (2.00 mm) + Grove-to-JST-PH 4-pin cable | 8 |
-| U3 | 1 | OPA2134PA (DIP-8) | 4 |
+| U3 | 1 | OPA2604AP (DIP-8, TI; ±25 V abs max) | 6 |
 | U4, U5 | 2 | OPA547T (staggered TO-220-7; note `-1` suffix is straight leads) | 28 |
 | R | 2 / 2 / 7 / 6 / 2 | 100k ×2, 10R ×2, 10k ×7, 10k 0.1 % ×6, 15k ×2 axial | 1.5 |
 | R | 1 each | 20k 0.1 %, 3.3k 1 % axial | 0.4 |
@@ -205,13 +206,13 @@ loop / interrupts:
 | SW2 | 1 | Momentary push button 33/45 (panel mount) + JST-XH 2-pin vertical header `B2B-XH-A` (2.50 mm) | 3 |
 | J3 | 1 | Motor connector (matching turntable plug) + JST-XH 2-pin vertical header `B2B-XH-A` (2.50 mm) | 3 |
 | – | – | PCB, plastic enclosure, standoffs, wire | 25 |
-| | | **Total (approx.)** | **≈ 122** |
+| | | **Total (approx.)** | **≈ 124** |
 
 ## 7. Build notes
 - Plastic enclosure is fine: only the low-voltage output of a CE adapter is inside. The output is floating (BTL); do **not** ground either motor lead.
 - OPA547 and L78M05 tabs are all at GND, so `HS1` (`U1`), `HS2` (`U4`), and `HS3` (`U5`) mount directly with thermal paste and no insulator. Everything should run cool in the small plastic enclosure: add ventilation slots near the heatsinks, keep them away from the electrolytics, and measure heatsink temperatures on the bench with the motor running (target ≤ about 55 °C).
 - Film caps (MKT/MKP) in the signal path; metal film resistors in the filter and gain stages.
-- Star ground at the main reservoir cap (C1); analog GND and logic GND meet at one point. Place `C29` (100 nF) and `C30` (10 µF/50 V) right next to `J4` in the digital section and keep the display cable routed away from the analog filter / OPA2134 traces.
+- Star ground at the main reservoir cap (C1); analog GND and logic GND meet at one point. Place `C29` (100 nF) and `C30` (10 µF/50 V) right next to `J4` in the digital section and keep the display cable routed away from the analog filter / OPA2604 traces.
 - Calibrate: scope across the motor (differential or A−B math), clean sine with no clipping; set the trimmer RV1 for the voltage the motor needs; verify frequency with a counter (±0.01 Hz) and the platter with a strobe disc or phone app.
 - If the motor runs weak/hot or won't hold sync at start, check the voltage across it.
 

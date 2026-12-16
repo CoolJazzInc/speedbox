@@ -31,7 +31,7 @@ SB160 Schottky 60V 1A (DO-41) - quantity 5 - D1, D4, D5, D6, D7
 ICs & modules:
 L78M05CV (5V regulator, TO-220) - quantity 1 - U1
 Arduino Nano V3 - quantity 1 - U2
-OPA2134PA (dual op-amp, DIP-8) - quantity 1 - U3
+OPA2604AP (dual FET-input op-amp, DIP-8, ±25 V / 50 V abs max) - quantity 1 - U3
 OPA547T (power op-amp, staggered TO-220-7; not -1) - quantity 2 - U4, U5
 AD9833 7-pin DDS module (blue: VCC, DGND, SDATA, SCLK, FSYNC, AGND, OUT) - quantity 1 - J2
 

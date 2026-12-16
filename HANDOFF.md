@@ -11,7 +11,7 @@ Custom Pro-Ject Speed Box for a Pro-Ject RPM 5.1 turntable. Motor label: **Pro-J
 - EU use. 33 rpm = **50.000 Hz**, 45 rpm = **67.500 Hz** (belt stays on the same pulley step).
 
 ## 2. Architecture (rev 2.1)
-`AD9833 module -> DC block -> 2nd-order Sallen-Key LPF (~330 Hz) -> OPA2134PA gain stage (level trimmer) -> OPA547 A (gain ~7) -> OPA547 B (unity inverter)`, bridge-tied load between OUT_A and OUT_B. Do not ground either motor lead.
+`AD9833 module -> DC block -> 2nd-order Sallen-Key LPF (~330 Hz) -> OPA2604AP gain stage (level trimmer) -> OPA547 A (gain ~7) -> OPA547 B (unity inverter)`, bridge-tied load between OUT_A and OUT_B. Do not ground either motor lead.
 - **Arduino Nano V3** (`U2`, snaps into 2x15 2.54 mm female pin headers, footprint `Module:Arduino_Nano`) sets the DDS frequency over hardware SPI mode 2 (`D10` FSYNC, `D11` SDATA, `D13` SCLK). Momentary 33/45 button on `D2` (`SW2`), rotary encoder A/B on `A0`/`A1` + push-to-reset switch on `A2` (one on-board Alps EC11E153440D, `ENC1`), panel-mount Catalex **TM1637-RED4MINI** display on `D3` (`DISP_CLK`) / `D4` (`DISP_DIO`) via JST EH 4-pin vertical header `J4` (`B4B-EH-A`, `1:CLK, 2:DIO, 3:+5V, 4:GND` — same order as the module header; cable = JST EH `EHR-4` housing to 2.54 mm DuPont female, wired 1-to-1; local `C29` 100 nF + `C30` 10 uF/50 V decoupling). Last speed and per-speed fine-tune offsets are stored in EEPROM. Unplug Nano from socket before connecting USB to flash.
 - Vmid = +VS/2 (2x10k 0.1% divider + 470 uF/35 V + 100 nF) ≈ 13.8 V; settles in about 7 s, so firmware waits 5 s before enabling the DDS.
 - OPA547 B's VIN+ goes to Vmid through `R23` (10k), net `VMID_B`, so +VS collapsing at power-off cannot back-feed the input clamps.
@@ -19,7 +19,7 @@ Custom Pro-Ject Speed Box for a Pro-Ject RPM 5.1 turntable. Motor label: **Pro-J
 
 ## 3. Power chain
 DC jack J1 (off-board, 2-pin 5.08 mm terminal) -> F1 (T500mA slow) -> SW1 (off-board SPST >=36 V DC, 2-pin 5.08 mm terminal) -> D1 SB160 (60 V, 1 A) reverse protection -> `+VS` (C1 470 uF/50 V, 100 nF, 10 uF/50 V).
-- OPA2134PA (36 V abs max) and both OPA547 (60 V max) run directly from +VS (~27.6 V).
+- OPA2604AP (`U3`, ±25 V / 50 V abs max, 48 V operating; inputs (V-)-1 V to (V+)+1 V) and both OPA547 (60 V max) run directly from +VS (~27.6 V on 28 V, up to ~31.3 V on a 30 V +5 % adapter). U3 was changed from OPA2134PA (36 V abs max, too little margin on 30 V) to OPA2604AP: same DIP-8 pinout, so only the Value/Datasheet fields changed; the schematic symbol is still `speedbox:OPA2134` (pin-identical).
 - Logic: `+VS` -> L78M05CV (35 V abs max) -> `+5V` (feeds Arduino Nano pin 27 `+5V` directly; do NOT connect `VIN`). With Nano (~25-30 mA) + AD9833 (~5-10 mA) + dimmed TM1637-RED4MINI (~25-30 mA at level 2-3/8) ≈ 65-75 mA, L78M05 dissipates ~1.5-1.7 W -> fitted with PCB-mount **AAVID 531002B02500G** 11 K/W heatsink (`HS1`, grounded, ~17-19 C rise).
 - Removed vs rev 1 (30 V): LM2596HV buck, L7824, IRF4905 + gate network, P6KE36A TVS, choke, DPDT switch/bleeder, SB560 diodes, 2200 uF cap. Also removed standalone ATmega328P support parts (ISP header, RESET pull-up, L1/AVCC filter, extra decoupling caps) now handled on the Nano, and replaced PCB indicator LEDs (`D2`, `D3`, `R7`, `R8` retired) with `J4` + `C29`/`C30` for the TM1637-RED4MINI display. Assumes a regulated 28 V adapter that stays <= 30 V unloaded (capacitors on `+VS` are 50 V, diodes are 60 V SB160).
 - Old 30 V versions are not in git history; copies are in the session files folder (`gen_schematic_30V_linear.js`, etc.).
@@ -63,6 +63,7 @@ DC jack J1 (off-board, 2-pin 5.08 mm terminal) -> F1 (T500mA slow) -> SW1 (off-b
 - All IC pins are typed passive; unused pins are `no_connect`. Power nets (GND, +VS, +5V, VMID) use power symbols with PWR_FLAGs; others use local labels.
 
 ## 8. Suggested next steps
-1. In KiCad, change `J4`'s Value to `TM1637-RED4MINI 4-digit red display (Catalex, off-board, JST EH 4-pin B4B-EH-A: CLK DIO VCC GND)` (it still says "1x4 2.54mm male header"; `gen_schematic.js`/BOM already use the new text), then `F8`.
-2. Write the Arduino Nano V3 firmware (outline in `speedbox-design.md`, using `avishorp/TM1637` with ~100 us bit delay).
-3. Bench-check motor voltage/current at 50 and 67.5 Hz, the clipping level, and sync at start-up.
+1. In the PCB editor, run **Update PCB from Schematic (`F8`)** to carry `U3` = `OPA2604AP` to the board (the `.kicad_pcb` still says `OPA2134PA`). Fix the HS1-HS3 heatsink link first: the PCB heatsinks lost their references (parity DRC: 3 missing + 3 extra footprints), and the schematic (`531102B00000G`, no pins) and PCB (`531102B02100G`, pins) disagree.
+2. In KiCad, change `J4`'s Value to `TM1637-RED4MINI 4-digit red display (Catalex, off-board, JST EH 4-pin B4B-EH-A: CLK DIO VCC GND)` (it still says "1x4 2.54mm male header"; `gen_schematic.js`/BOM already use the new text), then `F8`.
+3. Write the Arduino Nano V3 firmware (outline in `speedbox-design.md`, using `avishorp/TM1637` with ~100 us bit delay).
+4. Bench-check motor voltage/current at 50 and 67.5 Hz, the clipping level, and sync at start-up.

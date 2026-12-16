@@ -4322,7 +4322,7 @@
 		)
 		(uuid "5324fe98-5c73-4637-9a43-66ac9372c446")
 	)
-	(text "6. ANALOG CHAIN: DC block, 2nd-order Sallen-Key LPF (fc~330Hz), OPA2134 level stage straight from +VS, gain x2.0-7.0 (level trim), AC coupling   [all referenced to VMID]"
+	(text "6. ANALOG CHAIN: DC block, 2nd-order Sallen-Key LPF (fc~330Hz), OPA2604 level stage straight from +VS, gain x2.0-7.0 (level trim), AC coupling   [all referenced to VMID]"
 		(exclude_from_sim no)
 		(at 20.32 444.5 0)
 		(effects
@@ -12045,7 +12045,7 @@
 				)
 			)
 		)
-		(property "Value" "OPA2134PA"
+		(property "Value" "OPA2604AP"
 			(at 109.22 490.22 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12066,7 +12066,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/opa2604.pdf"
 			(at 109.22 480.06 0)
 			(hide yes)
 			(show_name no)
@@ -13683,7 +13683,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Heatsink:Heatsink_AAVID_Extruded_531002B02500G_34.9x12.7mm_H25.4mm"
+		(property "Footprint" "Heatsink:Heatsink_AAVID_Extruded_531102B02500G_34.9x12.7mm_H38.1mm"
 			(at 121.92 596.9 0)
 			(hide yes)
 			(show_name no)
@@ -14017,7 +14017,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Heatsink:Heatsink_AAVID_Extruded_531002B02500G_34.9x12.7mm_H25.4mm"
+		(property "Footprint" "Heatsink:Heatsink_AAVID_Extruded_531102B02500G_34.9x12.7mm_H38.1mm"
 			(at 121.92 642.62 0)
 			(hide yes)
 			(show_name no)
@@ -17566,7 +17566,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Heatsink:Heatsink_AAVID_Extruded_531002B02500G_34.9x12.7mm_H25.4mm"
+		(property "Footprint" "Heatsink:Heatsink_AAVID_Extruded_531102B02500G_34.9x12.7mm_H38.1mm"
 			(at 104.14 175.26 0)
 			(hide yes)
 			(show_name no)
